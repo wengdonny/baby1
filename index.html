@@ -638,9 +638,6 @@
     </table>
   </section>
   <script>
-    // ==========================================
-    // 1. 真 AI 視覺看圖引擎（呼叫 Gemini 2.5 Flash 實際辨識照片內容）
-    // ==========================================
     function injectAiKeyBar() {
       const panel = document.querySelector(".easy-panel");
       if (!panel || document.getElementById("aiKeyCard")) return;
@@ -690,7 +687,8 @@
 
     async function callRealVisionAI(imgEl, scrapIndex) {
       const badgeText = document.getElementById("badgeText_scrap_photo_" + scrapIndex);
-      const apiKey = (document.getElementById("geminiApiKeyInput")?.value || localStorage.getItem("gemini_baby_api_key") || "").trim();
+      const apiInput = document.getElementById("geminiApiKeyInput");
+      const apiKey = ((apiInput ? apiInput.value : "") || localStorage.getItem("gemini_baby_api_key") || "").trim();
 
       if (!apiKey) {
         const fallback = CURATED_VARIED_SCENES[Math.floor(Math.random() * CURATED_VARIED_SCENES.length)];
@@ -730,9 +728,12 @@
 
         const result = await resp.json();
         if (!resp.ok) {
-          throw new Error(result?.error?.message || "API 呼叫失敗");
+          throw new Error((result && result.error && result.error.message) ? result.error.message : "API 呼叫失敗");
         }
-        let aiSentence = (result?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
+        let aiSentence = "";
+        if (result && result.candidates && result.candidates[0] && result.candidates[0].content && result.candidates[0].content.parts && result.candidates[0].content.parts[0]) {
+          aiSentence = result.candidates[0].content.parts[0].text.trim();
+        }
         aiSentence = aiSentence.replace(/^["「『]|["」』]$/g, "").replace(/\n/g, "");
         if (aiSentence.length > 55) {
           aiSentence = aiSentence.slice(0, 52) + "！";
@@ -747,7 +748,6 @@
       }
     }
 
-
     async function analyzeAllScrapPhotosWithAI() {
       for (let idx = 1; idx <= 4; idx++) {
         const imgEl = document.getElementById("img_scrap_photo_" + idx);
@@ -757,61 +757,51 @@
       }
     }
 
-    // 2. 精選不重複口語短句庫（每句皆不同句型，無罐頭拼湊感）
     const CURATED_VARIED_SCENES = [
-      "拿著心愛的米餅慢慢啃，嘴角沾滿餅乾屑好可愛！",
-      "抓著安撫巾蹭著小臉蛋，一臉滿足準備進入夢鄉。",
-      "雙手握著彩色積木互相敲打，聽到聲音笑得好開心。",
-      "自己抱著奶瓶大口喝奶，小腳丫還跟著晃呀晃。",
-      "雙手捧著水杯練習喝水，認真咕嚕咕嚕喝好棒！",
-      "緊緊抱著絨毛小玩偶，對著鏡頭露出甜甜的酒窩。",
-      "小手一頁一頁翻著硬頁繪本，盯著圖案看得好入迷。",
-      "扶著學步車練習往前邁步，回頭燦笑模樣超自信！",
-      "趴著撐起上半身抬高頭，好奇地睜大圓眼睛看世界。",
-      "追著滾動的小球努力往前爬，活力滿滿像個小超人。",
-      "吃到喜歡的水果泥眼睛一亮，張大嘴巴還要下一口！",
-      "把小玩具放進盒子又倒出來，反覆研究樂此不疲。",
-      "聽到輕快的兒歌跟著點頭搖擺，節奏感十足真萌！",
-      "伸出肉肉小手討抱抱，笑得眼睛彎成兩道小月亮。"
+      "拿著心愛的米餅慢慢啃，嘴角沾滿餅乾屑的樣子好可愛！",
+      "抓著安撫巾蹭著小臉蛋，一臉幸福滿足準備進入夢鄉。",
+      "雙手握著彩色積木互相敲打，聽到清脆聲音笑得好開心。",
+      "自己抱著奶瓶大口喝奶，小腳丫還跟著開心地晃呀晃。",
+      "雙手捧著水杯練習喝水，認真咕嚕咕嚕喝的模樣真棒！",
+      "緊緊抱著絨毛小玩偶，對著鏡頭露出甜甜的可愛酒窩。",
+      "小手一頁一頁翻著硬頁繪本，盯著圖案看得超級入迷。",
+      "扶著學步車練習往前邁步，回頭燦笑的模樣自信滿滿！",
+      "趴著撐起上半身抬高頭，好奇地睜大圓眼睛探索世界。",
+      "追著滾動的小球努力往前爬，活力十足像個小超人一樣。"
     ];
 
     const PHRASE_SHORT_DB = {
       "精選寫真旁白（不重複口語短句）": CURATED_VARIED_SCENES,
-      "1. 身體動作（30字內短句）": [
+      "1. 身體動作（口語短句）": [
         "抬頭與翻身動作越來越流暢，肌力明顯進步許多！",
         "坐姿越來越穩固，雙手能同時抓握並交換玩具。",
         "爬行速度變快許多，會主動朝著目標大步前進。",
         "扶著家具練習站立與橫向移步，平衡感越來越棒。",
         "能放手穩穩邁出步伐行走，活動力十足超厲害！",
-        "會用拇指與食指精準捏起小點心，精細動作真靈巧。",
-        "學會雙手拍拍手與揮手拜拜，肢體協調度大進步。"
+        "會用拇指與食指精準捏起小點心，精細動作真靈巧。"
       ],
-      "2. 情緒社會（30字內短句）": [
+      "2. 情緒社會（口語短句）": [
         "愛笑又容易被逗樂，清脆的咯咯笑聲超級療癒！",
         "會主動張開雙手討抱抱，依戀與撒嬌模樣好可愛。",
         "玩躲貓貓遊戲時反應超熱烈，每次都笑得好開心。",
-        "會好奇觀察其他小朋友的舉動，眼神充滿友善與興趣。",
         "看到熟悉的照顧者就會立刻露出燦爛的甜甜笑容。"
       ],
-      "3. 語言表達（30字內短句）": [
+      "3. 語言表達（口語短句）": [
         "常發出豐富的牙牙學語聲，像在跟大人聊天一樣！",
         "聽到叫名字會立刻轉頭看人，並報以可愛的微笑。",
         "能聽懂拍拍手、拜拜等日常指令並做出對應動作。",
-        "會用小手指指出想要的東西，溝通意圖非常清楚。",
         "已經能有意義地叫出爸爸、媽媽，發音越來越清晰！"
       ],
-      "4. 認知探索（30字內短句）": [
+      "4. 認知探索（口語短句）": [
         "會仔細翻轉研究玩具的機關構造，好奇心非常旺盛。",
         "懂得掀開毛巾尋找藏起來的玩具，物體恆存概念真棒。",
         "對繪本裡的動物與色彩很感興趣，看得非常專注。",
-        "開始嘗試自己握著湯匙進食，手眼協調越來越熟練。",
-        "知道按壓玩具按鈕會發出音樂，因果概念慢慢萌芽。"
+        "開始嘗試自己握著湯匙進食，手眼協調越來越熟練。"
       ],
-      "對寶寶說的話（30字內祝福）": [
+      "對寶寶說的話（溫馨祝福）": [
         "親愛的小寶貝，願你天天平安健康、永遠笑口常開！",
         "看著你一天天進步長大，是陪伴過程中最幸福的事。",
-        "希望你永遠保有這份純真的笑容與探索世界的好奇心！",
-        "寶貝好棒，期待繼續陪你迎接更多可愛的成長瞬間。"
+        "希望你永遠保有這份純真的笑容與探索世界的好奇心！"
       ]
     };
     function syncField(sourceEl) {
@@ -889,11 +879,30 @@
     const sizeTag = document.getElementById("activeCellSizeTag");
 
     function attachCellResizers() {
+      // 動態補強第4頁欄位佔滿與列印隱藏resize斜線角標
+      const extraStyle = document.createElement("style");
+      extraStyle.textContent = `
+        .caregiver-grid > div, .record-table td > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+        .caregiver-grid .resizable-cell, .record-table td .resizable-cell { flex: 1; min-width: 120px; }
+        .caregiver-grid textarea, .record-table textarea { width: 100% !important; resize: none !important; }
+        .caregiver-grid .full .resizable-cell, .record-table td > div > .resizable-cell:last-child { width: 100%; }
+        @media print {
+          textarea { resize: none !important; overflow: hidden !important; }
+          select { appearance: none !important; -webkit-appearance: none !important; }
+          input[type="date"]::-webkit-calendar-picker-indicator { display: none !important; }
+        }
+      `;
+      document.head.appendChild(extraStyle);
+
       document.querySelectorAll(".editable-cell").forEach(el => {
         if (el.parentElement.classList.contains("resizable-cell")) return;
         const wrap = document.createElement("div");
         wrap.className = "resizable-cell";
-        if (el.style.width) { wrap.style.width = el.style.width; el.style.width = "100%"; }
+        if (el.style.width) {
+          wrap.style.width = el.style.width;
+          wrap.style.flex = "none";
+          el.style.width = "100%";
+        }
         el.parentNode.insertBefore(wrap, el);
         wrap.appendChild(el);
 
@@ -1038,17 +1047,16 @@
       if (!files || files.length === 0) return;
       const count = Math.min(files.length, SLOT_ORDER.length);
       document.getElementById("batchStatusText").textContent = "⏳ 正在排入 " + count + " 張照片並依序進行 AI 看圖判讀...";
-      
       for (let i = 0; i < count; i++) {
         await applyImageToSlot(files[i], SLOT_ORDER[i], i);
         if (i > 0 && i < count - 1) {
           await new Promise(r => setTimeout(r, 600));
         }
       }
-      
       document.getElementById("batchStatusText").textContent = "✅ 全部 " + count + " 張照片已完成自動看圖判讀！";
       event.target.value = "";
     }
+
     function loadSinglePhoto(event, id, scrapIndex) {
       const file = event.target.files[0];
       if (file) applyImageToSlot(file, id, scrapIndex);
