@@ -692,7 +692,7 @@
           "3. 直接輸出那段話就好，不要加引號或任何說明文字。";
 
         const resp = await fetch(
-          "https://googleapis.com" + encodeURIComponent(apiKey),
+          "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + encodeURIComponent(apiKe,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
