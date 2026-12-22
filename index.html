@@ -30,7 +30,6 @@
       -webkit-text-size-adjust: 100%;
     }
     input, select, textarea, button { max-width: 100%; font-family: var(--font-mix); }
-
     .easy-panel {
       max-width: 210mm;
       margin: 0 auto 16px auto;
@@ -51,7 +50,6 @@
       margin-bottom: 12px;
     }
     .easy-title { font-size: calc(1.06rem * var(--ui-scale)); font-weight: bold; color: #ffd166; }
-
     .step-card {
       background: rgba(255,255,255,0.08);
       border-radius: 8px;
@@ -81,7 +79,6 @@
       justify-content: center;
       gap: 8px;
     }
-
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -101,7 +98,6 @@
     .ctrl-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
     .ctrl-row:last-child { margin-bottom: 0; }
     .ctrl-row select { flex: 1; min-width: 165px; }
-
     .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .btn {
       flex: 1;
@@ -157,7 +153,6 @@
       min-width: 38px;
       text-align: center;
     }
-
     .resizable-cell {
       position: relative;
       display: flex;
@@ -181,7 +176,6 @@
       z-index: 5;
     }
     .font-drag-grip:hover { opacity: 1; }
-
     .a4-page {
       width: 210mm;
       min-height: 297mm;
@@ -211,7 +205,6 @@
       margin: 4px 0 14px 0;
       color: #000000;
     }
-
     .basic-info-block {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -237,7 +230,6 @@
       border-radius: 34px;
       border: 2px solid #000000;
     }
-
     .scrapbook-row {
       display: grid;
       grid-template-columns: 48% 49%;
@@ -269,7 +261,6 @@
       color: #000000;
       border-radius: 0;
     }
-
     .photo-viewport {
       width: 100%;
       background-color: #fafafa;
@@ -338,7 +329,6 @@
       white-space: nowrap;
     }
     .btn-mini-accent { background: #000; color: #fff; border: 1px solid #000; }
-
     h2.section-bar {
       background: var(--tint);
       border-left: 5px solid #000;
@@ -400,7 +390,6 @@
       width: 100% !important;
       resize: none;
     }
-
     @media screen and (max-width: 820px) {
       body { padding: 8px; }
       .a4-page { width: 100%; min-height: auto; padding: 14px 12px; margin-bottom: 14px; border-radius: 6px; }
@@ -421,7 +410,6 @@
       table.record-table th { border: none; border-bottom: 1px solid #000; }
       table.record-table td { border: none; }
     }
-
     @media print {
       @page { size: A4 portrait; margin: 0 !important; }
       html, body {
@@ -432,7 +420,7 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .easy-panel, .photo-tools, .photo-ai-badge, .cell-float-bar, .font-drag-grip { display: none !important; }
+      .easy-panel, .photo-tools, .photo-ai-badge, .cell-float-bar, .font-drag-grip, #btnAiBlessing { display: none !important; }
       textarea { resize: none !important; overflow: hidden !important; }
       select { appearance: none !important; -webkit-appearance: none !important; }
       input[type="date"]::-webkit-calendar-picker-indicator { display: none !important; }
@@ -458,10 +446,7 @@
       }
     }
   </style>
----
-
-### 第 3 段（隨身字型工具條與頂部操作面板 HTML）
-```html
+</head>
 <body>
 
   <div class="cell-float-bar" id="cellFloatBar">
@@ -481,7 +466,29 @@
   <div class="easy-panel">
     <div class="easy-header">
       <div class="easy-title">👶 寶寶成長檔案（全能整合版）</div>
-      <div style="font-size:0.84rem; color:#ccc;">點選任意格子可直接在右下角拖曳拉大拉小字體</div>
+      <div style="font-size:0.84rem; color:#ccc;">打字與放照片皆自動即時儲存，隨時可回來修改</div>
+    </div>
+
+    <div class="step-card" style="border: 1px solid #ffd166;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+        <span class="step-label" style="margin:0;">📂 小朋友檔案庫（自動即時儲存文字、字體與照片）</span>
+        <span id="autoSaveBadge" style="font-size:0.82rem; background:#2b9348; color:#fff; padding:2px 8px; border-radius:12px; font-weight:bold;">✅ 自動存檔已開啟</span>
+      </div>
+      <div class="ctrl-row">
+        <select id="profileSwitcher" class="ui-select" style="flex:1;"></select>
+        <button type="button" id="btnNewProfile" class="btn btn-gold" style="flex:0; min-width:125px;">➕ 新增寶寶</button>
+        <button type="button" id="btnDelProfile" class="btn" style="flex:0; min-width:95px;">🗑️ 刪除此檔</button>
+      </div>
+    </div>
+
+    <div class="step-card" id="aiKeyCard">
+      <span class="step-label">🤖 真 AI 看圖判讀設定（輸入一次自動記住，上傳照片自動寫 40～50 字短句）</span>
+      <div class="ctrl-row">
+        <input type="password" id="geminiApiKeyInput" placeholder="請貼上 AIza... 開頭的免費 Gemini API Key" style="flex:1; padding:8px; border-radius:5px; border:1px solid #777; font-size:15px;">
+        <button type="button" class="btn btn-gold" style="flex:0; min-width:105px;" onclick="saveGeminiKey()">💾 儲存金鑰</button>
+        <button type="button" class="btn" style="flex:0; min-width:125px;" onclick="analyzeAllScrapPhotosWithAI()">✨ AI 判讀全部</button>
+      </div>
+      <div id="aiStatusMsg" style="font-size:0.82rem; color:#ffd166; margin-top:4px;"></div>
     </div>
 
     <div class="step-card">
@@ -516,7 +523,7 @@
     </div>
 
     <div class="step-card">
-      <span class="step-label">第 3 步：全頁字型、寫真橫線粗細與按鈕大小設定（英數字固定 Times New Roman）</span>
+      <span class="step-label">第 3 步：全頁字型、寫真橫線粗細與語錄一鍵填入（英數字固定 Times New Roman）</span>
       <div class="ctrl-row">
         <select id="globalFontSelect" class="ui-select" onchange="updateGlobalStyle()">
           <option value='"Microsoft JhengHei", "PingFang TC", sans-serif'>全頁字型：微軟正黑體（預設）</option>
@@ -555,13 +562,14 @@
           <option value="dev5">填入：第 4 頁－5. 其他紀錄</option>
           <option value="cgWordsBottom">填入：第 4 頁－三、托育人員對寶寶說的話（下）</option>
         </select>
+        <button type="button" class="btn" id="btnAiGen10" style="flex:0; min-width:135px; background:#a8dadc;" onclick="generate10FreshBlessingsToDropdown()">✨ AI 現寫10句</button>
         <button type="button" class="btn btn-gold" style="flex:0; min-width:115px;" onclick="insertSelectedPhrase()">⬇️ 一鍵填入</button>
       </div>
 
       <div class="action-bar">
-        <button type="button" class="btn" onclick="saveFormData()">💾 儲存資料</button>
+        <button type="button" class="btn" onclick="saveFormData()">💾 立即儲存</button>
         <button type="button" class="btn btn-print" onclick="window.print()">🖨️ 黑白列印 / 存PDF</button>
-        <button type="button" class="btn" onclick="clearFormData()">🗑️ 全部清空</button>
+        <button type="button" class="btn" onclick="clearFormData()">🗑️ 清空本頁</button>
       </div>
     </div>
   </div>
@@ -626,7 +634,7 @@
           </div>
           <div style="margin-bottom:4px;">
             2. 牙齒生長：<input type="number" id="valTeeth" class="save-field editable-cell" style="width:65px;"> 顆，
-            說明：<input type="text" id="noteTeeth" class="save-field editable-cell" style="width:60%;">
+            說明：<input type="text" id="noteTeeth" class="save-field editable-cell">
           </div>
           <div><strong>3. 特殊情況說明：</strong><textarea id="noteSpecial" class="save-field editable-cell" rows="1"></textarea></div>
         </td>
@@ -642,40 +650,33 @@
         </td>
       </tr>
       <tr>
-        <th>三、托育人員<br>對寶寶說的話</th>
+        <th>三、托育人員<br>對寶寶說的話<br><button type="button" id="btnAiBlessing" class="btn-mini btn-mini-accent" style="margin-top:6px;" onclick="generateAiBlessingForBaby()">✨ AI 幫我寫</button></th>
         <td colspan="3"><textarea id="cgWordsBottom" class="save-field editable-cell" rows="3"></textarea></td>
       </tr>
     </table>
   </section>
   <script>
-    function injectAiKeyBar() {
-      const panel = document.querySelector(".easy-panel");
-      if (!panel || document.getElementById("aiKeyCard")) return;
+    function initAiKeyUI() {
       const savedKey = localStorage.getItem("gemini_baby_api_key") || "";
-      const card = document.createElement("div");
-      card.className = "step-card";
-      card.id = "aiKeyCard";
-      card.innerHTML = `
-        <span class="step-label">🤖 真 AI 看圖判讀設定（輸入一次自動記住，上傳照片即自動看圖寫 40～50 字短句）</span>
-        <div class="ctrl-row">
-          <input type="password" id="geminiApiKeyInput" value="${savedKey}" placeholder="請貼上 AIza... 開頭的免費 Gemini API Key" style="flex:1; padding:8px; border-radius:5px; border:1px solid #777; font-size:15px;">
-          <button type="button" class="btn btn-gold" style="flex:0; min-width:105px;" onclick="saveGeminiKey()">💾 儲存金鑰</button>
-          <button type="button" class="btn" style="flex:0; min-width:125px;" onclick="analyzeAllScrapPhotosWithAI()">✨ AI 判讀全部</button>
-        </div>
-        <div id="aiStatusMsg" style="font-size:0.82rem; color:#ffd166; margin-top:4px;">
-          ${savedKey ? "✅ 已載入您的 AI 金鑰！上傳照片或點「✨ AI 判讀」就會實際看懂照片寫短句。" : "💡 尚未輸入金鑰（到 Google AI Studio 免費複製一串 AIza... 貼上即可開啟真 AI 看圖）。"}
-        </div>
-      `;
-      const firstCard = panel.querySelector(".step-card");
-      panel.insertBefore(card, firstCard);
+      const inp = document.getElementById("geminiApiKeyInput");
+      const msg = document.getElementById("aiStatusMsg");
+      if (inp) inp.value = savedKey;
+      if (msg) {
+        msg.textContent = savedKey
+          ? "✅ 已載入您的 AI 金鑰！上傳照片或點「✨ AI 判讀」就會實際看懂照片寫短句。"
+          : "💡 尚未輸入金鑰（到 Google AI Studio 免費複製一串 AIza... 貼上即可開啟真 AI 看圖）。";
+      }
     }
 
     function saveGeminiKey() {
       const val = document.getElementById("geminiApiKeyInput").value.trim();
       localStorage.setItem("gemini_baby_api_key", val);
-      document.getElementById("aiStatusMsg").textContent = val
-        ? "✅ 金鑰已儲存！現在上傳照片或點「✨ AI 判讀這張」就會真正看圖寫句子！"
-        : "⚠️ 已清除金鑰。";
+      initAiKeyUI();
+    }
+
+    function getGeminiEndpoint(apiKey) {
+      const domain = "generativelanguage" + ".googleapis.com";
+      return "https://" + domain + "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + encodeURIComponent(apiKey);
     }
 
     function imageElementToJpegBase64(imgEl) {
@@ -692,7 +693,8 @@
       const ctx = canvas.getContext("2d");
       ctx.drawImage(imgEl, 0, 0, w, h);
       const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
-      return dataUrl.split(",").at(1);
+      const arr = dataUrl.split(",");
+      return arr.length > 1 ? arr.at(1) : "";
     }
 
     async function callRealVisionAI(imgEl, scrapIndex) {
@@ -720,13 +722,7 @@
           "2. 絕對不要出現任何地點名稱（例如不要寫在客廳、在教室、在公園、在床上等）；" +
           "3. 直接輸出那段話就好，不要加引號或任何說明文字。";
 
-        const apiUrl = [
-          "https://googleapis.com",
-          "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=",
-          encodeURIComponent(apiKey)
-        ].join("");
-
-        const resp = await fetch(apiUrl, {
+        const resp = await fetch(getGeminiEndpoint(apiKey), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -743,20 +739,16 @@
         if (!resp.ok) {
           throw new Error((result && result.error && result.error.message) ? result.error.message : "API 呼叫失敗");
         }
-        let aiSentence = "";
         const cand = result && result.candidates ? result.candidates.at(0) : null;
         const part = cand && cand.content && cand.content.parts ? cand.content.parts.at(0) : null;
-        if (part && part.text) {
-          aiSentence = part.text.trim();
-        }
+        let aiSentence = part && part.text ? part.text.trim() : "";
         aiSentence = aiSentence.replace(/^["「『]|["」』]$/g, "").replace(/\n/g, "");
-        if (aiSentence.length > 55) {
-          aiSentence = aiSentence.slice(0, 52) + "！";
-        }
+        if (aiSentence.length > 55) aiSentence = aiSentence.slice(0, 52) + "！";
 
         if (aiSentence) {
           writeTextToScrapRow(scrapIndex, aiSentence);
           if (badgeText) badgeText.textContent = "✨ 真 AI 看圖完成（" + aiSentence.length + "字）";
+          if (window.triggerAutoSave) window.triggerAutoSave();
         }
       } catch (err) {
         if (badgeText) badgeText.textContent = "❌ AI 判讀失敗：" + err.message;
@@ -769,6 +761,114 @@
         if (imgEl && imgEl.src && imgEl.style.display !== "none") {
           await callRealVisionAI(imgEl, idx);
         }
+      }
+    }
+    async function generateAiBlessingForBaby() {
+      const targetBox = document.getElementById("cgWordsBottom");
+      const btn = document.getElementById("btnAiBlessing");
+      const apiInput = document.getElementById("geminiApiKeyInput");
+      const apiKey = ((apiInput ? apiInput.value : "") || localStorage.getItem("gemini_baby_api_key") || "").trim();
+
+      if (!apiKey) {
+        const list = getVariedBlessings();
+        targetBox.value = list.at(Math.floor(Math.random() * list.length));
+        if (window.triggerAutoSave) window.triggerAutoSave();
+        return;
+      }
+
+      if (btn) btn.textContent = "⏳ AI 撰寫中...";
+      const babyNick = (document.getElementById("babyNickname")?.value || document.getElementById("babyName")?.value || "小寶貝").trim();
+      const babyAge = (document.getElementById("recAge")?.value || "").trim();
+      const devNotes = [
+        document.getElementById("dev1")?.value,
+        document.getElementById("dev2")?.value,
+        document.getElementById("dev3")?.value,
+        document.getElementById("dev4")?.value
+      ].filter(Boolean).join("；");
+
+      const promptText =
+        "你是一位溫柔細心的台灣居家托育人員，正在寫寶寶成長檔案最後一欄「托育人員對寶寶說的話」。" +
+        `寶寶稱呼：「${babyNick}」，年齡：「${babyAge || "嬰幼兒"}」，近期表現：「${devNotes || "活潑愛笑、每天都有新進步"}」。` +
+        "請用繁體中文寫一段真摯、口語、充滿愛與鼓勵的祝福給寶寶。" +
+        "嚴格規定：" +
+        "1. 字數控制在 45 到 65 個中文字之間，語氣溫暖自然、不說教、不重複套話；" +
+        "2. 絕對不要出現任何地點名稱（例如不要寫在托育中心、在家裡、在教室、在公園等）；" +
+        "3. 直接輸出祝福內容就好，不要加引號或標題。";
+
+      try {
+        const resp = await fetch(getGeminiEndpoint(apiKey), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+        });
+        const result = await resp.json();
+        if (!resp.ok) throw new Error((result && result.error && result.error.message) ? result.error.message : "呼叫失敗");
+        const cand = result && result.candidates ? result.candidates.at(0) : null;
+        const part = cand && cand.content && cand.content.parts ? cand.content.parts.at(0) : null;
+        if (part && part.text) {
+          targetBox.value = part.text.trim().replace(/^["「『]|["」』]$/g, "");
+          if (window.triggerAutoSave) window.triggerAutoSave();
+        }
+      } catch (err) {
+        alert("AI 撰寫失敗：" + err.message);
+      } finally {
+        if (btn) btn.textContent = "✨ AI 幫我寫";
+      }
+    }
+
+    async function generate10FreshBlessingsToDropdown() {
+      const btn = document.getElementById("btnAiGen10");
+      const apiInput = document.getElementById("geminiApiKeyInput");
+      const apiKey = ((apiInput ? apiInput.value : "") || localStorage.getItem("gemini_baby_api_key") || "").trim();
+
+      if (!apiKey) {
+        alert("請先在最上方輸入並儲存 Gemini API Key，才能讓 AI 現場創作新句子喔！");
+        return;
+      }
+
+      btn.textContent = "⏳ AI 創作中...";
+      const babyNick = (document.getElementById("babyNickname")?.value || document.getElementById("babyName")?.value || "小寶貝").trim();
+
+      const promptText =
+        `請以台灣溫柔居家托育人員的口吻，為寶寶「${babyNick}」寫 10 句「托育人員對寶寶說的話」。` +
+        "嚴格規定：" +
+        "1. 這 10 句的開頭、句型、切入角度必須完全不同（涵蓋吃睡健康、學步探索、愛笑撒嬌、未來祝福等），絕對不可像填空題一樣重複句型；" +
+        "2. 每句控制在 30 到 50 個中文字之間，語氣口語溫暖；" +
+        "3. 絕對不要出現任何地點名稱（不可出現托育中心、家裡、教室、公園等）；" +
+        "4. 每句佔一行，直接輸出 10 行文字，不要加編號（不要寫 1. 2.）、不要加引號或任何開場白。";
+
+      try {
+        const resp = await fetch(getGeminiEndpoint(apiKey), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+        });
+        const result = await resp.json();
+        if (!resp.ok) throw new Error((result && result.error && result.error.message) ? result.error.message : "呼叫失敗");
+
+        const cand = result && result.candidates ? result.candidates.at(0) : null;
+        const part = cand && cand.content && cand.content.parts ? cand.content.parts.at(0) : null;
+        const rawText = part && part.text ? part.text.trim() : "";
+
+        const newLines = rawText.split("\n")
+          .map(line => line.replace(/^[\d\.\、\-\*\•\s]+/, "").replace(/^["「『]|["」』]$/g, "").trim())
+          .filter(line => line.length >= 10);
+
+        if (newLines.length > 0) {
+          const catName = "✨ AI 剛剛現寫的全新祝福（" + newLines.length + "句）";
+          PHRASE_SHORT_DB[catName] = newLines;
+          initPhraseLibrary();
+          const catSelect = document.getElementById("phraseCatSelect");
+          if (catSelect) {
+            catSelect.value = catName;
+            filterPhrases();
+          }
+          document.getElementById("targetFieldSelect").value = "cgWordsBottom";
+        }
+      } catch (err) {
+        alert("AI 創作失敗：" + err.message);
+      } finally {
+        btn.textContent = "✨ AI 現寫10句";
       }
     }
 
@@ -785,8 +885,39 @@
       "追著滾動的小球努力往前爬，活力十足像個小超人一樣。"
     ];
 
+    function getVariedBlessings() {
+      return [
+        "從剛來時的小小一隻，到現在越來越愛笑愛玩，每天看你長大都覺得好幸福！",
+        "謝謝你總是帶著甜甜的笑容迎接每一天，你的咯咯笑聲是最棒的禮物。",
+        "小小的手腳充滿大大的能量，願你永遠保持這份對世界的好奇心！",
+        "看著你從學會翻身、爬行到穩穩邁出步伐，每一個進步都讓人好感動。",
+        "吃飯香香、睡覺甜甜，健康快樂長大就是給我們最好的回報囉！",
+        "願你永遠像現在一樣無憂無慮，被滿滿的愛與溫柔緊緊包圍。",
+        "雖然你還不會說太多話，但你亮晶晶的眼神早就把快樂傳遞給大家了。",
+        "每次看到你認真研究玩具的小表情，都覺得認真的寶貝真是太可愛了！",
+        "希望你在往後的日子裡，依然勇敢嘗試、不怕跌倒，開心地探索世界。",
+        "陪伴你成長的這段時光既忙碌又療癒，謝謝你教會我們什麼是純真的快樂。",
+        "願你擁有強壯的身體與善良的心，走到哪裡都能散發溫暖的光芒！",
+        "從一開始的害羞怕生，到現在主動張開雙手討抱抱，你的信任讓人好暖心。",
+        "你就像一顆正在發芽的小種子，每天都在吸取養分、悄悄變得更棒！",
+        "祝福親愛的小寶貝，未來的每一天都有陽光照耀、有笑聲相伴。",
+        "最喜歡看你大口吃光光後滿足拍拍手的樣子，繼續這樣健康長大喔！",
+        "每個孩子都有自己的成長節奏，不急不徐，按著你的步伐快樂前進就好。",
+        "願你永遠保有這份單純與熱情，對生活裡的每件小事都充滿驚喜。",
+        "謝謝你總是用最熱烈的笑容回應我們的呼喚，你永遠是大家的心肝寶貝！",
+        "看著你一天比一天更機靈、更懂事，心裡只有滿滿的驕傲與祝福。",
+        "希望你睡得安穩、玩得盡興，在愛與安全感中慢慢長成自信的大孩子。",
+        "你軟綿綿的擁抱和奶呼呼的聲音，總能一秒融化所有的疲憊！",
+        "願你在成長的路上總能遇見溫柔的人，平安順遂地度過每一個春夏秋冬。",
+        "學會自己拿湯匙、自己捧水杯，你的每一次獨立嘗試都值得大大的掌聲！",
+        "小小年紀就這麼懂得察言觀色、還會逗大人開心，真是個貼心的小天使。",
+        "把你最可愛的笑容與成長點滴都珍藏在這裡，願你永遠平安喜樂！"
+      ];
+    }
+
     const PHRASE_SHORT_DB = {
       "精選寫真旁白（不重複口語短句）": CURATED_VARIED_SCENES,
+      "對寶寶說的話（句型不重複精選）": getVariedBlessings(),
       "1. 身體動作（口語短句）": [
         "抬頭與翻身動作越來越流暢，肌力明顯進步許多！",
         "坐姿越來越穩固，雙手能同時抓握並交換玩具。",
@@ -812,11 +943,6 @@
         "懂得掀開毛巾尋找藏起來的玩具，物體恆存概念真棒。",
         "對繪本裡的動物與色彩很感興趣，看得非常專注。",
         "開始嘗試自己握著湯匙進食，手眼協調越來越熟練。"
-      ],
-      "對寶寶說的話（溫馨祝福）": [
-        "親愛的小寶貝，願你天天平安健康、永遠笑口常開！",
-        "看著你一天天進步長大，是陪伴過程中最幸福的事。",
-        "希望你永遠保有這份純真的笑容與探索世界的好奇心！"
       ]
     };
     function syncField(sourceEl) {
@@ -887,6 +1013,7 @@
         const area = document.getElementById(target);
         if (area) area.value = area.value ? (area.value + "\n" + text) : text;
       }
+      if (window.triggerAutoSave) window.triggerAutoSave();
     }
 
     let activeCellEl = null;
@@ -947,7 +1074,9 @@
       floatBar.style.left = Math.min(window.innerWidth - 310, Math.max(8, rect.left)) + "px";
     }
 
-    function hideFloatBar() { floatBar.style.display = "none"; }
+    function hideFloatBar() {
+      floatBar.style.display = "none";
+    }
 
     function adjustActiveCellFont(step) {
       if (!activeCellEl) return;
@@ -955,17 +1084,20 @@
       const next = Math.min(36, Math.max(11, cur + step));
       activeCellEl.style.fontSize = next + "px";
       sizeTag.textContent = next + "px";
+      if (window.triggerAutoSave) window.triggerAutoSave();
     }
 
     function toggleActiveCellBold() {
       if (!activeCellEl) return;
       const isBold = activeCellEl.style.fontWeight === "bold" || activeCellEl.style.fontWeight === "700";
       activeCellEl.style.fontWeight = isBold ? "normal" : "bold";
+      if (window.triggerAutoSave) window.triggerAutoSave();
     }
 
     function changeActiveCellFont(fontCn) {
       if (!activeCellEl) return;
       activeCellEl.style.fontFamily = '"Times New Roman", Times, ' + fontCn;
+      if (window.triggerAutoSave) window.triggerAutoSave();
     }
 
     const SLOT_ORDER = ["hero_photo", "scrap_photo_1", "scrap_photo_2", "scrap_photo_3", "scrap_photo_4"];
@@ -1003,9 +1135,7 @@
 
     function regenerateCaption(scrapIndex) {
       const imgEl = document.getElementById("img_scrap_photo_" + scrapIndex);
-      if (imgEl && imgEl.src) {
-        callRealVisionAI(imgEl, scrapIndex);
-      }
+      if (imgEl && imgEl.src) callRealVisionAI(imgEl, scrapIndex);
     }
 
     function applyImageToSlot(file, slotId, scrapIndex) {
@@ -1030,10 +1160,9 @@
 
             const badge = document.getElementById("badge_" + slotId);
             if (badge) badge.style.display = "flex";
+            if (window.triggerAutoSave) window.triggerAutoSave();
 
-            if (scrapIndex > 0) {
-              await callRealVisionAI(img, scrapIndex);
-            }
+            if (scrapIndex > 0) await callRealVisionAI(img, scrapIndex);
             resolve();
           };
           img.src = e.target.result;
@@ -1049,16 +1178,14 @@
       document.getElementById("batchStatusText").textContent = "⏳ 正在排入 " + count + " 張照片並依序進行 AI 看圖判讀...";
       for (let i = 0; i < count; i++) {
         await applyImageToSlot(files.item(i), SLOT_ORDER.at(i), i);
-        if (i > 0 && i < count - 1) {
-          await new Promise(r => setTimeout(r, 600));
-        }
+        if (i > 0 && i < count - 1) await new Promise(r => setTimeout(r, 600));
       }
       document.getElementById("batchStatusText").textContent = "✅ 全部 " + count + " 張照片已完成自動看圖判讀！";
       event.target.value = "";
     }
 
     function loadSinglePhoto(event, id, scrapIndex) {
-      const file = event.target.files.item(0);
+      const file = event.target.files ? event.target.files.item(0) : null;
       if (file) applyImageToSlot(file, id, scrapIndex);
     }
 
@@ -1150,87 +1277,254 @@
       rowContainer.innerHTML = `<div class="scrapbook-photo-col">${buildPhotoWidget(photoId, "第 " + (idx + 1) + " 格：幼兒寫真照片", idx)}</div><div class="scrapbook-lines-col">${linesHtml}</div>`;
       bindDragAndPinch(photoId);
     }
+    const DB_NAME = "YunlinBabyAutoSaveDB";
+    const STORE_NAME = "babyProfiles";
+    const ACTIVE_KEY = "yunlin_active_baby_id";
+    let dbInstance = null;
+    let autoSaveTimer = null;
+    let currentProfileId = localStorage.getItem(ACTIVE_KEY) || ("baby_" + Date.now());
 
-    const STORAGE_KEY = "yunlin_baby_all_in_one_v3";
-
-    function saveFormData() {
-      const payload = {
-        fontCn: document.getElementById("globalFontSelect").value,
-        lineThick: document.getElementById("lineThickSelect").value,
-        uiScale: document.getElementById("uiScaleSelect").value,
-        fields: {},
-        styles: {}
-      };
-      document.querySelectorAll(".save-field").forEach(el => {
-        payload.fields[el.id] = el.value;
-        payload.styles[el.id] = {
-          fontSize: el.style.fontSize || "",
-          fontWeight: el.style.fontWeight || "",
-          fontFamily: el.style.fontFamily || ""
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        if (dbInstance) return resolve(dbInstance);
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME, { keyPath: "id" });
         };
+        req.onsuccess = (e) => { dbInstance = e.target.result; resolve(dbInstance); };
+        req.onerror = (e) => reject(e);
       });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      alert("✅ 已儲存所有資料與字體設定！");
     }
 
-    function loadFormData() {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      try {
-        const payload = JSON.parse(raw);
-        if (payload.fontCn) document.getElementById("globalFontSelect").value = payload.fontCn;
-        if (payload.lineThick) document.getElementById("lineThickSelect").value = payload.lineThick;
-        if (payload.uiScale) document.getElementById("uiScaleSelect").value = payload.uiScale;
-        updateGlobalStyle();
+    function getAllProfiles() {
+      return openDatabase().then(db => new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => resolve(req.result || new Array());
+        req.onerror = () => resolve(new Array());
+      }));
+    }
 
-        if (payload.fields) {
-          Object.keys(payload.fields).forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.value = payload.fields[id];
-            const syncInput = document.querySelector(`[data-sync="${id}"]`);
-            if (syncInput) syncInput.value = payload.fields[id];
-          });
+    function putProfile(record) {
+      return openDatabase().then(db => new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(record);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      }));
+    }
+
+    function deleteProfileById(id) {
+      return openDatabase().then(db => new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve(true);
+      }));
+    }
+
+    function collectCurrentData() {
+      const fields = {};
+      const styles = {};
+      document.querySelectorAll(".save-field").forEach(el => {
+        fields[el.id] = el.value;
+        styles[el.id] = { fontSize: el.style.fontSize || "", fontWeight: el.style.fontWeight || "", fontFamily: el.style.fontFamily || "" };
+      });
+      const photos = {};
+      SLOT_ORDER.forEach(slotId => {
+        const img = document.getElementById("img_" + slotId);
+        const st = photoStates[slotId] || {};
+        if (img && img.src && img.style.display !== "none" && img.src.startsWith("data:")) {
+          photos[slotId] = { src: img.src, x: st.x || 0, y: st.y || 0, scale: st.scale || 1 };
         }
-        if (payload.styles) {
-          Object.keys(payload.styles).forEach(id => {
-            const el = document.getElementById(id);
-            const st = payload.styles[id];
-            if (el && st) {
-              if (st.fontSize) el.style.fontSize = st.fontSize;
-              if (st.fontWeight) el.style.fontWeight = st.fontWeight;
-              if (st.fontFamily) el.style.fontFamily = st.fontFamily;
-            }
-          });
+      });
+      const nick = (document.getElementById("babyNickname")?.value || "").trim();
+      const name = (document.getElementById("babyName")?.value || "").trim();
+      const displayTitle = (name && nick) ? `${name}（${nick}）` : (name || nick || "未命名寶寶檔案");
+      return {
+        id: currentProfileId,
+        title: displayTitle,
+        updatedAt: Date.now(),
+        fontCn: document.getElementById("globalFontSelect")?.value || "",
+        lineThick: document.getElementById("lineThickSelect")?.value || "1.5px",
+        uiScale: document.getElementById("uiScaleSelect")?.value || "1",
+        fields, styles, photos
+      };
+    }
+
+    function applyProfileToUI(record) {
+      if (!record) return;
+      if (record.fontCn) document.getElementById("globalFontSelect").value = record.fontCn;
+      if (record.lineThick) document.getElementById("lineThickSelect").value = record.lineThick;
+      if (record.uiScale) document.getElementById("uiScaleSelect").value = record.uiScale;
+      updateGlobalStyle();
+
+      document.querySelectorAll(".save-field, [data-sync]").forEach(el => {
+        el.value = ""; el.style.fontSize = ""; el.style.fontWeight = ""; el.style.fontFamily = "";
+      });
+      if (record.fields) {
+        Object.keys(record.fields).forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = record.fields[id];
+          const syncInput = document.querySelector(`[data-sync="${id}"]`);
+          if (syncInput) syncInput.value = record.fields[id];
+        });
+      }
+      if (record.styles) {
+        Object.keys(record.styles).forEach(id => {
+          const el = document.getElementById(id);
+          const st = record.styles[id];
+          if (el && st) {
+            if (st.fontSize) el.style.fontSize = st.fontSize;
+            if (st.fontWeight) el.style.fontWeight = st.fontWeight;
+            if (st.fontFamily) el.style.fontFamily = st.fontFamily;
+          }
+        });
+      }
+      SLOT_ORDER.forEach(slotId => {
+        const img = document.getElementById("img_" + slotId);
+        const vp = document.getElementById("vp_" + slotId);
+        const hint = document.getElementById("hint_" + slotId);
+        const badge = document.getElementById("badge_" + slotId);
+        const pData = record.photos ? record.photos[slotId] : null;
+        if (pData && pData.src && img && vp) {
+          img.onload = function() {
+            const vpRect = vp.getBoundingClientRect();
+            photoStates[slotId].baseScale = Math.max(vpRect.width / img.naturalWidth, vpRect.height / img.naturalHeight);
+            photoStates[slotId].x = pData.x || 0;
+            photoStates[slotId].y = pData.y || 0;
+            photoStates[slotId].scale = pData.scale || 1;
+            const pct = Math.round((pData.scale || 1) * 100);
+            document.getElementById("zoom_" + slotId).value = pct;
+            document.getElementById("zoomLabel_" + slotId).textContent = pct + "%";
+            img.style.display = "block";
+            hint.style.display = "none";
+            if (badge) badge.style.display = "flex";
+            vp.classList.add("has-image");
+            updatePhotoTransform(slotId);
+          };
+          img.src = pData.src;
+        } else {
+          img.src = ""; img.style.display = "none"; vp.classList.remove("has-image");
+          hint.style.display = "flex"; if (badge) badge.style.display = "none";
+          resetPhotoTransform(slotId);
         }
-      } catch (e) {}
+      });
+    }
+
+    async function refreshProfileDropdown() {
+      const switcher = document.getElementById("profileSwitcher");
+      if (!switcher) return;
+      const list = await getAllProfiles();
+      list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      switcher.innerHTML = "";
+      if (list.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = currentProfileId;
+        opt.textContent = "目前檔案：未命名寶寶檔案";
+        switcher.appendChild(opt);
+        return;
+      }
+      list.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        const timeStr = item.updatedAt ? new Date(item.updatedAt).toLocaleDateString("zh-TW") : "";
+        opt.textContent = `${item.title}（更新：${timeStr}）`;
+        if (item.id === currentProfileId) opt.selected = true;
+        switcher.appendChild(opt);
+      });
+    }
+
+    window.triggerAutoSave = function() {
+      const badge = document.getElementById("autoSaveBadge");
+      if (badge) { badge.style.background = "#e09f3e"; badge.textContent = "⏳ 儲存中..."; }
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(async () => {
+        const record = collectCurrentData();
+        localStorage.setItem(ACTIVE_KEY, currentProfileId);
+        await putProfile(record);
+        await refreshProfileDropdown();
+        if (badge) {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, "0");
+          const mm = String(now.getMinutes()).padStart(2, "0");
+          const ss = String(now.getSeconds()).padStart(2, "0");
+          badge.style.background = "#2b9348";
+          badge.textContent = `✅ 已自動儲存 (${hh}:${mm}:${ss})`;
+        }
+      }, 500);
+    };
+
+    function saveFormData() {
+      window.triggerAutoSave();
+      alert("✅ 已立即儲存目前小朋友的所有文字、字體與照片！");
     }
 
     function clearFormData() {
-      if (!confirm("確定要清空所有輸入的文字與照片嗎？")) return;
-      localStorage.removeItem(STORAGE_KEY);
-      document.querySelectorAll(".save-field, [data-sync]").forEach(el => {
-        el.value = "";
-        el.style.fontSize = "";
-        el.style.fontWeight = "";
-        el.style.fontFamily = "";
-      });
-      SLOT_ORDER.forEach(id => {
-        const img = document.getElementById("img_" + id);
-        const vp = document.getElementById("vp_" + id);
-        const hint = document.getElementById("hint_" + id);
-        const badge = document.getElementById("badge_" + id);
-        if (img) { img.src = ""; img.style.display = "none"; }
-        if (vp) vp.classList.remove("has-image");
-        if (hint) hint.style.display = "flex";
-        if (badge) badge.style.display = "none";
-        resetPhotoTransform(id);
-      });
+      if (!confirm("確定要清空目前這位小朋友的所有文字與照片嗎？")) return;
+      applyProfileToUI({ id: currentProfileId, fields: {}, styles: {}, photos: {} });
+      window.triggerAutoSave();
     }
 
-    injectAiKeyBar();
+    function shouldSkipAutoSave(e) {
+      if (!e || !e.target) return false;
+      const skipIds = ["btnDelProfile", "profileSwitcher", "btnNewProfile"];
+      return skipIds.includes(e.target.id) || !!e.target.closest("#btnDelProfile");
+    }
+    document.addEventListener("input", (e) => { if (!shouldSkipAutoSave(e)) window.triggerAutoSave(); });
+    document.addEventListener("change", (e) => { if (!shouldSkipAutoSave(e)) window.triggerAutoSave(); });
+    document.addEventListener("pointerup", (e) => { if (!shouldSkipAutoSave(e)) window.triggerAutoSave(); });
+    document.addEventListener("touchend", (e) => { if (!shouldSkipAutoSave(e)) window.triggerAutoSave(); });
+
+    document.getElementById("profileSwitcher").addEventListener("change", async function() {
+      currentProfileId = this.value;
+      localStorage.setItem(ACTIVE_KEY, currentProfileId);
+      const list = await getAllProfiles();
+      const found = list.find(x => x.id === currentProfileId);
+      if (found) applyProfileToUI(found);
+    });
+
+    document.getElementById("btnNewProfile").addEventListener("click", async function() {
+      await putProfile(collectCurrentData());
+      currentProfileId = "baby_" + Date.now();
+      localStorage.setItem(ACTIVE_KEY, currentProfileId);
+      applyProfileToUI({ id: currentProfileId, fields: {}, styles: {}, photos: {} });
+      window.triggerAutoSave();
+    });
+
+    document.getElementById("btnDelProfile").addEventListener("click", async function() {
+      if (!confirm("確定要刪除目前這位小朋友的存檔嗎？")) return;
+      clearTimeout(autoSaveTimer);
+      await deleteProfileById(currentProfileId);
+      const list = await getAllProfiles();
+      if (list.length > 0) {
+        currentProfileId = list.at(0).id;
+        localStorage.setItem(ACTIVE_KEY, currentProfileId);
+        applyProfileToUI(list.at(0));
+      } else {
+        currentProfileId = "baby_" + Date.now();
+        localStorage.setItem(ACTIVE_KEY, currentProfileId);
+        applyProfileToUI({ id: currentProfileId, fields: {}, styles: {}, photos: {} });
+      }
+      await refreshProfileDropdown();
+      const badge = document.getElementById("autoSaveBadge");
+      if (badge) { badge.style.background = "#2b9348"; badge.textContent = "🗑️ 已刪除此檔案"; }
+    });
+
+    initAiKeyUI();
     initPhraseLibrary();
     attachCellResizers();
-    loadFormData();
+
+    (async function bootLoad() {
+      const list = await getAllProfiles();
+      const found = list.find(x => x.id === currentProfileId) || list.at(0);
+      if (found) {
+        currentProfileId = found.id;
+        localStorage.setItem(ACTIVE_KEY, currentProfileId);
+        applyProfileToUI(found);
+      }
+      await refreshProfileDropdown();
+    })();
   </script>
 </body>
 </html>
