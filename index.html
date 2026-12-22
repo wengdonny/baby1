@@ -685,11 +685,14 @@
         const promptText =
           "你是一位溫柔細心的台灣居家托育人員，正在幫寶寶寫成長寫真紀錄。" +
           "請仔細觀察這張照片裡寶寶具體正在做什麼動作、手裡拿著或身邊有什麼物品、臉部表情或穿著，" +
-          "用繁體中文寫出一句親切、口語、溫暖且不重複的畫面形容。" +
-          "嚴格規定：1. 總字數必須在 22 到 30 個中文字之間；2. 絕對不要出現任何地點名稱（例如不要寫在客廳、在教室、在公園、在床上等）；3. 直接輸出那一句話就好，不要加引號或任何說明文字。";
+          "用繁體中文寫出一段親切、口語、溫暖且句子完整的畫面形容。" +
+          "嚴格規定：" +
+          "1. 總字數控制在 40 到 50 個中文字之間，一定要寫出完整的句子並加上句號或驚嘆號結尾，絕對不可寫到一半斷掉；" +
+          "2. 絕對不要出現任何地點名稱（例如不要寫在客廳、在教室、在公園、在床上等）；" +
+          "3. 直接輸出那段話就好，不要加引號或任何說明文字。";
 
         const resp = await fetch(
-          "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + encodeURIComponent(apiKey),
+          "https://googleapis.com" + encodeURIComponent(apiKey),
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -710,7 +713,9 @@
         }
         let aiSentence = (result?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
         aiSentence = aiSentence.replace(/^["「『]|["」』]$/g, "").replace(/\n/g, "");
-        if (aiSentence.length > 32) aiSentence = aiSentence.slice(0, 30);
+        if (aiSentence.length > 55) {
+          aiSentence = aiSentence.slice(0, 52) + "！";
+        }
 
         if (aiSentence) {
           writeTextToScrapRow(scrapIndex, aiSentence);
@@ -720,6 +725,7 @@
         if (badgeText) badgeText.textContent = "❌ AI 判讀失敗：" + err.message;
       }
     }
+
 
     async function analyzeAllScrapPhotosWithAI() {
       for (let idx = 1; idx <= 4; idx++) {
