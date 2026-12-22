@@ -31,7 +31,6 @@
     }
     input, select, textarea, button { max-width: 100%; font-family: var(--font-mix); }
 
-    /* 頂部集中操作面板（列印時自動隱藏） */
     .easy-panel {
       max-width: 210mm;
       margin: 0 auto 16px auto;
@@ -119,7 +118,6 @@
     }
     .btn-print { background: #000000; color: #ffffff; border: 1.5px solid #ffffff; }
     .btn-gold { background: #ffd166; color: #000000; border: none; }
-    /* 隨身單格字體大小與字型工具條（列印時自動隱藏） */
     .cell-float-bar {
       position: fixed;
       z-index: 9999;
@@ -160,7 +158,6 @@
       text-align: center;
     }
 
-    /* 可直接在右下角拖曳拉大拉小字體的格子外框 */
     .resizable-cell {
       position: relative;
       display: flex;
@@ -185,7 +182,6 @@
     }
     .font-drag-grip:hover { opacity: 1; }
 
-    /* A4 紙張容器 */
     .a4-page {
       width: 210mm;
       min-height: 297mm;
@@ -362,10 +358,24 @@
       font-size: 0.9rem;
     }
     .caregiver-grid .full { grid-column: 1 / -1; }
+    .caregiver-grid > div, .record-table td > div {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .caregiver-grid .resizable-cell, .record-table td .resizable-cell {
+      flex: 1;
+      min-width: 120px;
+    }
+    .caregiver-grid .full .resizable-cell, .record-table td > div > .resizable-cell:last-child {
+      width: 100%;
+    }
     .caregiver-grid input, .caregiver-grid textarea {
       border: 1px solid #000;
       padding: 4px 7px;
       font-size: 15px;
+      width: 100%;
     }
     table.record-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     table.record-table th, table.record-table td {
@@ -387,7 +397,8 @@
       padding: 3px 6px;
       font-size: 15px;
       line-height: 1.4;
-      resize: vertical;
+      width: 100% !important;
+      resize: none;
     }
 
     @media screen and (max-width: 820px) {
@@ -412,10 +423,7 @@
     }
 
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 0 !important;
-      }
+      @page { size: A4 portrait; margin: 0 !important; }
       html, body {
         width: 210mm !important;
         margin: 0 !important;
@@ -424,9 +432,10 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .easy-panel, .photo-tools, .photo-ai-badge, .cell-float-bar, .font-drag-grip {
-        display: none !important;
-      }
+      .easy-panel, .photo-tools, .photo-ai-badge, .cell-float-bar, .font-drag-grip { display: none !important; }
+      textarea { resize: none !important; overflow: hidden !important; }
+      select { appearance: none !important; -webkit-appearance: none !important; }
+      input[type="date"]::-webkit-calendar-picker-indicator { display: none !important; }
       .a4-page {
         box-shadow: none !important;
         border: none !important;
@@ -449,10 +458,12 @@
       }
     }
   </style>
-</head>
+---
+
+### 第 3 段（隨身字型工具條與頂部操作面板 HTML）
+```html
 <body>
 
-  <!-- 點擊任一格子時自動出現的随身字體大小與字型工具條 -->
   <div class="cell-float-bar" id="cellFloatBar">
     <span class="size-tag" id="activeCellSizeTag">16px</span>
     <button type="button" onclick="adjustActiveCellFont(-1)">A- 縮小</button>
@@ -467,7 +478,6 @@
     <button type="button" onclick="hideFloatBar()" style="background:#ffd166;">完成</button>
   </div>
 
-  <!-- 頂部集中操作面板 -->
   <div class="easy-panel">
     <div class="easy-header">
       <div class="easy-title">👶 寶寶成長檔案（全能整合版）</div>
@@ -475,7 +485,7 @@
     </div>
 
     <div class="step-card">
-      <span class="step-label">第 1 步：一次選取多張照片（自動判別物品並寫出 30 字內口語短句）</span>
+      <span class="step-label">第 1 步：一次選取多張照片（AI 自動看圖寫出 40～50 字親切旁白）</span>
       <button type="button" class="btn-big-photo" onclick="document.getElementById('batchPhotoInput').click()">
         📷 點我一次選擇多張照片（自動填入第 1～5 格）
       </button>
@@ -535,8 +545,8 @@
         <select id="targetFieldSelect" class="ui-select">
           <option value="scrap_1">填入：第 2 頁－寫真 1 右側橫線</option>
           <option value="scrap_2">填入：第 2 頁－寫真 2 右側橫線</option>
-          <option value="scrap_3">第 3 頁－寫真 3 右側橫線</option>
-          <option value="scrap_4">第 3 頁－寫真 4 右側橫線</option>
+          <option value="scrap_3">填入：第 3 頁－寫真 3 右側橫線</option>
+          <option value="scrap_4">填入：第 3 頁－寫真 4 右側橫線</option>
           <option value="cgWordsTop">填入：第 4 頁－托育人員對寶寶說的話（上）</option>
           <option value="dev1">填入：第 4 頁－1. 身體動作</option>
           <option value="dev2">填入：第 4 頁－2. 情緒社會</option>
@@ -646,7 +656,7 @@
       card.className = "step-card";
       card.id = "aiKeyCard";
       card.innerHTML = `
-        <span class="step-label">🤖 真 AI 看圖判讀設定（輸入一次自動記住，上傳照片即自動看圖寫短句）</span>
+        <span class="step-label">🤖 真 AI 看圖判讀設定（輸入一次自動記住，上傳照片即自動看圖寫 40～50 字短句）</span>
         <div class="ctrl-row">
           <input type="password" id="geminiApiKeyInput" value="${savedKey}" placeholder="請貼上 AIza... 開頭的免費 Gemini API Key" style="flex:1; padding:8px; border-radius:5px; border:1px solid #777; font-size:15px;">
           <button type="button" class="btn btn-gold" style="flex:0; min-width:105px;" onclick="saveGeminiKey()">💾 儲存金鑰</button>
@@ -682,7 +692,7 @@
       const ctx = canvas.getContext("2d");
       ctx.drawImage(imgEl, 0, 0, w, h);
       const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
-      return dataUrl.split(",")[1];
+      return dataUrl.split(",").at(1);
     }
 
     async function callRealVisionAI(imgEl, scrapIndex) {
@@ -691,7 +701,7 @@
       const apiKey = ((apiInput ? apiInput.value : "") || localStorage.getItem("gemini_baby_api_key") || "").trim();
 
       if (!apiKey) {
-        const fallback = CURATED_VARIED_SCENES[Math.floor(Math.random() * CURATED_VARIED_SCENES.length)];
+        const fallback = CURATED_VARIED_SCENES.at(Math.floor(Math.random() * CURATED_VARIED_SCENES.length));
         writeTextToScrapRow(scrapIndex, fallback);
         if (badgeText) badgeText.textContent = "⚠️ 未填 AI 金鑰（已先填入精選短句）";
         return;
@@ -710,29 +720,34 @@
           "2. 絕對不要出現任何地點名稱（例如不要寫在客廳、在教室、在公園、在床上等）；" +
           "3. 直接輸出那段話就好，不要加引號或任何說明文字。";
 
-        const resp = await fetch(
-          "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + encodeURIComponent(apiKe,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{
-                parts: [
-                  { text: promptText },
-                  { inline_data: { mime_type: "image/jpeg", data: base64Data } }
-                ]
-              }]
-            })
-          }
-        );
+        const apiUrl = [
+          "https://googleapis.com",
+          "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=",
+          encodeURIComponent(apiKey)
+        ].join("");
+
+        const resp = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: promptText },
+                { inline_data: { mime_type: "image/jpeg", data: base64Data } }
+              ]
+            }]
+          })
+        });
 
         const result = await resp.json();
         if (!resp.ok) {
           throw new Error((result && result.error && result.error.message) ? result.error.message : "API 呼叫失敗");
         }
         let aiSentence = "";
-        if (result && result.candidates && result.candidates[0] && result.candidates[0].content && result.candidates[0].content.parts && result.candidates[0].content.parts[0]) {
-          aiSentence = result.candidates[0].content.parts[0].text.trim();
+        const cand = result && result.candidates ? result.candidates.at(0) : null;
+        const part = cand && cand.content && cand.content.parts ? cand.content.parts.at(0) : null;
+        if (part && part.text) {
+          aiSentence = part.text.trim();
         }
         aiSentence = aiSentence.replace(/^["「『]|["」』]$/g, "").replace(/\n/g, "");
         if (aiSentence.length > 55) {
@@ -835,7 +850,7 @@
       const catSelect = document.getElementById("phraseCatSelect");
       const itemSelect = document.getElementById("phraseItemSelect");
       if (!catSelect || !itemSelect) return;
-      const list = PHRASE_SHORT_DB[catSelect.value] || [];
+      const list = PHRASE_SHORT_DB[catSelect.value] || new Array();
       itemSelect.innerHTML = "";
       list.forEach((sentence, idx) => {
         const opt = document.createElement("option");
@@ -847,7 +862,7 @@
 
     function writeTextToScrapRow(rowNum, text) {
       const charsPerLine = 16;
-      const chunks = [];
+      const chunks = new Array();
       for (let i = 0; i < text.length; i += charsPerLine) {
         chunks.push(text.slice(i, i + charsPerLine));
       }
@@ -867,7 +882,7 @@
       const text = itemSelect.value;
       const target = document.getElementById("targetFieldSelect").value;
       if (target.startsWith("scrap_")) {
-        writeTextToScrapRow(target.split("_")[1], text);
+        writeTextToScrapRow(target.split("_").at(1), text);
       } else {
         const area = document.getElementById(target);
         if (area) area.value = area.value ? (area.value + "\n" + text) : text;
@@ -879,21 +894,6 @@
     const sizeTag = document.getElementById("activeCellSizeTag");
 
     function attachCellResizers() {
-      // 動態補強第4頁欄位佔滿與列印隱藏resize斜線角標
-      const extraStyle = document.createElement("style");
-      extraStyle.textContent = `
-        .caregiver-grid > div, .record-table td > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-        .caregiver-grid .resizable-cell, .record-table td .resizable-cell { flex: 1; min-width: 120px; }
-        .caregiver-grid textarea, .record-table textarea { width: 100% !important; resize: none !important; }
-        .caregiver-grid .full .resizable-cell, .record-table td > div > .resizable-cell:last-child { width: 100%; }
-        @media print {
-          textarea { resize: none !important; overflow: hidden !important; }
-          select { appearance: none !important; -webkit-appearance: none !important; }
-          input[type="date"]::-webkit-calendar-picker-indicator { display: none !important; }
-        }
-      `;
-      document.head.appendChild(extraStyle);
-
       document.querySelectorAll(".editable-cell").forEach(el => {
         if (el.parentElement.classList.contains("resizable-cell")) return;
         const wrap = document.createElement("div");
@@ -1048,7 +1048,7 @@
       const count = Math.min(files.length, SLOT_ORDER.length);
       document.getElementById("batchStatusText").textContent = "⏳ 正在排入 " + count + " 張照片並依序進行 AI 看圖判讀...";
       for (let i = 0; i < count; i++) {
-        await applyImageToSlot(files[i], SLOT_ORDER[i], i);
+        await applyImageToSlot(files.item(i), SLOT_ORDER.at(i), i);
         if (i > 0 && i < count - 1) {
           await new Promise(r => setTimeout(r, 600));
         }
@@ -1058,7 +1058,7 @@
     }
 
     function loadSinglePhoto(event, id, scrapIndex) {
-      const file = event.target.files[0];
+      const file = event.target.files.item(0);
       if (file) applyImageToSlot(file, id, scrapIndex);
     }
 
@@ -1092,12 +1092,12 @@
         if (!vp.classList.contains("has-image")) return;
         if (e.touches.length === 1) {
           st.isDragging = true;
-          st.startX = e.touches[0].clientX - st.x;
-          st.startY = e.touches[0].clientY - st.y;
+          st.startX = e.touches.item(0).clientX - st.x;
+          st.startY = e.touches.item(0).clientY - st.y;
         } else if (e.touches.length === 2) {
           st.isDragging = false;
-          const dx = e.touches[0].clientX - e.touches[1].clientX;
-          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const dx = e.touches.item(0).clientX - e.touches.item(1).clientX;
+          const dy = e.touches.item(0).clientY - e.touches.item(1).clientY;
           st.pinchDist = Math.hypot(dx, dy);
           st.pinchScale = st.scale;
         }
@@ -1106,13 +1106,13 @@
       vp.addEventListener("touchmove", (e) => {
         if (!vp.classList.contains("has-image")) return;
         if (e.touches.length === 1 && st.isDragging) {
-          st.x = e.touches[0].clientX - st.startX;
-          st.y = e.touches[0].clientY - st.startY;
+          st.x = e.touches.item(0).clientX - st.startX;
+          st.y = e.touches.item(0).clientY - st.startY;
           updatePhotoTransform(id);
         } else if (e.touches.length === 2 && st.pinchDist > 0) {
           e.preventDefault();
-          const dx = e.touches[0].clientX - e.touches[1].clientX;
-          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const dx = e.touches.item(0).clientX - e.touches.item(1).clientX;
+          const dy = e.touches.item(0).clientY - e.touches.item(1).clientY;
           const ratio = Math.hypot(dx, dy) / st.pinchDist;
           const nextPercent = Math.min(300, Math.max(20, st.pinchScale * ratio * 100));
           document.getElementById("zoom_" + id).value = nextPercent;
