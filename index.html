@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="寶寶成長檔案">
+  <title>寶寶成長檔案 - 雲林縣海線居家托育服務中心</title>
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" type="image/png" href="icon.png">
+  <style>
+    :root {
+      --bg: #e2e2e2;
+      --paper: #ffffff;
+      --ink: #000000;
+      --tint: #f4f4f4;
+      --line-thick: 1.5px;
+      --ui-scale: 1;
+      --font-cn: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      --font-mix: "Times New Roman", Times, var(--font-cn);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-mix);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 12px;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    input, select, textarea, button { max-width: 100%; font-family: var(--font-mix); }
+
+    /* 頂部集中操作面板（列印時自動隱藏） */
+    .easy-panel {
+      max-width: 210mm;
+      margin: 0 auto 16px auto;
+      background: #1a1a1a;
+      color: #ffffff;
+      padding: 14px 16px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+    }
+    .easy-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #444;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .easy-title { font-size: calc(1.06rem * var(--ui-scale)); font-weight: bold; color: #ffd166; }
+
+    .step-card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .step-card:last-child { margin-bottom: 0; }
+    .step-label {
+      font-size: calc(0.94rem * var(--ui-scale));
+      font-weight: bold;
+      color: #ffd166;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .btn-big-photo {
+      width: 100%;
+      background: #ffd166;
+      color: #000000;
+      border: none;
+      padding: calc(12px * var(--ui-scale)) 16px;
+      border-radius: 8px;
+      font-size: calc(1.04rem * var(--ui-scale));
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px 10px;
+    }
+    .q-item { display: flex; flex-direction: column; gap: 3px; }
+    .q-item.full { grid-column: 1 / -1; }
+    .q-item span { font-size: calc(0.84rem * var(--ui-scale)); color: #dddddd; }
+    .q-item input, .q-item select, select.ui-select {
+      padding: calc(7px * var(--ui-scale)) 9px;
+      border-radius: 5px;
+      border: 1px solid #777;
+      font-size: 16px;
+      background: #ffffff;
+      color: #000000;
+    }
+    .ctrl-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .ctrl-row:last-child { margin-bottom: 0; }
+    .ctrl-row select { flex: 1; min-width: 165px; }
+
+    .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .btn {
+      flex: 1;
+      min-width: 100px;
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #000;
+      padding: calc(8px * var(--ui-scale)) 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: calc(0.92rem * var(--ui-scale));
+      font-weight: bold;
+      text-align: center;
+    }
+    .btn-print { background: #000000; color: #ffffff; border: 1.5px solid #ffffff; }
+    .btn-gold { background: #ffd166; color: #000000; border: none; }
+    /* 隨身單格字體大小與字型工具條（列印時自動隱藏） */
+    .cell-float-bar {
+      position: fixed;
+      z-index: 9999;
+      background: #1a1a1a;
+      color: #fff;
+      padding: 6px 8px;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+      display: none;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      max-width: 94vw;
+    }
+    .cell-float-bar button {
+      background: #fff;
+      color: #000;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .cell-float-bar select {
+      background: #fff;
+      color: #000;
+      border: none;
+      padding: 4px 6px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .cell-float-bar .size-tag {
+      font-size: 0.82rem;
+      color: #ffd166;
+      font-weight: bold;
+      min-width: 38px;
+      text-align: center;
+    }
+
+    /* 可直接在右下角拖曳拉大拉小字體的格子外框 */
+    .resizable-cell {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+    }
+    .resizable-cell input, .resizable-cell select, .resizable-cell textarea {
+      width: 100%;
+      padding-right: 18px !important;
+    }
+    .font-drag-grip {
+      position: absolute;
+      right: 1px;
+      bottom: 1px;
+      width: 15px;
+      height: 15px;
+      cursor: nwse-resize;
+      touch-action: none;
+      background: linear-gradient(135deg, transparent 45%, #666 46%, #666 60%, transparent 61%, transparent 75%, #666 76%);
+      opacity: 0.55;
+      z-index: 5;
+    }
+    .font-drag-grip:hover { opacity: 1; }
+
+    /* A4 紙張容器 */
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 18px auto;
+      background: var(--paper);
+      padding: 13mm 15mm;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      border: 1px solid #bbbbbb;
+      display: flex;
+      flex-direction: column;
+    }
+    .doc-running-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #444444;
+      border-bottom: 1px solid #cccccc;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+    .page-main-title {
+      text-align: center;
+      font-size: 1.7rem;
+      font-weight: 900;
+      letter-spacing: 5px;
+      margin: 4px 0 14px 0;
+      color: #000000;
+    }
+
+    .basic-info-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 24px;
+      margin: 4px 4px 18px 4px;
+      font-size: 1.1rem;
+    }
+    .basic-field { display: flex; align-items: center; gap: 6px; }
+    .basic-field.half-row { grid-column: 1 / -1; max-width: 52%; }
+    .basic-field label { font-weight: bold; white-space: nowrap; }
+    .basic-field input, .basic-field select {
+      border: none;
+      border-bottom: 1.5px solid #000000;
+      padding: 4px 6px;
+      font-size: 17px;
+      background: transparent;
+      color: #000;
+      border-radius: 0;
+    }
+    .hero-photo-wrapper { flex: 1; display: flex; flex-direction: column; }
+    .hero-photo-wrapper .photo-viewport {
+      height: 162mm;
+      border-radius: 34px;
+      border: 2px solid #000000;
+    }
+
+    .scrapbook-row {
+      display: grid;
+      grid-template-columns: 48% 49%;
+      justify-content: space-between;
+      align-items: stretch;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .scrapbook-row:last-child { margin-bottom: 0; }
+    .scrapbook-photo-col { display: flex; flex-direction: column; }
+    .scrapbook-photo-col .photo-viewport {
+      height: 99mm;
+      border-radius: 26px;
+      border: 2px solid #000000;
+    }
+    .scrapbook-lines-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2px 0 26px 4px;
+    }
+    .ruled-line-input {
+      border: none;
+      border-bottom: var(--line-thick) solid #000000;
+      height: 9mm;
+      font-size: 16px;
+      padding: 2px 4px;
+      background: transparent;
+      color: #000000;
+      border-radius: 0;
+    }
+
+    .photo-viewport {
+      width: 100%;
+      background-color: #fafafa;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+      touch-action: none;
+    }
+    .photo-viewport.has-image { cursor: grab; background-color: #ffffff; }
+    .photo-viewport img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+      max-width: none;
+      max-height: none;
+      pointer-events: none;
+      display: none;
+    }
+    .photo-empty-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #666666;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+      padding: 12px;
+    }
+    .photo-ai-badge {
+      font-size: 0.78rem;
+      color: #222;
+      background: #f0f0f0;
+      border: 1px solid #999;
+      border-radius: 4px;
+      padding: 2px 6px;
+      margin-top: 5px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .photo-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      margin-top: 5px;
+      font-size: 0.8rem;
+      padding: 0 2px;
+    }
+    .zoom-group { display: flex; align-items: center; gap: 4px; flex: 1; }
+    .zoom-group input { flex: 1; accent-color: #000; }
+    .btn-mini {
+      background: #fff;
+      border: 1px solid #000;
+      color: #000;
+      padding: 3px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .btn-mini-accent { background: #000; color: #fff; border: 1px solid #000; }
+
+    h2.section-bar {
+      background: var(--tint);
+      border-left: 5px solid #000;
+      border-top: 1px solid #000;
+      border-right: 1px solid #000;
+      border-bottom: 1px solid #000;
+      padding: 4px 10px;
+      font-size: 1.02rem;
+      margin: 6px 0 6px 0;
+      font-weight: bold;
+    }
+    .caregiver-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 14px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .caregiver-grid .full { grid-column: 1 / -1; }
+    .caregiver-grid input, .caregiver-grid textarea {
+      border: 1px solid #000;
+      padding: 4px 7px;
+      font-size: 15px;
+    }
+    table.record-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    table.record-table th, table.record-table td {
+      border: 1.5px solid #000;
+      padding: 5px 8px;
+      vertical-align: top;
+      text-align: left;
+    }
+    table.record-table th { background: var(--tint); width: 15%; line-height: 1.35; }
+    table.record-table input {
+      border: none;
+      border-bottom: 1px solid #000;
+      padding: 2px 4px;
+      font-size: 15px;
+      border-radius: 0;
+    }
+    table.record-table textarea {
+      border: 1px solid #888;
+      padding: 3px 6px;
+      font-size: 15px;
+      line-height: 1.4;
+      resize: vertical;
+    }
+
+    @media screen and (max-width: 820px) {
+      body { padding: 8px; }
+      .a4-page { width: 100%; min-height: auto; padding: 14px 12px; margin-bottom: 14px; border-radius: 6px; }
+      .page-main-title { font-size: 1.35rem; letter-spacing: 3px; }
+      .basic-info-block { grid-template-columns: 1fr; gap: 10px; margin: 0 0 14px 0; font-size: 1rem; }
+      .basic-field.half-row { max-width: 100%; }
+      .hero-photo-wrapper .photo-viewport { height: 280px; border-radius: 20px; }
+      .scrapbook-row { grid-template-columns: 1fr; gap: 10px; margin-bottom: 22px; }
+      .scrapbook-photo-col .photo-viewport { height: 240px; border-radius: 18px; }
+      .scrapbook-lines-col { padding: 0; }
+      .ruled-line-input { height: 36px; }
+      .caregiver-grid { grid-template-columns: 1fr; }
+      table.record-table, table.record-table tbody, table.record-table tr, table.record-table th, table.record-table td {
+        display: block;
+        width: 100% !important;
+      }
+      table.record-table tr { margin-bottom: 10px; border: 1.5px solid #000; }
+      table.record-table th { border: none; border-bottom: 1px solid #000; }
+      table.record-table td { border: none; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #ffffff !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .easy-panel, .photo-tools, .photo-ai-badge, .cell-float-bar, .font-drag-grip { display: none !important; }
+      .a4-page {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        padding: 12mm 15mm !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .a4-page:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 點擊任一格子時自動出現的随身字體大小與字型工具條 -->
+  <div class="cell-float-bar" id="cellFloatBar">
+    <span class="size-tag" id="activeCellSizeTag">16px</span>
+    <button type="button" onclick="adjustActiveCellFont(-1)">A- 縮小</button>
+    <button type="button" onclick="adjustActiveCellFont(1)">A+ 放大</button>
+    <button type="button" onclick="toggleActiveCellBold()">B 粗體</button>
+    <select id="activeCellFontSelect" onchange="changeActiveCellFont(this.value)">
+      <option value='"Microsoft JhengHei", "PingFang TC", sans-serif'>微軟正黑體</option>
+      <option value='DFKai-SB, "BiauKai", "標楷體", serif'>標楷體</option>
+      <option value='PMingLiU, "MingLiU", "新細明體", serif'>新細明體</option>
+      <option value='"Noto Sans TC", "PingFang TC", sans-serif'>思源黑體</option>
+    </select>
+    <button type="button" onclick="hideFloatBar()" style="background:#ffd166;">完成</button>
+  </div>
+
+  <!-- 頂部集中操作面板 -->
+  <div class="easy-panel">
+    <div class="easy-header">
+      <div class="easy-title">👶 寶寶成長檔案（全能整合版）</div>
+      <div style="font-size:0.84rem; color:#ccc;">點選任意格子可直接在右下角拖曳拉大拉小字體</div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-label">第 1 步：一次選取多張照片（自動判別物品並寫出 30 字內口語短句）</span>
+      <button type="button" class="btn-big-photo" onclick="document.getElementById('batchPhotoInput').click()">
+        📷 點我一次選擇多張照片（自動填入第 1～5 格）
+      </button>
+      <input type="file" id="batchPhotoInput" accept="image/*" multiple style="display:none;" onchange="handleBatchPhotos(event)">
+      <div id="batchStatusText" style="font-size:0.84rem; color:#a8dadc; margin-top:6px; text-align:center;">
+        提示：第 1 張放封面，第 2～5 張放寫真並自動寫好旁白；支援雙指縮放與單指拖曳位置。
+      </div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-label">第 2 步：在這裡輸入基本資料（自動同步帶入下方所有頁面欄位）</span>
+      <div class="quick-grid">
+        <div class="q-item"><span>寶寶姓名</span><input type="text" data-sync="babyName" oninput="syncField(this)"></div>
+        <div class="q-item"><span>乳名</span><input type="text" data-sync="babyNickname" oninput="syncField(this)"></div>
+        <div class="q-item"><span>寶寶生日</span><input type="date" data-sync="babyBirth" onchange="syncField(this)"></div>
+        <div class="q-item">
+          <span>性別</span>
+          <select data-sync="babyGender" onchange="syncField(this)">
+            <option value="">請選擇</option><option value="男">男</option><option value="女">女</option>
+          </select>
+        </div>
+        <div class="q-item"><span>寶寶排行</span><input type="text" data-sync="babyOrder" oninput="syncField(this)"></div>
+        <div class="q-item"><span>收托日期</span><input type="date" data-sync="careStartDate" onchange="syncField(this)"></div>
+        <div class="q-item"><span>托育人員姓名</span><input type="text" data-sync="cgName" oninput="syncField(this)"></div>
+        <div class="q-item"><span>聯絡電話</span><input type="text" data-sync="cgPhone" oninput="syncField(this)"></div>
+        <div class="q-item full"><span>托育住址</span><input type="text" data-sync="cgAddress" oninput="syncField(this)"></div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-label">第 3 步：全頁字型、寫真橫線粗細與按鈕大小設定（英數字固定 Times New Roman）</span>
+      <div class="ctrl-row">
+        <select id="globalFontSelect" class="ui-select" onchange="updateGlobalStyle()">
+          <option value='"Microsoft JhengHei", "PingFang TC", sans-serif'>全頁字型：微軟正黑體（預設）</option>
+          <option value='DFKai-SB, "BiauKai", "標楷體", serif'>全頁字型：標楷體</option>
+          <option value='PMingLiU, "MingLiU", "新細明體", serif'>全頁字型：新細明體</option>
+          <option value='"Noto Sans TC", "PingFang TC", sans-serif'>全頁字型：思源黑體</option>
+        </select>
+        <select id="lineThickSelect" class="ui-select" onchange="updateGlobalStyle()">
+          <option value="1px">寫真橫線粗細：細線 (1px)</option>
+          <option value="1.5px" selected>寫真橫線粗細：標準 (1.5px)</option>
+          <option value="2.5px">寫真橫線粗細：加粗 (2.5px・影印推薦)</option>
+          <option value="3.5px">寫真橫線粗細：特粗黑線 (3.5px)</option>
+        </select>
+        <select id="uiScaleSelect" class="ui-select" onchange="updateGlobalStyle()">
+          <option value="1">按鈕大小：標準</option>
+          <option value="1.15">按鈕大小：大按鈕</option>
+          <option value="1.3">按鈕大小：超大按鈕</option>
+        </select>
+      </div>
+
+      <div class="ctrl-row" style="margin-top:8px;">
+        <select id="phraseCatSelect" class="ui-select" onchange="filterPhrases()"></select>
+        <select id="phraseItemSelect" class="ui-select"></select>
+      </div>
+      <div class="ctrl-row">
+        <select id="targetFieldSelect" class="ui-select">
+          <option value="scrap_1">填入：第 2 頁－寫真 1 右側橫線</option>
+          <option value="scrap_2">填入：第 2 頁－寫真 2 右側橫線</option>
+          <option value="scrap_3">第 3 頁－寫真 3 右側橫線</option>
+          <option value="scrap_4">第 3 頁－寫真 4 右側橫線</option>
+          <option value="cgWordsTop">填入：第 4 頁－托育人員對寶寶說的話（上）</option>
+          <option value="dev1">填入：第 4 頁－1. 身體動作</option>
+          <option value="dev2">填入：第 4 頁－2. 情緒社會</option>
+          <option value="dev3">填入：第 4 頁－3. 語言表達</option>
+          <option value="dev4">填入：第 4 頁－4. 認知探索</option>
+          <option value="dev5">填入：第 4 頁－5. 其他紀錄</option>
+          <option value="cgWordsBottom">填入：第 4 頁－三、托育人員對寶寶說的話（下）</option>
+        </select>
+        <button type="button" class="btn btn-gold" style="flex:0; min-width:115px;" onclick="insertSelectedPhrase()">⬇️ 一鍵填入</button>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="btn" onclick="saveFormData()">💾 儲存資料</button>
+        <button type="button" class="btn btn-print" onclick="window.print()">🖨️ 黑白列印 / 存PDF</button>
+        <button type="button" class="btn" onclick="clearFormData()">🗑️ 全部清空</button>
+      </div>
+    </div>
+  </div>
+  <section class="a4-page">
+    <div class="doc-running-header">
+      <span>雲林縣海線居家托育服務中心</span>
+      <span>寶寶成長檔案</span>
+    </div>
+    <h1 class="page-main-title">幼兒基本資料</h1>
+
+    <div class="basic-info-block">
+      <div class="basic-field"><label for="babyName">寶寶姓名：</label><input type="text" id="babyName" class="save-field editable-cell"></div>
+      <div class="basic-field"><label for="babyNickname">乳名：</label><input type="text" id="babyNickname" class="save-field editable-cell"></div>
+      <div class="basic-field"><label for="babyBirth">寶寶生日：</label><input type="date" id="babyBirth" class="save-field editable-cell"></div>
+      <div class="basic-field">
+        <label for="babyGender">性別：</label>
+        <select id="babyGender" class="save-field editable-cell"><option value=""></option><option value="男">男</option><option value="女">女</option></select>
+      </div>
+      <div class="basic-field half-row"><label for="babyOrder">寶寶排行：</label><input type="text" id="babyOrder" class="save-field editable-cell"></div>
+      <div class="basic-field half-row"><label for="careStartDate">收托日期：</label><input type="date" id="careStartDate" class="save-field editable-cell"></div>
+    </div>
+
+    <div class="hero-photo-wrapper" id="slot_hero_photo"></div>
+  </section>
+
+  <section class="a4-page">
+    <div class="doc-running-header"><span>雲林縣海線居家托育服務中心</span><span>寶寶成長檔案</span></div>
+    <h1 class="page-main-title">寶寶成長寫真</h1>
+    <div class="scrapbook-row" id="scrapbook_row_1"></div>
+    <div class="scrapbook-row" id="scrapbook_row_2"></div>
+  </section>
+
+  <section class="a4-page">
+    <div class="doc-running-header"><span>雲林縣海線居家托育服務中心</span><span>寶寶成長檔案</span></div>
+    <h1 class="page-main-title">寶寶成長寫真</h1>
+    <div class="scrapbook-row" id="scrapbook_row_3"></div>
+    <div class="scrapbook-row" id="scrapbook_row_4"></div>
+  </section>
+
+  <section class="a4-page">
+    <div class="doc-running-header"><span>雲林縣海線居家托育服務中心</span><span>寶寶成長檔案</span></div>
+    <h2 class="section-bar">托育人員與收托資訊</h2>
+    <div class="caregiver-grid">
+      <div><strong>托育人員姓名：</strong><input type="text" id="cgName" class="save-field editable-cell"></div>
+      <div><strong>聯絡電話：</strong><input type="text" id="cgPhone" class="save-field editable-cell"></div>
+      <div class="full"><strong>托育住址：</strong><input type="text" id="cgAddress" class="save-field editable-cell"></div>
+      <div class="full"><strong>托育人員對寶寶說的話：</strong><textarea id="cgWordsTop" class="save-field editable-cell" rows="2"></textarea></div>
+    </div>
+
+    <h2 class="section-bar">寶寶成長與發展紀錄</h2>
+    <table class="record-table">
+      <tr>
+        <th>寶寶年齡</th><td><input type="text" id="recAge" class="save-field editable-cell" style="width:100%;"></td>
+        <th>紀錄日期</th><td><input type="date" id="recDate" class="save-field editable-cell" style="width:100%;"></td>
+      </tr>
+      <tr>
+        <th>一、生長狀況</th>
+        <td colspan="3">
+          <div style="margin-bottom:4px;">
+            1. 身高：<input type="number" step="0.1" id="valHeight" class="save-field editable-cell" style="width:75px;"> 公分、
+            體重：<input type="number" step="0.1" id="valWeight" class="save-field editable-cell" style="width:75px;"> 公斤。
+          </div>
+          <div style="margin-bottom:4px;">
+            2. 牙齒生長：<input type="number" id="valTeeth" class="save-field editable-cell" style="width:65px;"> 顆，
+            說明：<input type="text" id="noteTeeth" class="save-field editable-cell" style="width:60%;">
+          </div>
+          <div><strong>3. 特殊情況說明：</strong><textarea id="noteSpecial" class="save-field editable-cell" rows="1"></textarea></div>
+        </td>
+      </tr>
+      <tr>
+        <th>二、發展領域</th>
+        <td colspan="3">
+          <div style="margin-bottom:4px;"><strong>1. 身體動作：</strong><textarea id="dev1" class="save-field editable-cell" rows="2"></textarea></div>
+          <div style="margin-bottom:4px;"><strong>2. 情緒社會：</strong><textarea id="dev2" class="save-field editable-cell" rows="2"></textarea></div>
+          <div style="margin-bottom:4px;"><strong>3. 語言表達：</strong><textarea id="dev3" class="save-field editable-cell" rows="2"></textarea></div>
+          <div style="margin-bottom:4px;"><strong>4. 認知探索：</strong><textarea id="dev4" class="save-field editable-cell" rows="2"></textarea></div>
+          <div><strong>5. 其他紀錄：</strong><textarea id="dev5" class="save-field editable-cell" rows="1"></textarea></div>
+        </td>
+      </tr>
+      <tr>
+        <th>三、托育人員<br>對寶寶說的話</th>
+        <td colspan="3"><textarea id="cgWordsBottom" class="save-field editable-cell" rows="3"></textarea></td>
+      </tr>
+    </table>
+  </section>
+  <script>
+    // ==========================================
+    // 1. 真 AI 視覺看圖引擎（呼叫 Gemini 2.5 Flash 實際辨識照片內容）
+    // ==========================================
+    function injectAiKeyBar() {
+      const panel = document.querySelector(".easy-panel");
+      if (!panel || document.getElementById("aiKeyCard")) return;
+      const savedKey = localStorage.getItem("gemini_baby_api_key") || "";
+      const card = document.createElement("div");
+      card.className = "step-card";
+      card.id = "aiKeyCard";
+      card.innerHTML = `
+        <span class="step-label">🤖 真 AI 看圖判讀設定（輸入一次自動記住，上傳照片即自動看圖寫短句）</span>
+        <div class="ctrl-row">
+          <input type="password" id="geminiApiKeyInput" value="${savedKey}" placeholder="請貼上 AIza... 開頭的免費 Gemini API Key" style="flex:1; padding:8px; border-radius:5px; border:1px solid #777; font-size:15px;">
+          <button type="button" class="btn btn-gold" style="flex:0; min-width:105px;" onclick="saveGeminiKey()">💾 儲存金鑰</button>
+          <button type="button" class="btn" style="flex:0; min-width:125px;" onclick="analyzeAllScrapPhotosWithAI()">✨ AI 判讀全部</button>
+        </div>
+        <div id="aiStatusMsg" style="font-size:0.82rem; color:#ffd166; margin-top:4px;">
+          ${savedKey ? "✅ 已載入您的 AI 金鑰！上傳照片或點「✨ AI 判讀」就會實際看懂照片寫短句。" : "💡 尚未輸入金鑰（到 Google AI Studio 免費複製一串 AIza... 貼上即可開啟真 AI 看圖）。"}
+        </div>
+      `;
+      const firstCard = panel.querySelector(".step-card");
+      panel.insertBefore(card, firstCard);
+    }
+
+    function saveGeminiKey() {
+      const val = document.getElementById("geminiApiKeyInput").value.trim();
+      localStorage.setItem("gemini_baby_api_key", val);
+      document.getElementById("aiStatusMsg").textContent = val
+        ? "✅ 金鑰已儲存！現在上傳照片或點「✨ AI 判讀這張」就會真正看圖寫句子！"
+        : "⚠️ 已清除金鑰。";
+    }
+
+    function imageElementToJpegBase64(imgEl) {
+      const canvas = document.createElement("canvas");
+      const maxSide = 768;
+      let w = imgEl.naturalWidth || 512;
+      let h = imgEl.naturalHeight || 512;
+      if (w > maxSide || h > maxSide) {
+        if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
+        else { w = Math.round(w * maxSide / h); h = maxSide; }
+      }
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(imgEl, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+      return dataUrl.split(",")[1];
+    }
+
+    async function callRealVisionAI(imgEl, scrapIndex) {
+      const badgeText = document.getElementById("badgeText_scrap_photo_" + scrapIndex);
+      const apiKey = (document.getElementById("geminiApiKeyInput")?.value || localStorage.getItem("gemini_baby_api_key") || "").trim();
+
+      if (!apiKey) {
+        const fallback = CURATED_VARIED_SCENES[Math.floor(Math.random() * CURATED_VARIED_SCENES.length)];
+        writeTextToScrapRow(scrapIndex, fallback);
+        if (badgeText) badgeText.textContent = "⚠️ 未填 AI 金鑰（已先填入精選短句）";
+        return;
+      }
+
+      if (badgeText) badgeText.textContent = "⏳ AI 正在仔細看照片裡寶寶的動作與物品...";
+
+      try {
+        const base64Data = imageElementToJpegBase64(imgEl);
+        const promptText =
+          "你是一位溫柔細心的台灣居家托育人員，正在幫寶寶寫成長寫真紀錄。" +
+          "請仔細觀察這張照片裡寶寶具體正在做什麼動作、手裡拿著或身邊有什麼物品、臉部表情或穿著，" +
+          "用繁體中文寫出一句親切、口語、溫暖且不重複的畫面形容。" +
+          "嚴格規定：1. 總字數必須在 22 到 30 個中文字之間；2. 絕對不要出現任何地點名稱（例如不要寫在客廳、在教室、在公園、在床上等）；3. 直接輸出那一句話就好，不要加引號或任何說明文字。";
+
+        const resp = await fetch(
+          "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + encodeURIComponent(apiKey),
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { text: promptText },
+                  { inline_data: { mime_type: "image/jpeg", data: base64Data } }
+                ]
+              }]
+            })
+          }
+        );
+
+        const result = await resp.json();
+        if (!resp.ok) {
+          throw new Error(result?.error?.message || "API 呼叫失敗");
+        }
+        let aiSentence = (result?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
+        aiSentence = aiSentence.replace(/^["「『]|["」』]$/g, "").replace(/\n/g, "");
+        if (aiSentence.length > 32) aiSentence = aiSentence.slice(0, 30);
+
+        if (aiSentence) {
+          writeTextToScrapRow(scrapIndex, aiSentence);
+          if (badgeText) badgeText.textContent = "✨ 真 AI 看圖完成（" + aiSentence.length + "字）";
+        }
+      } catch (err) {
+        if (badgeText) badgeText.textContent = "❌ AI 判讀失敗：" + err.message;
+      }
+    }
+
+    async function analyzeAllScrapPhotosWithAI() {
+      for (let idx = 1; idx <= 4; idx++) {
+        const imgEl = document.getElementById("img_scrap_photo_" + idx);
+        if (imgEl && imgEl.src && imgEl.style.display !== "none") {
+          await callRealVisionAI(imgEl, idx);
+        }
+      }
+    }
+
+    // 2. 精選不重複口語短句庫（每句皆不同句型，無罐頭拼湊感）
+    const CURATED_VARIED_SCENES = [
+      "拿著心愛的米餅慢慢啃，嘴角沾滿餅乾屑好可愛！",
+      "抓著安撫巾蹭著小臉蛋，一臉滿足準備進入夢鄉。",
+      "雙手握著彩色積木互相敲打，聽到聲音笑得好開心。",
+      "自己抱著奶瓶大口喝奶，小腳丫還跟著晃呀晃。",
+      "雙手捧著水杯練習喝水，認真咕嚕咕嚕喝好棒！",
+      "緊緊抱著絨毛小玩偶，對著鏡頭露出甜甜的酒窩。",
+      "小手一頁一頁翻著硬頁繪本，盯著圖案看得好入迷。",
+      "扶著學步車練習往前邁步，回頭燦笑模樣超自信！",
+      "趴著撐起上半身抬高頭，好奇地睜大圓眼睛看世界。",
+      "追著滾動的小球努力往前爬，活力滿滿像個小超人。",
+      "吃到喜歡的水果泥眼睛一亮，張大嘴巴還要下一口！",
+      "把小玩具放進盒子又倒出來，反覆研究樂此不疲。",
+      "聽到輕快的兒歌跟著點頭搖擺，節奏感十足真萌！",
+      "伸出肉肉小手討抱抱，笑得眼睛彎成兩道小月亮。"
+    ];
+
+    const PHRASE_SHORT_DB = {
+      "精選寫真旁白（不重複口語短句）": CURATED_VARIED_SCENES,
+      "1. 身體動作（30字內短句）": [
+        "抬頭與翻身動作越來越流暢，肌力明顯進步許多！",
+        "坐姿越來越穩固，雙手能同時抓握並交換玩具。",
+        "爬行速度變快許多，會主動朝著目標大步前進。",
+        "扶著家具練習站立與橫向移步，平衡感越來越棒。",
+        "能放手穩穩邁出步伐行走，活動力十足超厲害！",
+        "會用拇指與食指精準捏起小點心，精細動作真靈巧。",
+        "學會雙手拍拍手與揮手拜拜，肢體協調度大進步。"
+      ],
+      "2. 情緒社會（30字內短句）": [
+        "愛笑又容易被逗樂，清脆的咯咯笑聲超級療癒！",
+        "會主動張開雙手討抱抱，依戀與撒嬌模樣好可愛。",
+        "玩躲貓貓遊戲時反應超熱烈，每次都笑得好開心。",
+        "會好奇觀察其他小朋友的舉動，眼神充滿友善與興趣。",
+        "看到熟悉的照顧者就會立刻露出燦爛的甜甜笑容。"
+      ],
+      "3. 語言表達（30字內短句）": [
+        "常發出豐富的牙牙學語聲，像在跟大人聊天一樣！",
+        "聽到叫名字會立刻轉頭看人，並報以可愛的微笑。",
+        "能聽懂拍拍手、拜拜等日常指令並做出對應動作。",
+        "會用小手指指出想要的東西，溝通意圖非常清楚。",
+        "已經能有意義地叫出爸爸、媽媽，發音越來越清晰！"
+      ],
+      "4. 認知探索（30字內短句）": [
+        "會仔細翻轉研究玩具的機關構造，好奇心非常旺盛。",
+        "懂得掀開毛巾尋找藏起來的玩具，物體恆存概念真棒。",
+        "對繪本裡的動物與色彩很感興趣，看得非常專注。",
+        "開始嘗試自己握著湯匙進食，手眼協調越來越熟練。",
+        "知道按壓玩具按鈕會發出音樂，因果概念慢慢萌芽。"
+      ],
+      "對寶寶說的話（30字內祝福）": [
+        "親愛的小寶貝，願你天天平安健康、永遠笑口常開！",
+        "看著你一天天進步長大，是陪伴過程中最幸福的事。",
+        "希望你永遠保有這份純真的笑容與探索世界的好奇心！",
+        "寶貝好棒，期待繼續陪你迎接更多可愛的成長瞬間。"
+      ]
+    };
+    function syncField(sourceEl) {
+      const targetEl = document.getElementById(sourceEl.getAttribute("data-sync"));
+      if (targetEl) targetEl.value = sourceEl.value;
+    }
+
+    function updateGlobalStyle() {
+      const fontVal = document.getElementById("globalFontSelect").value;
+      const lineVal = document.getElementById("lineThickSelect").value;
+      const scaleVal = document.getElementById("uiScaleSelect").value;
+      document.documentElement.style.setProperty("--font-cn", fontVal);
+      document.documentElement.style.setProperty("--line-thick", lineVal);
+      document.documentElement.style.setProperty("--ui-scale", scaleVal);
+    }
+
+    function initPhraseLibrary() {
+      const catSelect = document.getElementById("phraseCatSelect");
+      if (!catSelect) return;
+      catSelect.innerHTML = "";
+      Object.keys(PHRASE_SHORT_DB).forEach(cat => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        catSelect.appendChild(opt);
+      });
+      filterPhrases();
+    }
+
+    function filterPhrases() {
+      const catSelect = document.getElementById("phraseCatSelect");
+      const itemSelect = document.getElementById("phraseItemSelect");
+      if (!catSelect || !itemSelect) return;
+      const list = PHRASE_SHORT_DB[catSelect.value] || [];
+      itemSelect.innerHTML = "";
+      list.forEach((sentence, idx) => {
+        const opt = document.createElement("option");
+        opt.value = sentence;
+        opt.textContent = (idx + 1) + ". " + sentence;
+        itemSelect.appendChild(opt);
+      });
+    }
+
+    function writeTextToScrapRow(rowNum, text) {
+      const charsPerLine = 16;
+      const chunks = [];
+      for (let i = 0; i < text.length; i += charsPerLine) {
+        chunks.push(text.slice(i, i + charsPerLine));
+      }
+      for (let l = 1; l <= 10; l++) {
+        const inp = document.getElementById("scrap_" + rowNum + "_line_" + l);
+        if (inp) inp.value = "";
+      }
+      chunks.forEach((chunk, idx) => {
+        const lineEl = document.getElementById("scrap_" + rowNum + "_line_" + (1 + idx));
+        if (lineEl) lineEl.value = chunk;
+      });
+    }
+
+    function insertSelectedPhrase() {
+      const itemSelect = document.getElementById("phraseItemSelect");
+      if (!itemSelect || !itemSelect.value) return;
+      const text = itemSelect.value;
+      const target = document.getElementById("targetFieldSelect").value;
+      if (target.startsWith("scrap_")) {
+        writeTextToScrapRow(target.split("_")[1], text);
+      } else {
+        const area = document.getElementById(target);
+        if (area) area.value = area.value ? (area.value + "\n" + text) : text;
+      }
+    }
+
+    let activeCellEl = null;
+    const floatBar = document.getElementById("cellFloatBar");
+    const sizeTag = document.getElementById("activeCellSizeTag");
+
+    function attachCellResizers() {
+      document.querySelectorAll(".editable-cell").forEach(el => {
+        if (el.parentElement.classList.contains("resizable-cell")) return;
+        const wrap = document.createElement("div");
+        wrap.className = "resizable-cell";
+        if (el.style.width) { wrap.style.width = el.style.width; el.style.width = "100%"; }
+        el.parentNode.insertBefore(wrap, el);
+        wrap.appendChild(el);
+
+        const grip = document.createElement("span");
+        grip.className = "font-drag-grip";
+        grip.title = "按住往外拖曳放大字體、往內縮小字體";
+        wrap.appendChild(grip);
+
+        el.addEventListener("focus", () => showFloatBar(el));
+
+        let dragging = false, startX = 0, startY = 0, startSize = 16;
+        grip.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          startSize = parseFloat(window.getComputedStyle(el).fontSize) || 16;
+          grip.setPointerCapture(e.pointerId);
+          showFloatBar(el);
+        });
+        grip.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          const delta = ((e.clientX - startX) + (e.clientY - startY)) * 0.25;
+          const nextSize = Math.round(Math.min(36, Math.max(11, startSize + delta)));
+          el.style.fontSize = nextSize + "px";
+          sizeTag.textContent = nextSize + "px";
+        });
+        grip.addEventListener("pointerup", (e) => {
+          if (dragging) { dragging = false; grip.releasePointerCapture(e.pointerId); }
+        });
+      });
+    }
+
+    function showFloatBar(el) {
+      activeCellEl = el;
+      const curSize = Math.round(parseFloat(window.getComputedStyle(el).fontSize) || 16);
+      sizeTag.textContent = curSize + "px";
+      const rect = el.getBoundingClientRect();
+      floatBar.style.display = "flex";
+      floatBar.style.top = Math.max(8, rect.top - 46) + "px";
+      floatBar.style.left = Math.min(window.innerWidth - 310, Math.max(8, rect.left)) + "px";
+    }
+
+    function hideFloatBar() { floatBar.style.display = "none"; }
+
+    function adjustActiveCellFont(step) {
+      if (!activeCellEl) return;
+      const cur = Math.round(parseFloat(window.getComputedStyle(activeCellEl).fontSize) || 16);
+      const next = Math.min(36, Math.max(11, cur + step));
+      activeCellEl.style.fontSize = next + "px";
+      sizeTag.textContent = next + "px";
+    }
+
+    function toggleActiveCellBold() {
+      if (!activeCellEl) return;
+      const isBold = activeCellEl.style.fontWeight === "bold" || activeCellEl.style.fontWeight === "700";
+      activeCellEl.style.fontWeight = isBold ? "normal" : "bold";
+    }
+
+    function changeActiveCellFont(fontCn) {
+      if (!activeCellEl) return;
+      activeCellEl.style.fontFamily = '"Times New Roman", Times, ' + fontCn;
+    }
+
+    const SLOT_ORDER = ["hero_photo", "scrap_photo_1", "scrap_photo_2", "scrap_photo_3", "scrap_photo_4"];
+    const photoStates = {};
+
+    function buildPhotoWidget(id, labelText, scrapIndex) {
+      photoStates[id] = { x: 0, y: 0, scale: 1, baseScale: 1, isDragging: false, startX: 0, startY: 0, pinchDist: 0, pinchScale: 1 };
+      const autoBtnHtml = scrapIndex
+        ? `<button type="button" class="btn-mini btn-mini-accent" onclick="regenerateCaption(${scrapIndex})">✨ AI 判讀這張</button>`
+        : "";
+      return `
+        <div class="photo-viewport" id="vp_${id}">
+          <div class="photo-empty-hint" id="hint_${id}" onclick="document.getElementById('file_${id}').click()">
+            <span style="font-size:1.05rem; font-weight:bold; margin-bottom:4px;">${labelText}</span>
+            <span style="font-size:0.8rem;">點上方黃色按鈕一次選多張，或點此選取</span>
+          </div>
+          <img id="img_${id}" alt="${labelText}">
+        </div>
+        <div class="photo-ai-badge" id="badge_${id}">
+          <span id="badgeText_${id}">✨ 準備就緒</span>
+          ${autoBtnHtml}
+        </div>
+        <div class="photo-tools">
+          <button type="button" class="btn-mini" onclick="document.getElementById('file_${id}').click()">換這張</button>
+          <div class="zoom-group">
+            <span>縮放</span>
+            <input type="range" id="zoom_${id}" min="20" max="300" value="100" oninput="setPhotoZoom('${id}', this.value)">
+            <span id="zoomLabel_${id}" style="min-width:34px; text-align:right;">100%</span>
+          </div>
+          <button type="button" class="btn-mini" onclick="resetPhotoTransform('${id}')">置中</button>
+        </div>
+        <input type="file" id="file_${id}" accept="image/*" style="display:none;" onchange="loadSinglePhoto(event, '${id}', ${scrapIndex || 0})">
+      `;
+    }
+
+    function regenerateCaption(scrapIndex) {
+      const imgEl = document.getElementById("img_scrap_photo_" + scrapIndex);
+      if (imgEl && imgEl.src) {
+        callRealVisionAI(imgEl, scrapIndex);
+      }
+    }
+
+    function applyImageToSlot(file, slotId, scrapIndex) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = document.getElementById("img_" + slotId);
+          const vp = document.getElementById("vp_" + slotId);
+          const hint = document.getElementById("hint_" + slotId);
+          img.onload = async function() {
+            const vpRect = vp.getBoundingClientRect();
+            photoStates[slotId].baseScale = Math.max(vpRect.width / img.naturalWidth, vpRect.height / img.naturalHeight);
+            photoStates[slotId].x = 0;
+            photoStates[slotId].y = 0;
+            photoStates[slotId].scale = 1;
+            document.getElementById("zoom_" + slotId).value = 100;
+            document.getElementById("zoomLabel_" + slotId).textContent = "100%";
+            img.style.display = "block";
+            hint.style.display = "none";
+            vp.classList.add("has-image");
+            updatePhotoTransform(slotId);
+
+            const badge = document.getElementById("badge_" + slotId);
+            if (badge) badge.style.display = "flex";
+
+            if (scrapIndex > 0) {
+              await callRealVisionAI(img, scrapIndex);
+            }
+            resolve();
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleBatchPhotos(event) {
+      const files = event.target.files;
+      if (!files || files.length === 0) return;
+      const count = Math.min(files.length, SLOT_ORDER.length);
+      document.getElementById("batchStatusText").textContent = "⏳ 正在排入 " + count + " 張照片並依序進行 AI 看圖判讀...";
+      
+      for (let i = 0; i < count; i++) {
+        await applyImageToSlot(files[i], SLOT_ORDER[i], i);
+        if (i > 0 && i < count - 1) {
+          await new Promise(r => setTimeout(r, 600));
+        }
+      }
+      
+      document.getElementById("batchStatusText").textContent = "✅ 全部 " + count + " 張照片已完成自動看圖判讀！";
+      event.target.value = "";
+    }
+    function loadSinglePhoto(event, id, scrapIndex) {
+      const file = event.target.files[0];
+      if (file) applyImageToSlot(file, id, scrapIndex);
+    }
+
+    function updatePhotoTransform(id) {
+      const img = document.getElementById("img_" + id);
+      const st = photoStates[id];
+      const finalScale = st.baseScale * st.scale;
+      img.style.transform = `translate(calc(-50% + ${st.x}px), calc(-50% + ${st.y}px)) scale(${finalScale})`;
+    }
+
+    function setPhotoZoom(id, percentVal) {
+      const st = photoStates[id];
+      st.scale = parseFloat(percentVal) / 100;
+      document.getElementById("zoomLabel_" + id).textContent = Math.round(percentVal) + "%";
+      updatePhotoTransform(id);
+    }
+
+    function resetPhotoTransform(id) {
+      const st = photoStates[id];
+      st.x = 0; st.y = 0; st.scale = 1;
+      document.getElementById("zoom_" + id).value = 100;
+      document.getElementById("zoomLabel_" + id).textContent = "100%";
+      updatePhotoTransform(id);
+    }
+
+    function bindDragAndPinch(id) {
+      const vp = document.getElementById("vp_" + id);
+      const st = photoStates[id];
+
+      vp.addEventListener("touchstart", (e) => {
+        if (!vp.classList.contains("has-image")) return;
+        if (e.touches.length === 1) {
+          st.isDragging = true;
+          st.startX = e.touches[0].clientX - st.x;
+          st.startY = e.touches[0].clientY - st.y;
+        } else if (e.touches.length === 2) {
+          st.isDragging = false;
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          st.pinchDist = Math.hypot(dx, dy);
+          st.pinchScale = st.scale;
+        }
+      }, { passive: true });
+
+      vp.addEventListener("touchmove", (e) => {
+        if (!vp.classList.contains("has-image")) return;
+        if (e.touches.length === 1 && st.isDragging) {
+          st.x = e.touches[0].clientX - st.startX;
+          st.y = e.touches[0].clientY - st.startY;
+          updatePhotoTransform(id);
+        } else if (e.touches.length === 2 && st.pinchDist > 0) {
+          e.preventDefault();
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const ratio = Math.hypot(dx, dy) / st.pinchDist;
+          const nextPercent = Math.min(300, Math.max(20, st.pinchScale * ratio * 100));
+          document.getElementById("zoom_" + id).value = nextPercent;
+          setPhotoZoom(id, nextPercent);
+        }
+      }, { passive: false });
+
+      vp.addEventListener("touchend", () => { st.isDragging = false; st.pinchDist = 0; });
+
+      vp.addEventListener("mousedown", (e) => {
+        if (!vp.classList.contains("has-image")) return;
+        st.isDragging = true;
+        st.startX = e.clientX - st.x;
+        st.startY = e.clientY - st.y;
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!st.isDragging) return;
+        st.x = e.clientX - st.startX;
+        st.y = e.clientY - st.startY;
+        updatePhotoTransform(id);
+      });
+      window.addEventListener("mouseup", () => { st.isDragging = false; });
+    }
+
+    document.getElementById("slot_hero_photo").innerHTML = buildPhotoWidget("hero_photo", "第 1 格：幼兒封面照片", 0);
+    bindDragAndPinch("hero_photo");
+
+    for (let idx = 1; idx <= 4; idx++) {
+      const rowContainer = document.getElementById("scrapbook_row_" + idx);
+      const photoId = "scrap_photo_" + idx;
+      let linesHtml = "";
+      for (let lineNum = 1; lineNum <= 10; lineNum++) {
+        linesHtml += `<input type="text" id="scrap_${idx}_line_${lineNum}" class="ruled-line-input save-field editable-cell">`;
+      }
+      rowContainer.innerHTML = `<div class="scrapbook-photo-col">${buildPhotoWidget(photoId, "第 " + (idx + 1) + " 格：幼兒寫真照片", idx)}</div><div class="scrapbook-lines-col">${linesHtml}</div>`;
+      bindDragAndPinch(photoId);
+    }
+
+    const STORAGE_KEY = "yunlin_baby_all_in_one_v3";
+
+    function saveFormData() {
+      const payload = {
+        fontCn: document.getElementById("globalFontSelect").value,
+        lineThick: document.getElementById("lineThickSelect").value,
+        uiScale: document.getElementById("uiScaleSelect").value,
+        fields: {},
+        styles: {}
+      };
+      document.querySelectorAll(".save-field").forEach(el => {
+        payload.fields[el.id] = el.value;
+        payload.styles[el.id] = {
+          fontSize: el.style.fontSize || "",
+          fontWeight: el.style.fontWeight || "",
+          fontFamily: el.style.fontFamily || ""
+        };
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      alert("✅ 已儲存所有資料與字體設定！");
+    }
+
+    function loadFormData() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const payload = JSON.parse(raw);
+        if (payload.fontCn) document.getElementById("globalFontSelect").value = payload.fontCn;
+        if (payload.lineThick) document.getElementById("lineThickSelect").value = payload.lineThick;
+        if (payload.uiScale) document.getElementById("uiScaleSelect").value = payload.uiScale;
+        updateGlobalStyle();
+
+        if (payload.fields) {
+          Object.keys(payload.fields).forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = payload.fields[id];
+            const syncInput = document.querySelector(`[data-sync="${id}"]`);
+            if (syncInput) syncInput.value = payload.fields[id];
+          });
+        }
+        if (payload.styles) {
+          Object.keys(payload.styles).forEach(id => {
+            const el = document.getElementById(id);
+            const st = payload.styles[id];
+            if (el && st) {
+              if (st.fontSize) el.style.fontSize = st.fontSize;
+              if (st.fontWeight) el.style.fontWeight = st.fontWeight;
+              if (st.fontFamily) el.style.fontFamily = st.fontFamily;
+            }
+          });
+        }
+      } catch (e) {}
+    }
+
+    function clearFormData() {
+      if (!confirm("確定要清空所有輸入的文字與照片嗎？")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      document.querySelectorAll(".save-field, [data-sync]").forEach(el => {
+        el.value = "";
+        el.style.fontSize = "";
+        el.style.fontWeight = "";
+        el.style.fontFamily = "";
+      });
+      SLOT_ORDER.forEach(id => {
+        const img = document.getElementById("img_" + id);
+        const vp = document.getElementById("vp_" + id);
+        const hint = document.getElementById("hint_" + id);
+        const badge = document.getElementById("badge_" + id);
+        if (img) { img.src = ""; img.style.display = "none"; }
+        if (vp) vp.classList.remove("has-image");
+        if (hint) hint.style.display = "flex";
+        if (badge) badge.style.display = "none";
+        resetPhotoTransform(id);
+      });
+    }
+
+    injectAiKeyBar();
+    initPhraseLibrary();
+    attachCellResizers();
+    loadFormData();
+  </script>
+</body>
+</html>
