@@ -1640,14 +1640,23 @@
           const shareFile = new File([fileBlob], fileName, { type: "application/json" });
 
           // 優先呼叫手機/系統原生分享面板（可直接點 LINE 傳送）
+          // 嘗試呼叫手機原生分享面板，若瀏覽器不支援或阻擋權限則自動改為直接下載檔案
+          let sharedOk = false;
           if (navigator.canShare && navigator.canShare({ files: [shareFile] })) {
-            await navigator.share({
-              title: safeName,
-              text: `這是「${record.title}」的寶寶成長檔案，請打開寶寶成長檔案網頁後點選「📥 匯入別人分享的檔案」即可查看或修改！`,
-              files: [shareFile]
-            });
-          } else {
-            // 電腦版不支援直接分享檔案時，自動下載 .json 檔讓您傳給對方
+            try {
+              await navigator.share({
+                title: safeName,
+                text: `這是「${record.title}」的寶寶成長檔案，請打開網頁點「📥 匯入別人分享的檔案」即可查看！`,
+                files: [shareFile]
+              });
+              sharedOk = true;
+            } catch (shareErr) {
+              if (shareErr.name === "AbortError") return; // 使用者自己按取消
+              sharedOk = false; // 權限被擋時自動改走下方直接下載
+            }
+          }
+
+          if (!sharedOk) {
             const url = URL.createObjectURL(fileBlob);
             const a = document.createElement("a");
             a.href = url;
@@ -1655,9 +1664,10 @@
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            alert(`✅ 已下載「${fileName}」！\n\n請將這個檔案透過 LINE 或 Email 傳給對方，對方打開同一個網頁後點「📥 匯入別人分享的檔案」就能直接開啟查看！`);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            alert(`✅ 已下載「${fileName}」！\n\n請到手機的「下載」資料夾找到這個檔案，透過 LINE 傳給對方；對方打開網頁後點「📥 匯入別人分享的檔案」即可開啟！`);
           }
+
         } catch (err) {
           if (err.name !== "AbortError") {
             alert("匯出分享失敗：" + err.message);
