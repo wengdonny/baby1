@@ -1085,19 +1085,29 @@
         ageInput.value = "紀錄日期早於生日";
         return;
       }
+
       let years = recDate.getFullYear() - birthDate.getFullYear();
       let months = recDate.getMonth() - birthDate.getMonth();
       let days = recDate.getDate() - birthDate.getDate();
-      if (days < 0) months -= 1;
-      if (months < 0) { years -= 1; months += 12; }
 
-      if (years > 0 && months > 0) ageInput.value = `${years}歲${months}個月`;
-      else if (years > 0 && months === 0) ageInput.value = `${years}歲`;
-      else if (months > 0) ageInput.value = `${months}個月`;
-      else {
-        const diffDays = Math.max(0, Math.floor((recDate - birthDate) / 86400000));
-        ageInput.value = `未滿1個月（${diffDays}天）`;
+      if (days < 0) {
+        months -= 1;
+        const prevMonthLastDay = new Date(recDate.getFullYear(), recDate.getMonth(), 0).getDate();
+        days += prevMonthLastDay;
       }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      const parts = [];
+      if (years > 0) parts.push(`${years}歲`);
+      if (months > 0) parts.push(`${months}個月`);
+      if (days > 0 || parts.length === 0) {
+        parts.push(parts.length > 0 ? `又${days}天` : `${days}天`);
+      }
+
+      ageInput.value = parts.join("");
     }
 
     document.getElementById("recDate").addEventListener("change", calculateBabyAgeText);
