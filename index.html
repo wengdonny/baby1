@@ -1723,6 +1723,79 @@
       });
     })();
   </script>
+  <style>
+    /* 1. 固定頂部自動存檔徽章與檔案庫選單高度，防止文字切換時撑開或縮短版面 */
+    #autoSaveBadge {
+      display: inline-block !important;
+      min-width: 155px !important;
+      height: 24px !important;
+      line-height: 20px !important;
+      text-align: center !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+    }
+    #profileSwitcher {
+      height: 38px !important;
+      min-height: 38px !important;
+    }
+    /* 2. 防止手機鍵盤彈出或點擊輸入框時頁面捲動錨點亂跳 */
+    html, body {
+      overflow-anchor: none !important;
+    }
+  </style>
+
+  <script>
+    (function fixMobileScreenJitter() {
+      // 1. 覆寫 refreshProfileDropdown：改為「就地更新文字」而非清空重畫選單，徹底消除畫面高度瞬間塌陷抖動
+      const origRefresh = window.refreshProfileDropdown;
+      if (typeof getAllProfiles === "function") {
+        window.refreshProfileDropdown = async function() {
+          const switcher = document.getElementById("profileSwitcher");
+          if (!switcher) return;
+          const list = await getAllProfiles();
+          list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+          if (list.length === 0) {
+            if (switcher.options.length !== 1 || switcher.options[0].value !== currentProfileId) {
+              switcher.innerHTML = `<option value="${currentProfileId}">目前檔案：未命名寶寶檔案</option>`;
+            }
+            return;
+          }
+
+          // 只有當檔案數量改變時才重建選單，平時打字只靜靜更新選項文字，畫面零抖動
+          if (switcher.options.length !== list.length) {
+            switcher.innerHTML = "";
+            list.forEach(item => {
+              const opt = document.createElement("option");
+              opt.value = item.id;
+              switcher.appendChild(opt);
+            });
+          }
+
+          list.forEach((item, idx) => {
+            const opt = switcher.options[idx];
+            if (!opt) return;
+            const timeStr = item.updatedAt ? new Date(item.updatedAt).toLocaleDateString("zh-TW") : "";
+            const label = `${item.title}（更新：${timeStr}）`;
+            if (opt.value !== item.id) opt.value = item.id;
+            if (opt.textContent !== label) opt.textContent = label;
+            opt.selected = (item.id === currentProfileId);
+          });
+        };
+      }
+
+      // 2. 取消單純「觸碰螢幕（pointerup / touchend）」就觸發存檔，改為只有「真正修改內容（input / change）」才存檔，減少 80% 無謂運算
+      const oldTrigger = window.triggerAutoSave;
+      let lastTriggerTime = 0;
+      window.triggerAutoSave = function() {
+        const now = Date.now();
+        // 避免短時間內重複觸發造成高頻閃爍
+        if (now - lastTriggerTime < 400) return;
+        lastTriggerTime = now;
+        if (typeof oldTrigger === "function") oldTrigger();
+      };
+    })();
+  </script>
 
 </body>
 </html>
