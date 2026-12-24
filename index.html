@@ -496,13 +496,18 @@
         pdf.addImage(imgData, "JPEG", offsetX, offsetY, drawW, drawH);
       }
 
-      const filename = "寶寶成長檔案.pdf";
+      const defaultName = "寶寶成長檔案";
+      const inputName = prompt("請輸入 PDF 檔案名稱（不用打 .pdf）", defaultName);
+      if (inputName === null) return;
+      const cleanName = (inputName.trim() || defaultName).replace(/\.pdf$/i, "");
+      const filename = cleanName + ".pdf";
+
       const pdfBlob = pdf.output("blob");
       const pdfFile = new File([pdfBlob], filename, { type: "application/pdf" });
 
       if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
         try {
-          await navigator.share({ files: [pdfFile], title: filename });
+          await navigator.share({ files: [pdfFile] });
           return;
         } catch (shareErr) {
           if (shareErr && shareErr.name === "AbortError") return;
@@ -510,6 +515,7 @@
       }
 
       pdf.save(filename);
+
     } catch (err) {
       alert("匯出失敗：" + (err && err.message ? err.message : err));
     }
