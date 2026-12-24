@@ -471,16 +471,48 @@
           backgroundColor: "#ffffff",
           windowWidth: 1200,
           onclone: (doc) => {
-            doc.querySelectorAll(".no-print").forEach((el) => {
-              el.style.display = "none";
-            });
+            const hide = (el) => {
+              el.style.setProperty("display", "none", "important");
+            };
+
+            const style = doc.createElement("style");
+            style.textContent = `
+              .no-print, .inline-helper-select { display: none !important; }
+              textarea { resize: none !important; }
+              .a4-page {
+                width: 210mm !important;
+                max-width: 210mm !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+              }
+            `;
+            doc.head.appendChild(style);
+
+            doc.querySelectorAll(".no-print, .inline-helper-select").forEach(hide);
+
             const target = doc.querySelectorAll(".a4-page")[i];
             if (target) {
-              target.style.width = "210mm";
-              target.style.maxWidth = "210mm";
-              target.style.margin = "0";
-              target.style.boxShadow = "none";
-              target.style.filter = "grayscale(100%)";
+              target.querySelectorAll("button").forEach((btn) => {
+                const t = (btn.textContent || "").trim();
+                if (
+                  t.includes("AI") ||
+                  t.includes("幫我寫") ||
+                  t.includes("判讀") ||
+                  t.includes("換這張") ||
+                  t.includes("置中")
+                ) {
+                  hide(btn);
+                }
+              });
+
+              target.querySelectorAll("select").forEach((sel) => {
+                const firstOpt = sel.options && sel.options[0] ? sel.options[0].text : "";
+                if (firstOpt.includes("選用") || sel.classList.contains("inline-helper-select")) {
+                  hide(sel);
+                }
+              });
+
+              target.style.setProperty("filter", "grayscale(100%)", "important");
             }
           }
         });
@@ -515,7 +547,6 @@
       }
 
       pdf.save(filename);
-
     } catch (err) {
       alert("匯出失敗：" + (err && err.message ? err.message : err));
     }
@@ -525,6 +556,7 @@
     exportCleanPDF();
   };
 </script>
+
 
 <body>
 
