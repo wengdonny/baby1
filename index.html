@@ -432,23 +432,65 @@
     }
   </style>
 </head>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
 <script>
   async function exportCleanPDF() {
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
     const pages = document.querySelectorAll(".a4-page");
 
-    for (let i = 0; i < pages.length; i++) {
-      const canvas = await html2canvas(pages[i], {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: "#ffffff"
+    const hiddenEls = document.querySelectorAll(".no-print");
+    hiddenEls.forEach(el => {
+      el.dataset.prevDisplay = el.style.display;
+      el.style.display = "none";
+    });
+
+    try {
+      for (let i = 0; i < pages.length; i++) {
+        const canvas = await html2canvas(pages[i], {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: "#ffffff",
+          windowWidth: 1200,
+          onclone: (doc) => {
+            doc.querySelectorAll(".no-print").forEach(el => {
+              el.style.display = "none";
+            });
+            const clonedPages = doc.querySelectorAll(".a4-page");
+            const target = clonedPages[i];
+            if (target) {
+              target.style.width = "210mm";
+              target.style.maxWidth = "210mm";
+              target.style.margin = "0";
+              target.style.boxShadow = "none";
+            }
+          }
+        });
+
+        const ctx = canvas.getContext("2d");
+        const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const d = img.data;
+        for (let p = 0; p < d.length; p += 4) {
+          const gray = d[p] * 0.299 + d[p + 1] * 0.587 + d[p + 2] * 0.114;
+          d[p] = gray;
+          d[p + 1] = gray;
+          d[p + 2] = gray;
+        }
+        ctx.putImageData(img, 0, 0);
+
+        const imgData = canvas.toDataURL("image/jpeg", 0.95);
+        const ratio = Math.min(210 / canvas.width, 297 / canvas.height);
+        const drawW = canvas.width * ratio;
+        const drawH = canvas.height * ratio;
+        const offsetX = (210 - drawW) / 2;
+        const offsetY = (297 - drawH) / 2;
+
+        if (i > 0) pdf.addPage();
+        pdf.addImage(imgData, "JPEG", offsetX, offsetY, drawW, drawH);
+      }
+    } finally {
+      hiddenEls.forEach(el => {
+        el.style.display = el.dataset.prevDisplay || "";
       });
-      const imgData = canvas.toDataURL("image/jpeg", 0.95);
-      if (i > 0) pdf.addPage();
-      pdf.addImage(imgData, "JPEG", 0, 0, 210, 297);
     }
 
     const filename = "寶寶成長檔案.pdf";
