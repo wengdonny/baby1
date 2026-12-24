@@ -1796,6 +1796,52 @@
       };
     })();
   </script>
+  <script>
+    // ==========================================
+    // 解除 50 字硬性卡字限制：自由輸入不卡字，AI 盡量寫在 50 字內且完整不截斷
+    // ==========================================
+    (function removeHardCharLimit() {
+      // 1. 移除所有輸入框與文字框的 maxlength="50" 限制，打字再也不會被卡住
+      document.querySelectorAll("input, textarea").forEach(el => {
+        el.removeAttribute("maxlength");
+      });
 
+      // 2. 放寬選單填入時的截取上限（改為 200 字，完整保留整句話）
+      document.querySelectorAll(".inline-helper-select").forEach(sel => {
+        const clone = sel.cloneNode(true);
+        sel.parentNode.replaceChild(clone, sel);
+        clone.addEventListener("change", function() {
+          if (!this.value) return;
+          const bar = this.closest(".inline-helper-bar");
+          const targetId = bar ? bar.getAttribute("data-for") : null;
+          const targetEl = targetId ? document.getElementById(targetId) : null;
+          if (targetEl) {
+            targetEl.value = this.value;
+            this.value = "";
+            if (typeof window.triggerAutoSave === "function") window.triggerAutoSave();
+          }
+        });
+      });
+
+      // 3. 修改 AI 提示詞：引導 AI 盡量精簡在 50 字內，但允許最多到 65 字把句子完整收尾、絕不硬切卡字
+      const prevFetch = window.fetch;
+      window.fetch = function(url, options) {
+        if (typeof url === "string" && url.includes("https://googleapis.com") && options && options.body) {
+          try {
+            const bodyObj = JSON.parse(options.body);
+            const parts = bodyObj?.contents?.[0]?.parts;
+            if (Array.isArray(parts) && parts[0] && typeof parts[0].text === "string") {
+              parts[0].text = parts[0].text
+                .replace(/總字數必須在 50 個中文字以內/g, "字數盡量精簡控制在 40 到 50 個中文字左右（最多不超過 60 字）")
+                .replace(/總字數控制在 35 到 48 個中文字之間/g, "字數盡量精簡控制在 35 到 50 個中文字左右（最多不超過 60 字）")
+                + "【重要】：務必讓整句話自然完整收尾並加上句號，絕對不要寫到一半斷掉或卡字。";
+              options.body = JSON.stringify(bodyObj);
+            }
+          } catch (e) {}
+        }
+        return prevFetch.apply(this, arguments);
+      };
+    })();
+  </script>
 </body>
 </html>
