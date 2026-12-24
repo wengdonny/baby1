@@ -1992,6 +1992,15 @@
         height: 96mm !important;
       }
     }
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  a[href]:after {
+    content: none !important;
+  }
+}
+
   </style>
 
   <script>
