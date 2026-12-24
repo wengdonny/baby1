@@ -2000,9 +2000,18 @@
     content: none !important;
   }
 }
+@media print {
+  @page {
+    @top-left { content: none; }
+    @top-center { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-center { content: none; }
+    @bottom-right { content: none; }
+  }
+}
 
   </style>
-
   <script>
     // ==========================================
     // 終極解法：列印前將手機上調好的相框畫面「1:1 高畫質繪製成固定圖片」，徹底杜絕跑位
