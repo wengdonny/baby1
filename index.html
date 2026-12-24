@@ -394,7 +394,6 @@
     }
 
     @media print {
-      @page { size: A4 portrait; margin: 0 !important; }
       html, body {
         width: 210mm !important;
         margin: 0 !important;
@@ -1846,10 +1845,6 @@
   <style>
     /* 1. 徹底修正 iOS Safari 列印多出空白頁（8頁變回精準4頁） */
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 0 !important;
-      }
       html, body {
         width: 210mm !important;
         height: auto !important;
@@ -1889,10 +1884,6 @@
 
   <style>
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 0 !important;
-      }
       html, body {
         width: 210mm !important;
         height: auto !important;
@@ -1956,10 +1947,6 @@
 
     /* 3. A4 列印設定：精準維持 4 頁無空白頁 */
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 0 !important;
-      }
       html, body {
         width: 210mm !important;
         height: auto !important;
@@ -2002,6 +1989,16 @@
   }
 }
 @page {
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-center { content: none; }
+  @bottom-right { content: none; }
+}
+@page {
+  size: A4 portrait;
+  margin: 0;
   @top-left { content: none; }
   @top-center { content: none; }
   @top-right { content: none; }
