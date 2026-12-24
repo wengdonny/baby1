@@ -1992,6 +1992,7 @@
         height: 96mm !important;
       }
     }
+
 @media print {
   .no-print {
     display: none !important;
@@ -2000,17 +2001,14 @@
     content: none !important;
   }
 }
-@media print {
-  @page {
-    @top-left { content: none; }
-    @top-center { content: none; }
-    @top-right { content: none; }
-    @bottom-left { content: none; }
-    @bottom-center { content: none; }
-    @bottom-right { content: none; }
-  }
+@page {
+  @top-left { content: none; }
+  @top-center { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-center { content: none; }
+  @bottom-right { content: none; }
 }
-
   </style>
   <script>
     // ==========================================
