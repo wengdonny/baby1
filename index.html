@@ -1925,79 +1925,158 @@
     }
   </style>
 
+  <style>
+    /* 1. 讓手機編輯時的相框「長寬比例」與 A4 列印時 100% 完全一致 */
+    @media screen and (max-width: 820px) {
+      .hero-photo-wrapper .photo-viewport {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 184 / 158 !important;
+      }
+      .scrapbook-photo-col .photo-viewport {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 88 / 96 !important;
+      }
+    }
+
+    /* 2. 列印快照圖片樣式：100% 填滿相框，絕不位移或變形 */
+    .print-frozen-snapshot {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: fill !important;
+      transform: none !important;
+      max-width: none !important;
+      max-height: none !important;
+      z-index: 50 !important;
+      display: block !important;
+    }
+
+    /* 3. A4 列印設定：精準維持 4 頁無空白頁 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0 !important;
+      }
+      html, body {
+        width: 210mm !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        transform: none !important;
+      }
+      .a4-page {
+        width: 210mm !important;
+        height: 285mm !important;
+        min-height: 285mm !important;
+        max-height: 285mm !important;
+        margin: 0 !important;
+        padding: 9mm 13mm !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        page-break-after: auto !important;
+        break-after: auto !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .hero-photo-wrapper .photo-viewport {
+        width: 184mm !important;
+        height: 158mm !important;
+      }
+      .scrapbook-photo-col .photo-viewport {
+        width: 88mm !important;
+        height: 96mm !important;
+      }
+    }
+  </style>
+
   <script>
     // ==========================================
-    // 照片「所見即所得」換算：完全維持您在手機拉好的構圖比例，不強制滿版裁切
+    // 終極解法：列印前將手機上調好的相框畫面「1:1 高畫質繪製成固定圖片」，徹底杜絕跑位
     // ==========================================
-    (function fixWysiwygPhotoPrint() {
-      let savedMobileStates = null;
+    (function enableFrozenSnapshotPrint() {
+      // 確保手機載入時相框比例已套用後才計算初始照片比例
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          if (typeof SLOT_ORDER === "undefined" || typeof photoStates === "undefined") return;
+          SLOT_ORDER.forEach(slotId => {
+            const vp = document.getElementById("vp_" + slotId);
+            const img = document.getElementById("img_" + slotId);
+            const st = photoStates[slotId];
+            if (vp && img && st && img.naturalWidth > 0 && img.style.display !== "none") {
+              const rect = vp.getBoundingClientRect();
+              if (rect.width > 0 && rect.height > 0) {
+                st.baseScale = Math.max(rect.width / img.naturalWidth, rect.height / img.naturalHeight);
+                if (typeof updatePhotoTransform === "function") updatePhotoTransform(slotId);
+              }
+            }
+          });
+        }, 350);
+      });
 
-      function syncPhotoCompositionForPrint() {
+      function freezeAllPhotosToCanvasSnapshots() {
         if (typeof SLOT_ORDER === "undefined" || typeof photoStates === "undefined") return;
-        savedMobileStates = {};
 
         SLOT_ORDER.forEach(slotId => {
           const vp = document.getElementById("vp_" + slotId);
           const img = document.getElementById("img_" + slotId);
           const st = photoStates[slotId];
-          if (!vp || !img || !st || !img.src || img.style.display === "none") return;
+          if (!vp || !img || !st || !img.src || img.style.display === "none" || !img.naturalWidth) return;
 
-          const oldRect = vp.getBoundingClientRect();
-          if (oldRect.width <= 0 || oldRect.height <= 0) return;
+          // 移除舊快照
+          const oldSnap = vp.querySelector(".print-frozen-snapshot");
+          if (oldSnap) oldSnap.remove();
 
-          savedMobileStates[slotId] = {
-            baseScale: st.baseScale,
-            x: st.x,
-            y: st.y
-          };
+          const vpRect = vp.getBoundingClientRect();
+          if (vpRect.width <= 0 || vpRect.height <= 0) return;
 
-          // A4 列印時相框的實際寬高
-          const printW = (slotId === "hero_photo") ? (184 * 3.7795) : (88 * 3.7795);
-          const printH = (slotId === "hero_photo") ? (158 * 3.7795) : (96 * 3.7795);
+          // 建立高解析度畫布（3倍超採樣，列印出來極度清晰）
+          const dpr = 3;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(vpRect.width * dpr);
+          canvas.height = Math.round(vpRect.height * dpr);
+          const ctx = canvas.getContext("2d");
 
-          // 使用「較小倍率（contain）」等比例對應，保證手機框裡看得到的畫面在列印時 100% 完整保留、絕不放大裁切
-          const ratioX = printW / oldRect.width;
-          const ratioY = printH / oldRect.height;
-          const fitRatio = Math.min(ratioX, ratioY);
+          // 填上白底（若您故意把照片縮小留白邊，白邊也會一模一樣保留）
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-          st.baseScale = st.baseScale * fitRatio;
-          st.x = st.x * fitRatio;
-          st.y = st.y * fitRatio;
+          // 完全複製您在手機相框裡看到的座標與縮放倍率繪製
+          const finalScale = st.baseScale * st.scale;
+          const drawW = img.naturalWidth * finalScale * dpr;
+          const drawH = img.naturalHeight * finalScale * dpr;
+          const centerX = (vpRect.width / 2 + st.x) * dpr;
+          const centerY = (vpRect.height / 2 + st.y) * dpr;
 
-          if (typeof updatePhotoTransform === "function") {
-            updatePhotoTransform(slotId);
-          }
+          ctx.drawImage(img, centerX - drawW / 2, centerY - drawH / 2, drawW, drawH);
+
+          // 產生固定不變的靜態快照圖蓋在相框上
+          const snapImg = document.createElement("img");
+          snapImg.className = "print-frozen-snapshot";
+          snapImg.src = canvas.toDataURL("image/jpeg", 0.95);
+          vp.appendChild(snapImg);
         });
       }
 
-      function restorePhotosAfterPrint() {
-        if (!savedMobileStates || typeof SLOT_ORDER === "undefined") return;
-        SLOT_ORDER.forEach(slotId => {
-          const backup = savedMobileStates[slotId];
-          const st = photoStates[slotId];
-          if (backup && st) {
-            st.baseScale = backup.baseScale;
-            st.x = backup.x;
-            st.y = backup.y;
-            if (typeof updatePhotoTransform === "function") {
-              updatePhotoTransform(slotId);
-            }
-          }
-        });
-        savedMobileStates = null;
+      function removeFrozenSnapshots() {
+        document.querySelectorAll(".print-frozen-snapshot").forEach(el => el.remove());
       }
 
-      window.addEventListener("beforeprint", syncPhotoCompositionForPrint);
-      window.addEventListener("afterprint", restorePhotosAfterPrint);
+      window.addEventListener("beforeprint", freezeAllPhotosToCanvasSnapshots);
+      window.addEventListener("afterprint", removeFrozenSnapshots);
 
       const printBtn = document.querySelector(".btn-print");
       if (printBtn) {
         printBtn.onclick = function() {
-          syncPhotoCompositionForPrint();
+          freezeAllPhotosToCanvasSnapshots();
           setTimeout(() => {
             window.print();
-            setTimeout(restorePhotosAfterPrint, 1000);
-          }, 80);
+            setTimeout(removeFrozenSnapshots, 1500);
+          }, 120);
         };
       }
     })();
