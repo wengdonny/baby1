@@ -2112,93 +2112,130 @@
   @bottom-right { content: none; }
 }
   </style>
-  <script>
-    // ==========================================
-    // 終極解法：列印前將手機上調好的相框畫面「1:1 高畫質繪製成固定圖片」，徹底杜絕跑位
-    // ==========================================
-    (function enableFrozenSnapshotPrint() {
-      // 確保手機載入時相框比例已套用後才計算初始照片比例
-      window.addEventListener("load", () => {
-        setTimeout(() => {
-          if (typeof SLOT_ORDER === "undefined" || typeof photoStates === "undefined") return;
-          SLOT_ORDER.forEach(slotId => {
-            const vp = document.getElementById("vp_" + slotId);
-            const img = document.getElementById("img_" + slotId);
-            const st = photoStates[slotId];
-            if (vp && img && st && img.naturalWidth > 0 && img.style.display !== "none") {
-              const rect = vp.getBoundingClientRect();
-              if (rect.width > 0 && rect.height > 0) {
-                st.baseScale = Math.max(rect.width / img.naturalWidth, rect.height / img.naturalHeight);
-                if (typeof updatePhotoTransform === "function") updatePhotoTransform(slotId);
-              }
+<script>
+  function loadScriptOnce(url, isReady) {
+    if (isReady()) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = url;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error("無法載入元件：" + url));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function ensurePdfLibs() {
+    const cdnBase = "https://" + ["cdnjs", "cloudflare", "com"].join(".") + "/ajax/libs/";
+    await loadScriptOnce(
+      cdnBase + "html2canvas/1.4.1/html2canvas.min.js",
+      () => Boolean(window.html2canvas)
+    );
+    await loadScriptOnce(
+      cdnBase + "jspdf/2.5.1/jspdf.umd.min.js",
+      () => Boolean(window.jspdf && window.jspdf.jsPDF)
+    );
+  }
+
+  async function exportCleanPDF() {
+    try {
+      await ensurePdfLibs();
+
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const pages = document.querySelectorAll(".a4-page");
+
+      for (let i = 0; i < pages.length; i++) {
+        const canvas = await window.html2canvas(pages[i], {
+          scale: 1.5,
+          useCORS: true,
+          backgroundColor: "#ffffff",
+          windowWidth: 1200,
+          onclone: (doc) => {
+            doc.querySelectorAll(".no-print, .inline-helper-select").forEach((el) => {
+              el.style.display = "none";
+            });
+
+            const target = doc.querySelectorAll(".a4-page")[i];
+            if (target) {
+              target.querySelectorAll("button").forEach((btn) => {
+                const t = (btn.textContent || "").trim();
+                if (
+                  t.includes("AI") ||
+                  t.includes("幫我寫") ||
+                  t.includes("判讀") ||
+                  t.includes("換這張") ||
+                  t.includes("置中")
+                ) {
+                  btn.style.display = "none";
+                }
+              });
+
+              target.querySelectorAll("select").forEach((sel) => {
+                const firstOpt = sel.options && sel.options[0] ? sel.options[0].text : "";
+                if (firstOpt.includes("選用") || sel.classList.contains("inline-helper-select")) {
+                  sel.style.display = "none";
+                }
+              });
+
+              target.querySelectorAll("div, span").forEach((el) => {
+                const t = (el.textContent || "").trim();
+                if (
+                  el.children.length <= 4 &&
+                  (t.includes("準備就緒") || (t.includes("換這張") && t.includes("縮放")))
+                ) {
+                  el.style.display = "none";
+                }
+              });
+
+              target.style.width = "210mm";
+              target.style.maxWidth = "210mm";
+              target.style.margin = "0";
+              target.style.boxShadow = "none";
+              target.style.filter = "grayscale(100%)";
             }
-          });
-        }, 350);
-      });
-
-      function freezeAllPhotosToCanvasSnapshots() {
-        if (typeof SLOT_ORDER === "undefined" || typeof photoStates === "undefined") return;
-
-        SLOT_ORDER.forEach(slotId => {
-          const vp = document.getElementById("vp_" + slotId);
-          const img = document.getElementById("img_" + slotId);
-          const st = photoStates[slotId];
-          if (!vp || !img || !st || !img.src || img.style.display === "none" || !img.naturalWidth) return;
-
-          // 移除舊快照
-          const oldSnap = vp.querySelector(".print-frozen-snapshot");
-          if (oldSnap) oldSnap.remove();
-
-          const vpRect = vp.getBoundingClientRect();
-          if (vpRect.width <= 0 || vpRect.height <= 0) return;
-
-          // 建立高解析度畫布（3倍超採樣，列印出來極度清晰）
-          const dpr = 3;
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.round(vpRect.width * dpr);
-          canvas.height = Math.round(vpRect.height * dpr);
-          const ctx = canvas.getContext("2d");
-
-          // 填上白底（若您故意把照片縮小留白邊，白邊也會一模一樣保留）
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-          // 完全複製您在手機相框裡看到的座標與縮放倍率繪製
-          const finalScale = st.baseScale * st.scale;
-          const drawW = img.naturalWidth * finalScale * dpr;
-          const drawH = img.naturalHeight * finalScale * dpr;
-          const centerX = (vpRect.width / 2 + st.x) * dpr;
-          const centerY = (vpRect.height / 2 + st.y) * dpr;
-
-          ctx.drawImage(img, centerX - drawW / 2, centerY - drawH / 2, drawW, drawH);
-
-          // 產生固定不變的靜態快照圖蓋在相框上
-          const snapImg = document.createElement("img");
-          snapImg.className = "print-frozen-snapshot";
-          snapImg.src = canvas.toDataURL("image/jpeg", 0.95);
-          vp.appendChild(snapImg);
+          }
         });
+
+        const imgData = canvas.toDataURL("image/jpeg", 0.92);
+        const ratio = Math.min(210 / canvas.width, 297 / canvas.height);
+        const drawW = canvas.width * ratio;
+        const drawH = canvas.height * ratio;
+        const offsetX = (210 - drawW) / 2;
+        const offsetY = (297 - drawH) / 2;
+
+        if (i > 0) pdf.addPage();
+        pdf.addImage(imgData, "JPEG", offsetX, offsetY, drawW, drawH);
       }
 
-      function removeFrozenSnapshots() {
-        document.querySelectorAll(".print-frozen-snapshot").forEach(el => el.remove());
+      const defaultName = "寶寶成長檔案";
+      const inputName = prompt("請輸入 PDF 檔案名稱（不用打 .pdf）", defaultName);
+      if (inputName === null) return;
+      const cleanName = (inputName.trim() || defaultName).replace(/\.pdf$/i, "");
+      const filename = cleanName + ".pdf";
+
+      const pdfBlob = pdf.output("blob");
+      const pdfFile = new File([pdfBlob], filename, { type: "application/pdf" });
+
+      if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+        try {
+          await navigator.share({ files: [pdfFile] });
+          return;
+        } catch (shareErr) {
+          if (shareErr && shareErr.name === "AbortError") return;
+        }
       }
 
-      window.addEventListener("beforeprint", freezeAllPhotosToCanvasSnapshots);
-      window.addEventListener("afterprint", removeFrozenSnapshots);
+      pdf.save(filename);
+    } catch (err) {
+      alert("匯出失敗：" + (err && err.message ? err.message : err));
+    }
+  }
 
-      const printBtn = document.querySelector(".btn-print");
-      if (printBtn) {
-        printBtn.onclick = function() {
-          freezeAllPhotosToCanvasSnapshots();
-          setTimeout(() => {
-            window.print();
-            setTimeout(removeFrozenSnapshots, 1500);
-          }, 120);
-        };
-      }
-    })();
-  </script>
+  window.print = function () {
+    exportCleanPDF();
+  };
+</script>
+
 
 </body>
 </html>
