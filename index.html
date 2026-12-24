@@ -1887,14 +1887,52 @@
     }
   </style>
 
+  <style>
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0 !important;
+      }
+      html, body {
+        width: 210mm !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        transform: none !important;
+      }
+      .a4-page {
+        width: 210mm !important;
+        height: 286mm !important;
+        min-height: 286mm !important;
+        max-height: 286mm !important;
+        margin: 0 !important;
+        padding: 9mm 13mm !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        page-break-after: auto !important;
+        break-after: auto !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .hero-photo-wrapper .photo-viewport {
+        height: 158mm !important;
+      }
+      .scrapbook-photo-col .photo-viewport {
+        height: 96mm !important;
+      }
+    }
+  </style>
+
   <script>
     // ==========================================
-    // 2. 列印前自動把手機小相框的照片比例，無縫換算放大成 A4 大相框比例
+    // 照片「所見即所得」換算：完全維持您在手機拉好的構圖比例，不強制滿版裁切
     // ==========================================
-    (function fixPrintPhotoScaleAndPages() {
+    (function fixWysiwygPhotoPrint() {
       let savedMobileStates = null;
 
-      function recalcPhotosForPrint() {
+      function syncPhotoCompositionForPrint() {
         if (typeof SLOT_ORDER === "undefined" || typeof photoStates === "undefined") return;
         savedMobileStates = {};
 
@@ -1907,26 +1945,24 @@
           const oldRect = vp.getBoundingClientRect();
           if (oldRect.width <= 0 || oldRect.height <= 0) return;
 
-          // 備份手機畫面上的原始狀態
           savedMobileStates[slotId] = {
             baseScale: st.baseScale,
             x: st.x,
             y: st.y
           };
 
-          // A4 列印時相框的實際像素尺寸（96dpi 下 1mm ≈ 3.7795px）
-          // 第1格封面約 184mm x 158mm；第2~5格寫真約 88mm x 96mm
+          // A4 列印時相框的實際寬高
           const printW = (slotId === "hero_photo") ? (184 * 3.7795) : (88 * 3.7795);
           const printH = (slotId === "hero_photo") ? (158 * 3.7795) : (96 * 3.7795);
 
-          // 計算從手機相框放大到 A4 相框的倍率
+          // 使用「較小倍率（contain）」等比例對應，保證手機框裡看得到的畫面在列印時 100% 完整保留、絕不放大裁切
           const ratioX = printW / oldRect.width;
           const ratioY = printH / oldRect.height;
-          const coverRatio = Math.max(ratioX, ratioY);
+          const fitRatio = Math.min(ratioX, ratioY);
 
-          st.baseScale = st.baseScale * coverRatio;
-          st.x = st.x * ratioX;
-          st.y = st.y * ratioY;
+          st.baseScale = st.baseScale * fitRatio;
+          st.x = st.x * fitRatio;
+          st.y = st.y * fitRatio;
 
           if (typeof updatePhotoTransform === "function") {
             updatePhotoTransform(slotId);
@@ -1951,15 +1987,13 @@
         savedMobileStates = null;
       }
 
-      // 監聽系統列印事件（包含 Safari 選單點列印與網頁按鈕點列印）
-      window.addEventListener("beforeprint", recalcPhotosForPrint);
+      window.addEventListener("beforeprint", syncPhotoCompositionForPrint);
       window.addEventListener("afterprint", restorePhotosAfterPrint);
 
-      // 針對 iOS Safari 點擊「黑白列印 / 存PDF」按鈕時提前觸發換算
       const printBtn = document.querySelector(".btn-print");
       if (printBtn) {
         printBtn.onclick = function() {
-          recalcPhotosForPrint();
+          syncPhotoCompositionForPrint();
           setTimeout(() => {
             window.print();
             setTimeout(restorePhotosAfterPrint, 1000);
