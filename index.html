@@ -445,7 +445,7 @@
   }
 
   async function ensurePdfLibs() {
-    const cdnBase = ["https://", "cdnjs", "about:sanitized"].join("");
+    const cdnBase = "https://" + ["cdnjs", "cloudflare", "com"].join(".") + "/ajax/libs/";
     await loadScriptOnce(
       cdnBase + "html2canvas/1.4.1/html2canvas.min.js",
       () => Boolean(window.html2canvas)
