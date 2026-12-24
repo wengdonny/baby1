@@ -1843,5 +1843,131 @@
       };
     })();
   </script>
+  <style>
+    /* 1. 徹底修正 iOS Safari 列印多出空白頁（8頁變回精準4頁） */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0 !important;
+      }
+      html, body {
+        width: 210mm !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        transform: none !important;
+      }
+      .a4-page {
+        width: 210mm !important;
+        height: 288mm !important;
+        min-height: 288mm !important;
+        max-height: 288mm !important;
+        margin: 0 !important;
+        padding: 9mm 13mm !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .a4-page:last-of-type {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+      /* 強制讓列印時的相框尺寸與比例跟 A4 完全一致 */
+      .hero-photo-wrapper .photo-viewport {
+        height: 158mm !important;
+      }
+      .scrapbook-photo-col .photo-viewport {
+        height: 96mm !important;
+      }
+    }
+  </style>
+
+  <script>
+    // ==========================================
+    // 2. 列印前自動把手機小相框的照片比例，無縫換算放大成 A4 大相框比例
+    // ==========================================
+    (function fixPrintPhotoScaleAndPages() {
+      let savedMobileStates = null;
+
+      function recalcPhotosForPrint() {
+        if (typeof SLOT_ORDER === "undefined" || typeof photoStates === "undefined") return;
+        savedMobileStates = {};
+
+        SLOT_ORDER.forEach(slotId => {
+          const vp = document.getElementById("vp_" + slotId);
+          const img = document.getElementById("img_" + slotId);
+          const st = photoStates[slotId];
+          if (!vp || !img || !st || !img.src || img.style.display === "none") return;
+
+          const oldRect = vp.getBoundingClientRect();
+          if (oldRect.width <= 0 || oldRect.height <= 0) return;
+
+          // 備份手機畫面上的原始狀態
+          savedMobileStates[slotId] = {
+            baseScale: st.baseScale,
+            x: st.x,
+            y: st.y
+          };
+
+          // A4 列印時相框的實際像素尺寸（96dpi 下 1mm ≈ 3.7795px）
+          // 第1格封面約 184mm x 158mm；第2~5格寫真約 88mm x 96mm
+          const printW = (slotId === "hero_photo") ? (184 * 3.7795) : (88 * 3.7795);
+          const printH = (slotId === "hero_photo") ? (158 * 3.7795) : (96 * 3.7795);
+
+          // 計算從手機相框放大到 A4 相框的倍率
+          const ratioX = printW / oldRect.width;
+          const ratioY = printH / oldRect.height;
+          const coverRatio = Math.max(ratioX, ratioY);
+
+          st.baseScale = st.baseScale * coverRatio;
+          st.x = st.x * ratioX;
+          st.y = st.y * ratioY;
+
+          if (typeof updatePhotoTransform === "function") {
+            updatePhotoTransform(slotId);
+          }
+        });
+      }
+
+      function restorePhotosAfterPrint() {
+        if (!savedMobileStates || typeof SLOT_ORDER === "undefined") return;
+        SLOT_ORDER.forEach(slotId => {
+          const backup = savedMobileStates[slotId];
+          const st = photoStates[slotId];
+          if (backup && st) {
+            st.baseScale = backup.baseScale;
+            st.x = backup.x;
+            st.y = backup.y;
+            if (typeof updatePhotoTransform === "function") {
+              updatePhotoTransform(slotId);
+            }
+          }
+        });
+        savedMobileStates = null;
+      }
+
+      // 監聽系統列印事件（包含 Safari 選單點列印與網頁按鈕點列印）
+      window.addEventListener("beforeprint", recalcPhotosForPrint);
+      window.addEventListener("afterprint", restorePhotosAfterPrint);
+
+      // 針對 iOS Safari 點擊「黑白列印 / 存PDF」按鈕時提前觸發換算
+      const printBtn = document.querySelector(".btn-print");
+      if (printBtn) {
+        printBtn.onclick = function() {
+          recalcPhotosForPrint();
+          setTimeout(() => {
+            window.print();
+            setTimeout(restorePhotosAfterPrint, 1000);
+          }, 80);
+        };
+      }
+    })();
+  </script>
+
 </body>
 </html>
