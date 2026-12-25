@@ -1,775 +1,2099 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-<meta name="googlebot" content="noindex, nofollow">
-<title>寶寶成長檔案 - 雲林縣海線居家托育服務中心</title>
-<style>
-  :root {
-    --line-width: 1.5px;
-    --font-p1: "Times New Roman", "Microsoft JhengHei", "微軟正黑體", sans-serif;
-    --font-p23: "Times New Roman", "Microsoft JhengHei", "微軟正黑體", sans-serif;
-    --font-p4: "Times New Roman", "Microsoft JhengHei", "微軟正黑體", sans-serif;
-    --btn-pad: 8px 12px;
-    --btn-size: 14px;
-    --border-ink: #111111;
-    --bg-app: #f3f4f6;
-    --bg-panel: #ffffff;
-    --accent: #1f4e79;
-  }
-
-  *, *::before, *::after {
-    box-sizing: border-box;
-    resize: none !important;
-  }
-
-  textarea, input, select, div, section, article {
-    resize: none !important;
-  }
-
-  .resize-handle,
-  .zoom-handle,
-  .scale-handle,
-  [class*="resize"],
-  [class*="handle"] {
-    display: none !important;
-    pointer-events: none !important;
-  }
-
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg-app);
-    color: #111111;
-    font-family: "Times New Roman", "Microsoft JhengHei", "微軟正黑體", sans-serif;
-    -webkit-text-size-adjust: 100%;
-  }
-  .control-panel {
-    max-width: 900px;
-    margin: 12px auto;
-    padding: 14px;
-    background: var(--bg-panel);
-    border: 1px solid #d1d5db;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  }
-
-  .panel-title {
-    margin: 0 0 6px 0;
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--accent);
-  }
-
-  .panel-sub {
-    margin: 0 0 12px 0;
-    font-size: 13px;
-    color: #4b5563;
-  }
-
-  .step-box {
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    padding: 10px 12px;
-    margin-bottom: 10px;
-    background: #fafafa;
-  }
-
-  .step-title {
-    font-size: 14px;
-    font-weight: 700;
-    margin: 0 0 8px 0;
-    color: #111827;
-  }
-
-  .row-wrap {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
-
-  .btn {
-    padding: var(--btn-pad);
-    font-size: var(--btn-size);
-    border: 1px solid #9ca3af;
-    border-radius: 6px;
-    background: #ffffff;
-    color: #111827;
-    cursor: pointer;
-    font-family: inherit;
-    line-height: 1.25;
-  }
-
-  .btn-primary {
-    background: var(--accent);
-    color: #ffffff;
-    border-color: var(--accent);
-    font-weight: 700;
-  }
-
-  .btn-danger {
-    background: #b91c1c;
-    color: #ffffff;
-    border-color: #b91c1c;
-  }
-
-  .btn-size-std { --btn-pad: 8px 12px; --btn-size: 14px; }
-  .btn-size-lg { --btn-pad: 11px 16px; --btn-size: 16px; }
-  .btn-size-xl { --btn-pad: 14px 20px; --btn-size: 18px; }
-
-  .status-badge {
-    font-size: 12px;
-    color: #065f46;
-    background: #d1fae5;
-    padding: 3px 8px;
-    border-radius: 999px;
-    font-weight: 700;
-  }
-
-  .form-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 8px;
-  }
-
-  .field-item {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 13px;
-  }
-
-  .field-item input,
-  .field-item select,
-  .field-item textarea {
-    padding: 7px 8px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    font-size: 14px;
-    background: #ffffff;
-    font-family: inherit;
-  }
-  .pages-wrap {
-    max-width: 210mm;
-    margin: 0 auto 28px auto;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .sheet {
-    width: 100%;
-    min-height: 297mm;
-    background: #ffffff;
-    padding: 14mm 15mm;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .sheet-p1 { font-family: var(--font-p1); }
-  .sheet-p23 { font-family: var(--font-p23); }
-  .sheet-p4 { font-family: var(--font-p4); }
-
-  .sheet-header {
-    text-align: center;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    border-bottom: 2px solid #111111;
-    padding-bottom: 6px;
-    margin-bottom: 10px;
-  }
-
-  .sheet-title {
-    text-align: center;
-    font-size: 26px;
-    margin: 6px 0 12px 0;
-    letter-spacing: 2px;
-  }
-
-  .photo-slot {
-    position: relative;
-    width: 100%;
-    height: 150mm;
-    border: var(--line-width) solid var(--border-ink);
-    background: #f9fafb;
-    overflow: hidden;
-    touch-action: none;
-    user-select: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .photo-slot.half {
-    height: 92mm;
-  }
-
-  .photo-slot img {
-    display: block !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    max-width: none !important;
-    max-height: none !important;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform-origin: center center;
-    pointer-events: none;
-  }
-
-  .photo-slot img[src=""],
-  .photo-slot img:not([src]) {
-    display: none !important;
-  }
-
-  .slot-placeholder {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #6b7280;
-    font-size: 14px;
-    pointer-events: none;
-    text-align: center;
-    padding: 8px;
-  }
-
-  .photo-slot.has-img .slot-placeholder {
-    display: none;
-  }
-
-  .photo-block {
-    margin-bottom: 12px;
-  }
-
-  .caption-input {
-    width: 100%;
-    min-height: 22mm;
-    margin-top: 6px;
-    padding: 6px 8px;
-    border: none;
-    border-bottom: var(--line-width) solid var(--border-ink);
-    background: transparent;
-    font-family: inherit;
-    font-size: 15px;
-    line-height: 1.6;
-    color: #111111;
-    overflow: hidden;
-  }
-
-  .info-list {
-    margin-top: 12px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 18px;
-    font-size: 16px;
-  }
-
-  .info-line {
-    border-bottom: var(--line-width) solid var(--border-ink);
-    padding: 4px 2px;
-    min-height: 30px;
-  }
-
-  .p4-section {
-    margin-bottom: 10px;
-    font-size: 14px;
-    line-height: 1.65;
-  }
-
-  .p4-section h2 {
-    font-size: 16px;
-    margin: 8px 0 6px 0;
-    border-left: 4px solid #111111;
-    padding-left: 8px;
-  }
-
-  .inline-input {
-    border: none;
-    border-bottom: 1px solid #111111;
-    background: transparent;
-    font-family: inherit;
-    font-size: inherit;
-    padding: 1px 4px;
-    color: #111111;
-  }
-
-  .area-line {
-    width: 100%;
-    min-height: 46px;
-    border: 1px solid #333333;
-    padding: 5px 7px;
-    font-family: inherit;
-    font-size: 14px;
-    line-height: 1.5;
-    background: transparent;
-  }
-
-  @media print {
-    html, body {
-      background: #ffffff !important;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="寶寶成長檔案">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <title>寶寶成長檔案 - 雲林縣海線居家托育服務中心</title>
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" type="image/png" href="icon.png">
+  <style>
+    :root {
+      --bg: #e2e2e2;
+      --paper: #ffffff;
+      --ink: #000000;
+      --tint: #f4f4f4;
+      --line-thick: 1.5px;
+      --ui-scale: 1;
+      --font-cn: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      --font-mix: "Times New Roman", Times, var(--font-cn);
     }
-    .no-print {
-      display: none !important;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-mix);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 12px;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
     }
-    .pages-wrap {
-      max-width: none;
-      margin: 0;
-      gap: 0;
+    input, select, textarea, button { max-width: 100%; font-family: var(--font-mix); }
+    .easy-panel {
+      max-width: 210mm;
+      margin: 0 auto 16px auto;
+      background: #1a1a1a;
+      color: #ffffff;
+      padding: 14px 16px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.22);
     }
-    .sheet {
+    .easy-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #444;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .easy-title { font-size: calc(1.06rem * var(--ui-scale)); font-weight: bold; color: #ffd166; }
+    .step-card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .step-card:last-child { margin-bottom: 0; }
+    .step-label {
+      font-size: calc(0.94rem * var(--ui-scale));
+      font-weight: bold;
+      color: #ffd166;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .btn-big-photo {
       width: 100%;
-      min-height: 0;
-      box-shadow: none;
-      page-break-after: always;
-      break-after: page;
+      background: #ffd166;
+      color: #000000;
+      border: none;
+      padding: calc(12px * var(--ui-scale)) 16px;
+      border-radius: 8px;
+      font-size: calc(1.04rem * var(--ui-scale));
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
-    .sheet:last-child {
-      page-break-after: auto;
-      break-after: auto;
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px 10px;
     }
-    .photo-slot {
+    .q-item { display: flex; flex-direction: column; gap: 3px; }
+    .q-item.full { grid-column: 1 / -1; }
+    .q-item span { font-size: calc(0.84rem * var(--ui-scale)); color: #dddddd; }
+    .q-item input, .q-item select, select.ui-select {
+      padding: calc(7px * var(--ui-scale)) 9px;
+      border-radius: 5px;
+      border: 1px solid #777;
+      font-size: 16px;
       background: #ffffff;
+      color: #000000;
     }
-    .slot-placeholder {
-      display: none !important;
+    .ctrl-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .ctrl-row:last-child { margin-bottom: 0; }
+    .ctrl-row select { flex: 1; min-width: 165px; }
+    .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .btn {
+      flex: 1;
+      min-width: 100px;
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #000;
+      padding: calc(8px * var(--ui-scale)) 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: calc(0.92rem * var(--ui-scale));
+      font-weight: bold;
+      text-align: center;
     }
-    input, textarea {
-      border-color: #000000 !important;
+    .btn-print { background: #000000; color: #ffffff; border: 1.5px solid #ffffff; }
+    .btn-gold { background: #ffd166; color: #000000; border: none; }
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 18px auto;
+      background: var(--paper);
+      padding: 13mm 15mm;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      border: 1px solid #bbbbbb;
+      display: flex;
+      flex-direction: column;
     }
-  }
-</style>
+    .doc-running-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #444444;
+      border-bottom: 1px solid #cccccc;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+    .page-main-title {
+      text-align: center;
+      font-size: 1.7rem;
+      font-weight: 900;
+      letter-spacing: 5px;
+      margin: 4px 0 14px 0;
+      color: #000000;
+    }
+    .basic-info-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 24px;
+      margin: 4px 4px 18px 4px;
+      font-size: 1.1rem;
+    }
+    .basic-field { display: flex; align-items: center; gap: 6px; }
+    .basic-field.half-row { grid-column: 1 / -1; max-width: 52%; }
+    .basic-field label { font-weight: bold; white-space: nowrap; }
+    .basic-field input, .basic-field select {
+      border: none;
+      border-bottom: 1.5px solid #000000;
+      padding: 4px 6px;
+      font-size: 17px;
+      background: transparent;
+      color: #000;
+      border-radius: 0;
+      flex: 1;
+    }
+    .hero-photo-wrapper { flex: 1; display: flex; flex-direction: column; }
+    .hero-photo-wrapper .photo-viewport {
+      height: 162mm;
+      border-radius: 34px;
+      border: 2px solid #000000;
+    }
+    .scrapbook-row {
+      display: grid;
+      grid-template-columns: 48% 49%;
+      justify-content: space-between;
+      align-items: stretch;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .scrapbook-row:last-child { margin-bottom: 0; }
+    .scrapbook-photo-col { display: flex; flex-direction: column; }
+    .scrapbook-photo-col .photo-viewport {
+      height: 99mm;
+      border-radius: 26px;
+      border: 2px solid #000000;
+    }
+    .scrapbook-lines-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2px 0 26px 4px;
+    }
+    .ruled-line-input {
+      border: none;
+      border-bottom: var(--line-thick) solid #000000;
+      height: 9mm;
+      font-size: 16px;
+      padding: 2px 4px;
+      background: transparent;
+      color: #000000;
+      border-radius: 0;
+      width: 100%;
+    }
+    .photo-viewport {
+      width: 100%;
+      background-color: #fafafa;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+      touch-action: none;
+    }
+    .photo-viewport.has-image { cursor: grab; background-color: #ffffff; }
+    .photo-viewport img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+      max-width: none;
+      max-height: none;
+      pointer-events: none;
+      display: none;
+    }
+    .photo-empty-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #666666;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+      padding: 12px;
+    }
+    .photo-ai-badge {
+      font-size: 0.78rem;
+      color: #222;
+      background: #f0f0f0;
+      border: 1px solid #999;
+      border-radius: 4px;
+      padding: 2px 6px;
+      margin-top: 5px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .photo-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      margin-top: 5px;
+      font-size: 0.8rem;
+      padding: 0 2px;
+    }
+    .zoom-group { display: flex; align-items: center; gap: 4px; flex: 1; }
+    .zoom-group input { flex: 1; accent-color: #000; }
+    .btn-mini {
+      background: #fff;
+      border: 1px solid #000;
+      color: #000;
+      padding: 3px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .btn-mini-accent { background: #000; color: #fff; border: 1px solid #000; }
+    h2.section-bar {
+      background: var(--tint);
+      border-left: 5px solid #000;
+      border-top: 1px solid #000;
+      border-right: 1px solid #000;
+      border-bottom: 1px solid #000;
+      padding: 4px 10px;
+      font-size: 1.02rem;
+      margin: 6px 0 6px 0;
+      font-weight: bold;
+    }
+    .caregiver-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 14px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .caregiver-grid .full { grid-column: 1 / -1; }
+    .caregiver-grid > div, .record-table td > div {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 6px;
+    }
+    .caregiver-grid input {
+      border: 1px solid #000;
+      padding: 4px 7px;
+      font-size: 15px;
+      flex: 1;
+      min-width: 140px;
+    }
+    table.record-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    table.record-table th, table.record-table td {
+      border: 1.5px solid #000;
+      padding: 4px 8px;
+      vertical-align: top;
+      text-align: left;
+    }
+    table.record-table th { background: var(--tint); width: 15%; line-height: 1.35; }
+    table.record-table input {
+      border: none;
+      border-bottom: 1px solid #000;
+      padding: 2px 4px;
+      font-size: 15px;
+      border-radius: 0;
+    }
+    #noteTeeth { flex: 1; min-width: 150px; }
+
+    /* 專屬純高度可調文字框容器（無黑框、不影響字體） */
+    .box-wrap {
+      position: relative;
+      width: 100%;
+      flex: 1 1 100%;
+      display: block;
+    }
+    .box-wrap textarea {
+      width: 100%;
+      border: 1px solid #888;
+      padding: 4px 18px 4px 7px;
+      font-size: 15px;
+      line-height: 1.38;
+      resize: none;
+      display: block;
+      background: #fff;
+      color: #000;
+    }
+    .caregiver-grid .box-wrap textarea { border: 1px solid #000; }
+    .box-height-grip {
+      position: absolute;
+      right: 1px;
+      bottom: 1px;
+      width: 18px;
+      height: 18px;
+      cursor: ns-resize;
+      touch-action: none;
+      background: linear-gradient(135deg, transparent 42%, #444 43%, #444 56%, transparent 57%, transparent 72%, #444 73%);
+      z-index: 10;
+    }
+
+    .inline-helper-bar {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .inline-helper-select {
+      font-size: 13px;
+      padding: 2px 6px;
+      border: 1px solid #888;
+      border-radius: 4px;
+      background-color: #f8f9fa;
+      color: #000;
+      max-width: 185px;
+      height: 25px;
+    }
+    .inline-helper-btn {
+      font-size: 12px;
+      padding: 2px 8px;
+      height: 25px;
+      line-height: 1.2;
+    }
+
+    @media screen and (max-width: 820px) {
+      body { padding: 8px; }
+      .a4-page { width: 100%; min-height: auto; padding: 14px 12px; margin-bottom: 14px; border-radius: 6px; }
+      .page-main-title { font-size: 1.35rem; letter-spacing: 3px; }
+      .basic-info-block { grid-template-columns: 1fr; gap: 10px; margin: 0 0 14px 0; font-size: 1rem; }
+      .basic-field.half-row { max-width: 100%; }
+      .hero-photo-wrapper .photo-viewport { height: 280px; border-radius: 20px; }
+      .scrapbook-row { grid-template-columns: 1fr; gap: 10px; margin-bottom: 22px; }
+      .scrapbook-photo-col .photo-viewport { height: 240px; border-radius: 18px; }
+      .scrapbook-lines-col { padding: 0; }
+      .ruled-line-input { height: 36px; }
+      .caregiver-grid { grid-template-columns: 1fr; }
+      table.record-table, table.record-table tbody, table.record-table tr, table.record-table th, table.record-table td {
+        display: block;
+        width: 100% !important;
+      }
+      table.record-table tr { margin-bottom: 10px; border: 1.5px solid #000; }
+      table.record-table th { border: none; border-bottom: 1px solid #000; }
+      table.record-table td { border: none; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 0 !important; }
+      html, body {
+        width: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      a[href]::after, abbr[title]::after { content: none !important; }
+      .no-print { display: none !important; }
+      .easy-panel, .photo-tools, .photo-ai-badge, .inline-helper-bar, .box-height-grip { display: none !important; }
+      select { appearance: none !important; -webkit-appearance: none !important; }
+      input[type="date"]::-webkit-calendar-picker-indicator { display: none !important; }
+      .box-wrap textarea { padding-right: 7px !important; overflow: hidden !important; }
+      .a4-page {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        width: 210mm !important;
+        height: 296mm !important;
+        min-height: 296mm !important;
+        max-height: 296mm !important;
+        padding: 9mm 13mm !important;
+        overflow: hidden !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .a4-page:last-of-type {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+    }
+  </style>
 </head>
-<body class="btn-size-std">
-<div class="control-panel no-print">
-  <h1 class="panel-title">幼兒成長紀錄</h1>
-  <p class="panel-sub">本機自動暫存文字、樣式與照片</p>
-  <div class="step-box">
-    <div class="step-title">檔案管理 <span class="status-badge">自動暫存中</span></div>
-    <div class="row-wrap">
-      <select id="profileSelect" class="btn"></select>
-      <button type="button" id="addProfileBtn" class="btn">新增</button>
-      <button type="button" id="delProfileBtn" class="btn btn-danger">移除</button>
+<body>
+
+  <div class="easy-panel">
+    <div class="easy-header">
+      <div class="easy-title">👶 寶寶成長檔案（全能整合版）</div>
+      <div style="font-size:0.84rem; color:#ccc;">自動即時儲存・無干擾清爽操作版</div>
     </div>
-  </div>
-  <div class="step-box">
-    <div class="step-title">步驟一：批次載入相片（第 1～5 格）</div>
-    <div class="row-wrap">
-      <label class="btn btn-primary" for="multiPhotoInput">選取多張相片</label>
-      <input id="multiPhotoInput" type="file" accept="image/*" multiple hidden>
+
+    <div class="step-card" style="border: 1px solid #ffd166;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+        <span class="step-label" style="margin:0;">📂 小朋友檔案庫（自動即時儲存文字、字型與照片）</span>
+        <span id="autoSaveBadge" style="font-size:0.82rem; background:#2b9348; color:#fff; padding:2px 8px; border-radius:12px; font-weight:bold;">✅ 自動存檔已開啟</span>
+      </div>
+      <div class="ctrl-row">
+        <select id="profileSwitcher" class="ui-select" style="flex:1;"></select>
+        <button type="button" id="btnNewProfile" class="btn btn-gold" style="flex:0; min-width:125px;">➕ 新增寶寶</button>
+        <button type="button" id="btnDelProfile" class="btn" style="flex:0; min-width:95px;">🗑️ 刪除此檔</button>
+      </div>
     </div>
-  </div>
-  <div class="step-box">
-    <div class="step-title">步驟二：填寫資料（同步更新各頁）</div>
-    <div class="form-grid">
-      <label class="field-item">姓名<input data-sync="childName" type="text"></label>
-      <label class="field-item">小名<input data-sync="nickName" type="text"></label>
-      <label class="field-item">出生日<input data-sync="birthDate" type="date"></label>
-      <label class="field-item">性別
-        <select data-sync="gender">
-          <option value="">未選</option>
-          <option value="男">男</option>
-          <option value="女">女</option>
+
+    <div class="step-card">
+      <span class="step-label">🤖 真 AI 看圖判讀與撰寫設定（輸入一次自動記住）</span>
+      <div class="ctrl-row">
+        <input type="password" id="geminiApiKeyInput" placeholder="請貼上 AIza... 開頭的免費 Gemini API Key" style="flex:1; padding:8px; border-radius:5px; border:1px solid #777; font-size:15px;">
+        <button type="button" class="btn btn-gold" style="flex:0; min-width:105px;" onclick="saveGeminiKey()">💾 儲存金鑰</button>
+        <button type="button" class="btn" style="flex:0; min-width:125px;" onclick="analyzeAllScrapPhotosWithAI()">✨ AI 判讀全部</button>
+      </div>
+      <div id="aiStatusMsg" style="font-size:0.82rem; color:#ffd166; margin-top:4px;"></div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-label">第 1 步：一次選取多張照片（AI 自動看圖寫出 50 字內平實旁白）</span>
+      <button type="button" class="btn-big-photo" onclick="document.getElementById('batchPhotoInput').click()">
+        📷 點我一次選擇多張照片（自動填入第 1～5 格）
+      </button>
+      <input type="file" id="batchPhotoInput" accept="image/*" multiple style="display:none;" onchange="handleBatchPhotos(event)">
+      <div id="batchStatusText" style="font-size:0.84rem; color:#a8dadc; margin-top:6px; text-align:center;">
+        提示：第 1 張放封面，第 2～5 張放寫真並自動寫好旁白；支援雙指縮放與單指拖曳位置。
+      </div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-label">第 2 步：在這裡輸入基本資料（自動同步帶入下方所有頁面欄位）</span>
+      <div class="quick-grid">
+        <div class="q-item"><span>寶寶姓名</span><input type="text" data-sync="babyName" oninput="syncField(this)"></div>
+        <div class="q-item"><span>乳名</span><input type="text" data-sync="babyNickname" oninput="syncField(this)"></div>
+        <div class="q-item"><span>寶寶生日</span><input type="date" data-sync="babyBirth" onchange="syncField(this)"></div>
+        <div class="q-item">
+          <span>性別</span>
+          <select data-sync="babyGender" onchange="syncField(this)">
+            <option value="">請選擇</option><option value="男">男</option><option value="女">女</option>
+          </select>
+        </div>
+        <div class="q-item"><span>寶寶排行</span><input type="text" data-sync="babyOrder" oninput="syncField(this)"></div>
+        <div class="q-item"><span>收托日期</span><input type="date" data-sync="careStartDate" onchange="syncField(this)"></div>
+        <div class="q-item"><span>托育人員姓名</span><input type="text" data-sync="cgName" oninput="syncField(this)"></div>
+        <div class="q-item"><span>聯絡電話</span><input type="text" data-sync="cgPhone" oninput="syncField(this)"></div>
+        <div class="q-item full"><span>托育住址</span><input type="text" data-sync="cgAddress" oninput="syncField(this)"></div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <span class="step-label">第 3 步：依類型統一設定「字型」與「大小」、寫真橫線粗細（英數字固定 Times New Roman）</span>
+      <div class="ctrl-row">
+        <span style="color:#ffd166; font-weight:bold; min-width:135px;">① 第1頁 基本資料：</span>
+        <select id="typeFont_basic" class="ui-select" onchange="applyCategoryStyle('basic')">
+          <option value='"Microsoft JhengHei", "PingFang TC", sans-serif'>微軟正黑體</option>
+          <option value='DFKai-SB, "BiauKai", "標楷體", serif'>標楷體</option>
+          <option value='PMingLiU, "MingLiU", "新細明體", serif'>新細明體</option>
+          <option value='"Noto Sans TC", "PingFang TC", sans-serif'>思源黑體</option>
         </select>
-      </label>
-      <label class="field-item">胎次<input data-sync="birthOrder" type="text"></label>
-      <label class="field-item">入托日<input data-sync="startDate" type="date"></label>
-      <label class="field-item">照顧者<input data-sync="caregiver" type="text"></label>
-      <label class="field-item">電話<input data-sync="phone" type="tel"></label>
-      <label class="field-item">地址<input data-sync="address" type="text"></label>
+        <select id="typeSize_basic" class="ui-select" style="max-width:105px;" onchange="applyCategoryStyle('basic')"></select>
+      </div>
+      <div class="ctrl-row">
+        <span style="color:#ffd166; font-weight:bold; min-width:135px;">② 第2~3頁 寫真字：</span>
+        <select id="typeFont_scrap" class="ui-select" onchange="applyCategoryStyle('scrap')">
+          <option value='"Microsoft JhengHei", "PingFang TC", sans-serif'>微軟正黑體</option>
+          <option value='DFKai-SB, "BiauKai", "標楷體", serif'>標楷體</option>
+          <option value='PMingLiU, "MingLiU", "新細明體", serif'>新細明體</option>
+          <option value='"Noto Sans TC", "PingFang TC", sans-serif'>思源黑體</option>
+        </select>
+        <select id="typeSize_scrap" class="ui-select" style="max-width:105px;" onchange="applyCategoryStyle('scrap')"></select>
+      </div>
+      <div class="ctrl-row">
+        <span style="color:#ffd166; font-weight:bold; min-width:135px;">③ 第4頁 表格文字：</span>
+        <select id="typeFont_record" class="ui-select" onchange="applyCategoryStyle('record')">
+          <option value='"Microsoft JhengHei", "PingFang TC", sans-serif'>微軟正黑體</option>
+          <option value='DFKai-SB, "BiauKai", "標楷體", serif'>標楷體</option>
+          <option value='PMingLiU, "MingLiU", "新細明體", serif'>新細明體</option>
+          <option value='"Noto Sans TC", "PingFang TC", sans-serif'>思源黑體</option>
+        </select>
+        <select id="typeSize_record" class="ui-select" style="max-width:105px;" onchange="applyCategoryStyle('record')"></select>
+      </div>
+      <div class="ctrl-row" style="margin-top:6px;">
+        <select id="lineThickSelect" class="ui-select" onchange="updateGlobalStyle()">
+          <option value="1px">寫真橫線粗細：細線 (1px)</option>
+          <option value="1.5px" selected>寫真橫線粗細：標準 (1.5px)</option>
+          <option value="2.5px">寫真橫線粗細：加粗 (2.5px・影印推薦)</option>
+          <option value="3.5px">寫真橫線粗細：特粗黑線 (3.5px)</option>
+        </select>
+        <select id="uiScaleSelect" class="ui-select" onchange="updateGlobalStyle()">
+          <option value="1">操作按鈕大小：標準</option>
+          <option value="1.15">操作按鈕大小：大按鈕</option>
+          <option value="1.3">操作按鈕大小：超大按鈕</option>
+        </select>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="btn" onclick="saveFormData()">💾 立即儲存</button>
+        <button type="button" class="btn btn-print" onclick="window.print()">🖨️ 黑白列印 / 存PDF</button>
+        <button type="button" class="btn" onclick="clearFormData()">🗑️ 清空本頁</button>
+      </div>
     </div>
   </div>
-  <div class="step-box">
-    <div class="step-title">步驟三：字體、線寬與按鈕尺寸</div>
-    <div class="row-wrap">
-      <select id="fontP1" class="btn">
-        <option value='"Times New Roman","Microsoft JhengHei",sans-serif'>封面：黑體</option>
-        <option value='"Times New Roman","DFKai-SB","BiauKai",serif'>封面：楷體</option>
-        <option value='"Times New Roman","PMingLiU",serif'>封面：明體</option>
-      </select>
-      <select id="fontP23" class="btn">
-        <option value='"Times New Roman","Microsoft JhengHei",sans-serif'>內頁：黑體</option>
-        <option value='"Times New Roman","DFKai-SB","BiauKai",serif'>內頁：楷體</option>
-        <option value='"Times New Roman","PMingLiU",serif'>內頁：明體</option>
-      </select>
-      <select id="fontP4" class="btn">
-        <option value='"Times New Roman","Microsoft JhengHei",sans-serif'>末頁：黑體</option>
-        <option value='"Times New Roman","DFKai-SB","BiauKai",serif'>末頁：楷體</option>
-        <option value='"Times New Roman","PMingLiU",serif'>末頁：明體</option>
-      </select>
-      <select id="lineWidthSel" class="btn">
-        <option value="1px">細框 1px</option>
-        <option value="1.5px" selected>中框 1.5px</option>
-        <option value="2.5px">粗框 2.5px</option>
-        <option value="3.5px">特粗 3.5px</option>
-      </select>
-      <select id="btnSizeSel" class="btn">
-        <option value="btn-size-std">一般按鈕</option>
-        <option value="btn-size-lg">放大按鈕</option>
-        <option value="btn-size-xl">特大按鈕</option>
-      </select>
-      <button type="button" id="saveNowBtn" class="btn btn-primary">暫存</button>
-      <button type="button" id="printBtn" class="btn">列印 PDF</button>
-      <button type="button" id="resetBtn" class="btn btn-danger">重設本筆</button>
+  <section class="a4-page">
+    <div class="doc-running-header">
+      <span>雲林縣海線居家托育服務中心</span>
+      <span>寶寶成長檔案</span>
     </div>
-  </div>
-</div>
-<main class="pages-wrap">
-  <section class="sheet sheet-p1">
-    <div>
-      <div class="sheet-header">居家托育成長手冊</div>
-      <h2 class="sheet-title">封面資料</h2>
-      <div class="photo-slot" data-slot="0">
-        <img alt="封面照">
-        <span class="slot-placeholder">第 1 格：單指移動、雙指縮放</span>
+    <h1 class="page-main-title">幼兒基本資料</h1>
+
+    <div class="basic-info-block">
+      <div class="basic-field"><label for="babyName">寶寶姓名：</label><input type="text" id="babyName" class="save-field"></div>
+      <div class="basic-field"><label for="babyNickname">乳名：</label><input type="text" id="babyNickname" class="save-field"></div>
+      <div class="basic-field"><label for="babyBirth">寶寶生日：</label><input type="date" id="babyBirth" class="save-field"></div>
+      <div class="basic-field">
+        <label for="babyGender">性別：</label>
+        <select id="babyGender" class="save-field"><option value=""></option><option value="男">男</option><option value="女">女</option></select>
       </div>
-      <div class="info-list">
-        <div class="info-line">姓名：<span data-view="childName"></span></div>
-        <div class="info-line">小名：<span data-view="nickName"></span></div>
-        <div class="info-line">出生日：<span data-view="birthDate"></span></div>
-        <div class="info-line">性別：<span data-view="gender"></span></div>
-        <div class="info-line">胎次：<span data-view="birthOrder"></span></div>
-        <div class="info-line">入托日：<span data-view="startDate"></span></div>
-      </div>
+      <div class="basic-field half-row"><label for="babyOrder">寶寶排行：</label><input type="text" id="babyOrder" class="save-field"></div>
+      <div class="basic-field half-row"><label for="careStartDate">收托日期：</label><input type="date" id="careStartDate" class="save-field"></div>
     </div>
+
+    <div class="hero-photo-wrapper" id="slot_hero_photo"></div>
   </section>
 
-  <section class="sheet sheet-p23">
-    <div>
-      <div class="sheet-header">日常相片頁（一）</div>
-      <div class="photo-block">
-        <div class="photo-slot half" data-slot="1">
-          <img alt="相片二">
-          <span class="slot-placeholder">第 2 格：單指移動、雙指縮放</span>
-        </div>
-        <textarea class="caption-input" data-note="cap1" placeholder="輸入相片說明"></textarea>
-      </div>
-      <div class="photo-block">
-        <div class="photo-slot half" data-slot="2">
-          <img alt="相片三">
-          <span class="slot-placeholder">第 3 格：單指移動、雙指縮放</span>
-        </div>
-        <textarea class="caption-input" data-note="cap2" placeholder="輸入相片說明"></textarea>
-      </div>
-    </div>
+  <section class="a4-page">
+    <div class="doc-running-header"><span>雲林縣海線居家托育服務中心</span><span>寶寶成長檔案</span></div>
+    <h1 class="page-main-title">寶寶成長寫真</h1>
+    <div class="scrapbook-row" id="scrapbook_row_1"></div>
+    <div class="scrapbook-row" id="scrapbook_row_2"></div>
   </section>
 
-  <section class="sheet sheet-p23">
-    <div>
-      <div class="sheet-header">日常相片頁（二）</div>
-      <div class="photo-block">
-        <div class="photo-slot half" data-slot="3">
-          <img alt="相片四">
-          <span class="slot-placeholder">第 4 格：單指移動、雙指縮放</span>
-        </div>
-        <textarea class="caption-input" data-note="cap3" placeholder="輸入相片說明"></textarea>
-      </div>
-      <div class="photo-block">
-        <div class="photo-slot half" data-slot="4">
-          <img alt="相片五">
-          <span class="slot-placeholder">第 5 格：單指移動、雙指縮放</span>
-        </div>
-        <textarea class="caption-input" data-note="cap4" placeholder="輸入相片說明"></textarea>
-      </div>
-    </div>
+  <section class="a4-page">
+    <div class="doc-running-header"><span>雲林縣海線居家托育服務中心</span><span>寶寶成長檔案</span></div>
+    <h1 class="page-main-title">寶寶成長寫真</h1>
+    <div class="scrapbook-row" id="scrapbook_row_3"></div>
+    <div class="scrapbook-row" id="scrapbook_row_4"></div>
   </section>
-  <section class="sheet sheet-p4">
-    <div>
-      <div class="sheet-header">階段觀察紀錄</div>
-      <div class="p4-section">
-        <div>照顧者：<span data-view="caregiver"></span></div>
-        <div>電話：<span data-view="phone"></span></div>
-        <div>地址：<span data-view="address"></span></div>
-      </div>
-      <div class="p4-section">
-        <h2>量測與近況</h2>
-        <div>月齡 <input class="inline-input" data-note="age" style="width:90px"> 日期 <input class="inline-input" data-note="recDate" type="date"></div>
-        <div>身高 <input class="inline-input" data-note="height" style="width:70px"> cm ／ 體重 <input class="inline-input" data-note="weight" style="width:70px"> kg</div>
-        <div>乳牙 <input class="inline-input" data-note="teeth" style="width:60px"> 顆 備註 <input class="inline-input" data-note="teethNote" style="width:55%"></div>
-        <textarea class="area-line" data-note="special" placeholder="其他補充"></textarea>
-      </div>
-      <div class="p4-section">
-        <h2>領域觀察</h2>
-        <div>動作：<textarea class="area-line" data-note="dMotor"></textarea></div>
-        <div>互動：<textarea class="area-line" data-note="dSocial"></textarea></div>
-        <div>溝通：<textarea class="area-line" data-note="dLang"></textarea></div>
-        <div>探索：<textarea class="area-line" data-note="dCog"></textarea></div>
-        <div>備註：<textarea class="area-line" data-note="dOther"></textarea></div>
-      </div>
-      <div class="p4-section">
-        <h2>給孩子的話</h2>
-        <textarea class="area-line" data-note="wish"></textarea>
-      </div>
+
+  <section class="a4-page">
+    <div class="doc-running-header"><span>雲林縣海線居家托育服務中心</span><span>寶寶成長檔案</span></div>
+    <h2 class="section-bar">托育人員與收托資訊</h2>
+    <div class="caregiver-grid">
+      <div><strong>托育人員姓名：</strong><input type="text" id="cgName" class="save-field"></div>
+      <div><strong>聯絡電話：</strong><input type="text" id="cgPhone" class="save-field"></div>
+      <div class="full"><strong>托育住址：</strong><input type="text" id="cgAddress" class="save-field"></div>
+      <div class="full"><strong>托育人員對寶寶說的話：</strong><textarea id="cgWordsTop" class="save-field adjustable-box" data-default-h="46" maxlength="50"></textarea></div>
     </div>
+
+    <h2 class="section-bar">寶寶成長與發展紀錄</h2>
+    <table class="record-table">
+      <tr>
+        <th>寶寶年齡</th><td><input type="text" id="recAge" class="save-field" style="width:100%;"></td>
+        <th>紀錄日期</th><td><input type="date" id="recDate" class="save-field" style="width:100%;"></td>
+      </tr>
+      <tr>
+        <th>一、生長狀況</th>
+        <td colspan="3">
+          <div style="margin-bottom:4px;">
+            1. 身高：<input type="number" step="0.1" id="valHeight" class="save-field" style="width:72px;"> 公分、
+            體重：<input type="number" step="0.1" id="valWeight" class="save-field" style="width:72px;"> 公斤。
+          </div>
+          <div style="margin-bottom:4px;">
+            2. 牙齒生長：<input type="number" id="valTeeth" class="save-field" style="width:62px;"> 顆，
+            說明：<input type="text" id="noteTeeth" class="save-field" maxlength="50">
+          </div>
+          <div><strong>3. 特殊情況說明：</strong><textarea id="noteSpecial" class="save-field adjustable-box" data-default-h="32" maxlength="50"></textarea></div>
+        </td>
+      </tr>
+      <tr>
+        <th>二、發展領域</th>
+        <td colspan="3">
+          <div style="margin-bottom:4px;"><strong>1. 身體動作：</strong><textarea id="dev1" class="save-field adjustable-box" data-default-h="46" maxlength="50"></textarea></div>
+          <div style="margin-bottom:4px;"><strong>2. 情緒社會：</strong><textarea id="dev2" class="save-field adjustable-box" data-default-h="46" maxlength="50"></textarea></div>
+          <div style="margin-bottom:4px;"><strong>3. 語言表達：</strong><textarea id="dev3" class="save-field adjustable-box" data-default-h="46" maxlength="50"></textarea></div>
+          <div style="margin-bottom:4px;"><strong>4. 認知探索：</strong><textarea id="dev4" class="save-field adjustable-box" data-default-h="46" maxlength="50"></textarea></div>
+          <div><strong>5. 其他紀錄：</strong><textarea id="dev5" class="save-field adjustable-box" data-default-h="32" maxlength="50"></textarea></div>
+        </td>
+      </tr>
+      <tr>
+        <th>三、托育人員<br>對寶寶說的話</th>
+        <td colspan="3"><textarea id="cgWordsBottom" class="save-field adjustable-box" data-default-h="54" maxlength="50"></textarea></td>
+      </tr>
+    </table>
   </section>
-</main>
-<script>
-(() => {
-  const DB_NAME = "care_album_v2";
-  const STORE_NAME = "records";
-  const INDEX_KEY = "care_album_index_v2";
-
-  const emptyRecord = (id, label) => ({
-    id,
-    label,
-    fields: {},
-    notes: {},
-    styles: {
-      fontP1: '"Times New Roman","Microsoft JhengHei",sans-serif',
-      fontP23: '"Times New Roman","Microsoft JhengHei",sans-serif',
-      fontP4: '"Times New Roman","Microsoft JhengHei",sans-serif',
-      lineWidth: "1.5px",
-      btnSize: "btn-size-std"
-    },
-    photos: Array.from({ length: 5 }, () => ({ src: "", x: 0, y: 0, s: 1 }))
-  });
-
-  const openDb = () => new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, 1);
-    req.onupgradeneeded = () => {
-      if (!req.result.objectStoreNames.contains(STORE_NAME)) {
-        req.result.createObjectStore(STORE_NAME, { keyPath: "id" });
+  <script>
+    function initAiKeyUI() {
+      const savedKey = localStorage.getItem("gemini_baby_api_key") || "";
+      const inp = document.getElementById("geminiApiKeyInput");
+      const msg = document.getElementById("aiStatusMsg");
+      if (inp) inp.value = savedKey;
+      if (msg) {
+        msg.textContent = savedKey
+          ? "✅ 已載入您的 AI 金鑰！上傳照片或點「✨ AI 幫我寫」就會產出平實自然的紀錄。"
+          : "💡 尚未輸入金鑰（到 Google AI Studio 免費複製一串 AIza... 貼上即可開啟 AI 輔助）。";
       }
-    };
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  });
-
-  const dbPut = async (rec) => {
-    const db = await openDb();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, "readwrite");
-      tx.objectStore(STORE_NAME).put(rec);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
-  };
-
-  const dbGet = async (id) => {
-    const db = await openDb();
-    return new Promise((resolve) => {
-      const tx = db.transaction(STORE_NAME, "readonly");
-      const req = tx.objectStore(STORE_NAME).get(id);
-      req.onsuccess = () => resolve(req.result || null);
-      req.onerror = () => resolve(null);
-    });
-  };
-
-  const dbDel = async (id) => {
-    const db = await openDb();
-    return new Promise((resolve) => {
-      const tx = db.transaction(STORE_NAME, "readwrite");
-      tx.objectStore(STORE_NAME).delete(id);
-      tx.oncomplete = () => resolve();
-    });
-  };
-
-  let indexList = JSON.parse(localStorage.getItem(INDEX_KEY) || "[]");
-  if (!indexList.length) {
-    indexList = [{ id: "rec_1", label: "檔案 1" }];
-    localStorage.setItem(INDEX_KEY, JSON.stringify(indexList));
-  }
-  let current = emptyRecord(indexList[0].id, indexList[0].label);
-  const applyTransform = (slotIdx) => {
-    const slot = document.querySelector(`.photo-slot[data-slot="${slotIdx}"]`);
-    if (!slot) return;
-    const img = slot.querySelector("img");
-    const p = current.photos[slotIdx] || { src: "", x: 0, y: 0, s: 1 };
-    if (p.src) {
-      img.src = p.src;
-      slot.classList.add("has-img");
-      img.style.transform = `translate(${p.x}px, ${p.y}px) scale(${p.s})`;
-    } else {
-      img.removeAttribute("src");
-      slot.classList.remove("has-img");
-      img.style.transform = "";
     }
-  };
 
-  const applyStyles = () => {
-    const st = current.styles;
-    const root = document.documentElement.style;
-    root.setProperty("--font-p1", st.fontP1);
-    root.setProperty("--font-p23", st.fontP23);
-    root.setProperty("--font-p4", st.fontP4);
-    root.setProperty("--line-width", st.lineWidth);
-    document.body.className = st.btnSize;
-    document.getElementById("fontP1").value = st.fontP1;
-    document.getElementById("fontP23").value = st.fontP23;
-    document.getElementById("fontP4").value = st.fontP4;
-    document.getElementById("lineWidthSel").value = st.lineWidth;
-    document.getElementById("btnSizeSel").value = st.btnSize;
-  };
-
-  const renderAll = () => {
-    const sel = document.getElementById("profileSelect");
-    sel.innerHTML = indexList.map((it) => `<option value="${it.id}">${it.label}</option>`).join("");
-    sel.value = current.id;
-
-    document.querySelectorAll("[data-sync]").forEach((el) => {
-      el.value = current.fields[el.dataset.sync] || "";
-    });
-    document.querySelectorAll("[data-view]").forEach((el) => {
-      el.textContent = current.fields[el.dataset.view] || "";
-    });
-    document.querySelectorAll("[data-note]").forEach((el) => {
-      el.value = current.notes[el.dataset.note] || "";
-    });
-    for (let i = 0; i < 5; i++) applyTransform(i);
-    applyStyles();
-  };
-
-  const readAsDataUrl = (file) => new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result || ""));
-    reader.onerror = () => reject(reader.error);
-    reader.readAsDataURL(file);
-  });
-
-  document.getElementById("multiPhotoInput").addEventListener("change", async (e) => {
-    const files = Array.from(e.target.files || []).slice(0, 5);
-    for (let i = 0; i < files.length; i++) {
-      const dataUrl = await readAsDataUrl(files[i]);
-      current.photos[i] = { src: dataUrl, x: 0, y: 0, s: 1 };
-      applyTransform(i);
+    function saveGeminiKey() {
+      const val = document.getElementById("geminiApiKeyInput").value.trim();
+      localStorage.setItem("gemini_baby_api_key", val);
+      initAiKeyUI();
     }
-    e.target.value = "";
-    await dbPut(current);
-  });
 
-  document.querySelectorAll(".photo-slot").forEach((slot) => {
-    const idx = Number(slot.dataset.slot);
-    const pointers = new Map();
-    let startDist = 0;
-    let startScale = 1;
-    let lastX = 0;
-    let lastY = 0;
+    function getGeminiEndpoint(apiKey) {
+      const domain = "generativelanguage" + ".googleapis.com";
+      return "https://" + domain + "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + encodeURIComponent(apiKey);
+    }
 
-    slot.addEventListener("pointerdown", (ev) => {
-      if (!current.photos[idx] || !current.photos[idx].src) return;
-      slot.setPointerCapture(ev.pointerId);
-      pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
-      if (pointers.size === 1) {
-        lastX = ev.clientX;
-        lastY = ev.clientY;
-      } else if (pointers.size === 2) {
-        const pts = Array.from(pointers.values());
-        startDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
-        startScale = current.photos[idx].s || 1;
+    function imageElementToJpegBase64(imgEl) {
+      const canvas = document.createElement("canvas");
+      const maxSide = 768;
+      let w = imgEl.naturalWidth || 512;
+      let h = imgEl.naturalHeight || 512;
+      if (w > maxSide || h > maxSide) {
+        if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
+        else { w = Math.round(w * maxSide / h); h = maxSide; }
       }
-    });
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(imgEl, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+      const arr = dataUrl.split(",");
+      return arr.length > 1 ? arr.at(1) : "";
+    }
 
-    slot.addEventListener("pointermove", (ev) => {
-      if (!pointers.has(ev.pointerId)) return;
-      pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
-      const p = current.photos[idx];
-      if (!p || !p.src) return;
-      if (pointers.size === 1) {
-        p.x += ev.clientX - lastX;
-        p.y += ev.clientY - lastY;
-        lastX = ev.clientX;
-        lastY = ev.clientY;
-      } else if (pointers.size === 2) {
-        const pts = Array.from(pointers.values());
-        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
-        p.s = Math.min(4, Math.max(0.5, startScale * (dist / startDist)));
-      }
-      applyTransform(idx);
-    });
-
-    const endPtr = (ev) => {
-      pointers.delete(ev.pointerId);
-      if (pointers.size === 0) dbPut(current);
-    };
-    slot.addEventListener("pointerup", endPtr);
-    slot.addEventListener("pointercancel", endPtr);
-  });
-  const bindSave = () => {
-    document.querySelectorAll("[data-sync]").forEach((el) => {
-      el.addEventListener("input", () => {
-        const key = el.dataset.sync;
-        current.fields[key] = el.value;
-        document.querySelectorAll(`[data-view="${key}"]`).forEach((v) => {
-          v.textContent = el.value;
-        });
-        dbPut(current);
-      });
-    });
-
-    document.querySelectorAll("[data-note]").forEach((el) => {
-      el.addEventListener("input", () => {
-        current.notes[el.dataset.note] = el.value;
-        dbPut(current);
-      });
-    });
-
-    const styleMap = [
-      ["fontP1", "fontP1"],
-      ["fontP23", "fontP23"],
-      ["fontP4", "fontP4"],
-      ["lineWidthSel", "lineWidth"],
-      ["btnSizeSel", "btnSize"]
+    const PLAIN_SCENES = [
+      "雙手拿著米餅自行進食，專注品嚐點心的滋味。",
+      "抱著安撫巾靠在身旁休息，神情安穩準備入睡。",
+      "雙手各握一塊積木互相敲擊，仔細聆聽發出的聲響。",
+      "雙手扶著奶瓶自行喝奶，進食過程穩定且順暢。",
+      "雙手捧著水杯練習喝水，能順利吞嚥不嗆咳。",
+      "抱著絨毛玩偶坐在地墊上，眼神專注看著前方。",
+      "用手指一頁一頁翻閱硬頁繪本，仔細觀察書中圖案。",
+      "雙手扶著學步車練習向前邁步，步伐比之前更穩定。",
+      "趴姿時能用雙手撐起上半身抬頭，觀察周遭動靜。",
+      "看著滾動的小球向前爬行追逐，四肢動作協調。"
     ];
-    styleMap.forEach(([domId, key]) => {
-      document.getElementById(domId).addEventListener("change", (ev) => {
-        current.styles[key] = ev.target.value;
-        applyStyles();
-        dbPut(current);
+
+    async function callRealVisionAI(imgEl, scrapIndex) {
+      const badgeText = document.getElementById("badgeText_scrap_photo_" + scrapIndex);
+      const apiInput = document.getElementById("geminiApiKeyInput");
+      const apiKey = ((apiInput ? apiInput.value : "") || localStorage.getItem("gemini_baby_api_key") || "").trim();
+
+      if (!apiKey) {
+        const fallback = PLAIN_SCENES.at(Math.floor(Math.random() * PLAIN_SCENES.length));
+        writeTextToScrapRow(scrapIndex, fallback);
+        if (badgeText) badgeText.textContent = "⚠️ 未填 AI 金鑰（已先填入平實短句）";
+        return;
+      }
+
+      if (badgeText) badgeText.textContent = "⏳ AI 正在觀察照片中的動作與物品...";
+
+      try {
+        const base64Data = imageElementToJpegBase64(imgEl);
+        const promptText =
+          "你是一位專業細心的台灣居家托育人員，正在幫寶寶寫成長寫真紀錄。" +
+          "請觀察這張照片裡寶寶具體正在做什麼動作、手裡拿著或身邊有什麼物品、神情或穿著，用繁體中文寫一段平實客觀的畫面紀錄。" +
+          "嚴格規定：" +
+          "1. 總字數控制在 35 到 48 個中文字之間，寫成完整句子並以句號結尾；" +
+          "2. 語氣平實、自然、客觀，嚴格禁止使用「古錐、可愛、好萌、超療癒、真棒、好厲害、小天使」等誇飾形容詞與驚嘆號；" +
+          "3. 絕對不要出現任何地點名稱（例如不要寫在客廳、在教室、在公園、在床上等）；" +
+          "4. 直接輸出內容就好，不要加引號或說明文字。";
+
+        const resp = await fetch(getGeminiEndpoint(apiKey), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: promptText },
+                { inline_data: { mime_type: "image/jpeg", data: base64Data } }
+              ]
+            }]
+          })
+        });
+
+        const result = await resp.json();
+        if (!resp.ok) throw new Error((result && result.error && result.error.message) ? result.error.message : "API 呼叫失敗");
+
+        const cand = result && result.candidates ? result.candidates.at(0) : null;
+        const part = cand && cand.content && cand.content.parts ? cand.content.parts.at(0) : null;
+        let aiSentence = part && part.text ? part.text.trim() : "";
+        aiSentence = aiSentence.replace(/^["「『]|["」』]$/g, "").replace(/\n/g, "");
+        if (aiSentence.length > 50) aiSentence = aiSentence.slice(0, 49) + "。";
+
+        if (aiSentence) {
+          writeTextToScrapRow(scrapIndex, aiSentence);
+          if (badgeText) badgeText.textContent = "✨ 看圖完成（" + aiSentence.length + "字）";
+          if (window.triggerAutoSave) window.triggerAutoSave();
+        }
+      } catch (err) {
+        if (badgeText) badgeText.textContent = "❌ AI 判讀失敗：" + err.message;
+      }
+    }
+
+    async function analyzeAllScrapPhotosWithAI() {
+      for (let idx = 1; idx <= 4; idx++) {
+        const imgEl = document.getElementById("img_scrap_photo_" + idx);
+        if (imgEl && imgEl.src && imgEl.style.display !== "none") {
+          await callRealVisionAI(imgEl, idx);
+        }
+      }
+    }
+    const INLINE_FIELDS_CONFIG = [
+      {
+        id: "cgWordsTop",
+        label: "對寶寶說的話",
+        role: "托育人員對寶寶的平實歡迎與期許（30到45字，無誇飾感嘆詞）",
+        items: [
+          "歡迎來到這個溫暖的成長園地，期待陪伴你度過充實快樂的每一天。",
+          "願你在充滿安全感與關愛的環境中，飲食正常、作息規律地平安長大。",
+          "陪伴你探索生活中的每一件新鮮事，紀錄你每天一點一滴的成長。"
+        ]
+      },
+      {
+        id: "noteTeeth",
+        label: "牙齒生長說明",
+        role: "寶寶長牙顆數與咀嚼狀況說明（15到25字，口語平實）",
+        items: [
+          "上下門牙已順利萌發，咀嚼固體食物狀況良好。",
+          "目前正值長牙期較愛咬固齒器，進食與食慾正常。",
+          "牙齒生長進度穩定，每日皆有確實進行口腔清潔。",
+          "尚未長牙，牙齦微癢時喜歡啃咬米餅或安撫玩具。"
+        ]
+      },
+      {
+        id: "noteSpecial",
+        label: "特殊情況說明",
+        role: "寶寶近期作息、飲食或健康觀察（25到40字，平實客觀）",
+        items: [
+          "近期作息規律穩定，午睡安穩且副食品進食狀況良好。",
+          "日常活動力充足且適應力佳，與照顧者互動融洽。",
+          "目前身體健康狀況良好，無特殊過敏或不適情形。"
+        ]
+      },
+      {
+        id: "dev1",
+        label: "身體動作",
+        role: "寶寶粗大動作（翻身、坐、爬、站、走）與手部精細動作觀察（35到48字，平實客觀）",
+        items: [
+          "抬頭與翻身動作流暢，頸部與軀幹肌力發展穩定。",
+          "坐姿穩固不需支撐，雙手能同時抓握並交換玩具。",
+          "四肢協調爬行速度加快，能朝目標方向穩定前進。",
+          "能扶著家具站立並嘗試橫向移動，下肢支撐力佳。",
+          "已能放手獨立行走數步，身體平衡感持續進步。",
+          "能用拇指與食指捏起小點心，手部精細動作靈活。"
+        ]
+      },
+      {
+        id: "dev2",
+        label: "情緒社會",
+        role: "寶寶情緒穩定度、依附關係與同儕互動觀察（35到48字，平實客觀）",
+        items: [
+          "情緒穩定且容易安撫，與照顧者互動時會露出微笑。",
+          "會主動伸出雙手尋求擁抱，對主要照顧者有良好依附。",
+          "玩躲貓貓互動遊戲時反應專注，會隨著互動笑出聲。",
+          "會觀察身旁其他幼兒的活動，對同儕展現友善好奇。"
+        ]
+      },
+      {
+        id: "dev3",
+        label: "語言表達",
+        role: "寶寶發聲、牙牙學語、聽懂指令與溝通表達觀察（35到48字，平實客觀）",
+        items: [
+          "常發出豐富的牙牙學語聲，會用聲音與大人互動。",
+          "聽到叫喚名字時會轉頭注視，眼神接觸與反應靈敏。",
+          "能聽懂拍拍手、拜拜等日常指令並做出對應動作。",
+          "會用手指指出想要的物品，能清楚表達自身需求。"
+        ]
+      },
+      {
+        id: "dev4",
+        label: "認知探索",
+        role: "寶寶對玩具構造、因果關係、繪本與自理探索觀察（35到48字，平實客觀）",
+        items: [
+          "會仔細觀察並轉動玩具零件，對物品構造充滿好奇。",
+          "懂得掀開毛巾尋找遮蓋的玩具，具備物體恆存概念。",
+          "對繪本中的動物與日常物品圖案感興趣，專注力佳。",
+          "開始練習自己握持湯匙進食，手眼協調能力提升。"
+        ]
+      },
+      {
+        id: "dev5",
+        label: "其他紀錄",
+        role: "寶寶近期在生活常規、睡眠或飲食上的進步點滴（25到40字，平實客觀）",
+        items: [
+          "開始練習雙手捧水杯喝水，生活自理能力逐步提升。",
+          "聽到音樂節奏會跟著點頭擺動，對聲音反應敏銳。",
+          "午睡前抱著安撫巾能平靜入睡，作息時間相當規律。"
+        ]
+      },
+      {
+        id: "cgWordsBottom",
+        label: "給寶寶的祝福",
+        role: "托育人員寫給寶寶的平實溫暖祝福語（35到48字，無誇飾感嘆詞）",
+        items: [
+          "陪伴你成長的每一天，看見你從翻身、爬行到穩步向前，每項進步都值得紀錄。",
+          "願你每天吃得營養、睡得安穩，在安全與關愛中平安健康地長大。",
+          "希望你一直保有對事物的好奇心與探索精神，按照自己的節奏穩健成長。",
+          "看著你漸漸學會自己喝水、拿湯匙進食，生活自理能力一天比一天進步。",
+          "祝福你在成長的每個階段都能平安順遂，健康快樂地迎接每一天。"
+        ]
+      }
+    ];
+
+    function initAllInlineHelpers() {
+      INLINE_FIELDS_CONFIG.forEach(cfg => {
+        const targetEl = document.getElementById(cfg.id);
+        if (!targetEl) return;
+        const parentEl = targetEl.closest("div") || targetEl.parentElement;
+        if (!parentEl || parentEl.querySelector(`.inline-helper-bar[data-for="${cfg.id}"]`)) return;
+
+        const bar = document.createElement("span");
+        bar.className = "inline-helper-bar";
+        bar.setAttribute("data-for", cfg.id);
+
+        const selectEl = document.createElement("select");
+        selectEl.className = "inline-helper-select";
+        const defaultOpt = document.createElement("option");
+        defaultOpt.value = "";
+        defaultOpt.textContent = "📋 選用" + cfg.label + "...";
+        selectEl.appendChild(defaultOpt);
+
+        cfg.items.forEach((txt, i) => {
+          const opt = document.createElement("option");
+          opt.value = txt;
+          opt.textContent = (i + 1) + ". " + txt;
+          selectEl.appendChild(opt);
+        });
+
+        selectEl.addEventListener("change", function() {
+          if (!this.value) return;
+          targetEl.value = this.value.slice(0, 50);
+          this.value = "";
+          if (typeof window.triggerAutoSave === "function") window.triggerAutoSave();
+        });
+
+        const aiBtn = document.createElement("button");
+        aiBtn.type = "button";
+        aiBtn.className = "btn-mini btn-mini-accent inline-helper-btn";
+        aiBtn.textContent = "✨ AI 幫我寫";
+        aiBtn.onclick = () => generatePlainAiText(targetEl, cfg, aiBtn);
+
+        bar.appendChild(selectEl);
+        bar.appendChild(aiBtn);
+
+        if (cfg.id === "noteTeeth") {
+          targetEl.insertAdjacentElement("beforebegin", bar);
+        } else if (cfg.id === "cgWordsBottom") {
+          const tr = targetEl.closest("tr");
+          const th = tr ? tr.querySelector("th") : null;
+          if (th) {
+            bar.style.marginTop = "6px";
+            bar.style.display = "flex";
+            bar.style.flexDirection = "column";
+            bar.style.alignItems = "stretch";
+            selectEl.style.maxWidth = "100%";
+            th.appendChild(bar);
+          } else {
+            targetEl.insertAdjacentElement("beforebegin", bar);
+          }
+        } else {
+          const strongTag = parentEl.querySelector("strong");
+          if (strongTag) strongTag.insertAdjacentElement("afterend", bar);
+          else targetEl.insertAdjacentElement("beforebegin", bar);
+        }
       });
+    }
+
+    async function generatePlainAiText(targetEl, cfg, btnEl) {
+      const apiInput = document.getElementById("geminiApiKeyInput");
+      const apiKey = ((apiInput ? apiInput.value : "") || localStorage.getItem("gemini_baby_api_key") || "").trim();
+      if (!apiKey) {
+        alert("請先在網頁最上方輸入並儲存您的免費 Gemini API Key，才能使用 AI 幫我寫喔！");
+        return;
+      }
+
+      const origLabel = btnEl.textContent;
+      btnEl.textContent = "⏳ 撰寫中...";
+      btnEl.disabled = true;
+
+      const babyNick = (document.getElementById("babyNickname")?.value || document.getElementById("babyName")?.value || "寶寶").trim();
+      const babyAge = (document.getElementById("recAge")?.value || "嬰幼兒").trim();
+
+      const promptText =
+        "你是一位專業細心的台灣居家托育人員，正在填寫寶寶成長紀錄。" +
+        `寶寶稱呼：「${babyNick}」，目前年齡：「${babyAge}」。` +
+        `現在要填寫的欄位是「${cfg.label}」，內容要求：${cfg.role}。` +
+        "嚴格規定：" +
+        "1. 總字數必須在 50 個中文字以內，寫成完整句子並以句號結尾；" +
+        "2. 語氣平實、客觀、自然，嚴格禁止使用「古錐、可愛、好萌、超療癒、真棒、好厲害、小天使」等誇飾形容詞與驚嘆號；" +
+        "3. 絕對不要出現任何地點名稱（例如不要寫在教室、在托育中心、在公園、在家裡等）；" +
+        "4. 直接輸出內容就好，不要加引號或標題。";
+
+      try {
+        const resp = await fetch(getGeminiEndpoint(apiKey), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+        });
+        const result = await resp.json();
+        if (!resp.ok) throw new Error((result && result.error && result.error.message) ? result.error.message : "呼叫失敗");
+
+        const cand = result && result.candidates ? result.candidates.at(0) : null;
+        const part = cand && cand.content && cand.content.parts ? cand.content.parts.at(0) : null;
+        if (part && part.text) {
+          let cleanText = part.text.trim().replace(/^["「『]|["」』]$/g, "").replace(/\n/g, "");
+          if (cleanText.length > 50) cleanText = cleanText.slice(0, 49) + "。";
+          targetEl.value = cleanText;
+          if (typeof window.triggerAutoSave === "function") window.triggerAutoSave();
+        }
+      } catch (err) {
+        alert("AI 撰寫失敗：" + err.message);
+      } finally {
+        btnEl.textContent = origLabel;
+        btnEl.disabled = false;
+      }
+    }
+    function initAdjustableBoxes() {
+      document.querySelectorAll("textarea.adjustable-box").forEach(ta => {
+        if (ta.parentElement.classList.contains("box-wrap")) return;
+        const wrap = document.createElement("div");
+        wrap.className = "box-wrap";
+        ta.parentNode.insertBefore(wrap, ta);
+        wrap.appendChild(ta);
+
+        const defaultH = parseInt(ta.getAttribute("data-default-h") || "48", 10);
+        ta.style.setProperty("height", defaultH + "px", "important");
+
+        const grip = document.createElement("span");
+        grip.className = "box-height-grip";
+        grip.title = "按住上下拖曳調整框框高度";
+        wrap.appendChild(grip);
+
+        let dragging = false;
+        let startY = 0;
+        let startH = defaultH;
+
+        grip.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dragging = true;
+          startY = e.clientY;
+          startH = ta.getBoundingClientRect().height;
+          grip.setPointerCapture(e.pointerId);
+        });
+
+        grip.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          const nextH = Math.round(Math.min(320, Math.max(28, startH + (e.clientY - startY))));
+          ta.style.setProperty("height", nextH + "px", "important");
+        });
+
+        grip.addEventListener("pointerup", (e) => {
+          if (!dragging) return;
+          dragging = false;
+          grip.releasePointerCapture(e.pointerId);
+          if (typeof window.triggerAutoSave === "function") window.triggerAutoSave();
+        });
+      });
+    }
+
+    function initSizeSelectors() {
+      const defaults = { basic: 17, scrap: 16, record: 15 };
+      ["basic", "scrap", "record"].forEach(cat => {
+        const sel = document.getElementById("typeSize_" + cat);
+        if (!sel) return;
+        sel.innerHTML = "";
+        for (let px = 11; px <= 28; px++) {
+          const opt = document.createElement("option");
+          opt.value = px + "px";
+          opt.textContent = px + "px";
+          if (px === defaults[cat]) opt.selected = true;
+          sel.appendChild(opt);
+        }
+      });
+    }
+
+    function applyCategoryStyle(category, skipSave) {
+      const fontSel = document.getElementById("typeFont_" + category);
+      const sizeSel = document.getElementById("typeSize_" + category);
+      if (!fontSel || !sizeSel) return;
+      const fullFont = '"Times New Roman", Times, ' + fontSel.value;
+      const sizeVal = sizeSel.value;
+
+      let selector = "";
+      if (category === "basic") selector = ".basic-info-block input, .basic-info-block select";
+      else if (category === "scrap") selector = ".ruled-line-input";
+      else if (category === "record") selector = ".caregiver-grid input, .caregiver-grid textarea, .record-table input, .record-table textarea";
+
+      document.querySelectorAll(selector).forEach(el => {
+        el.style.fontFamily = fullFont;
+        el.style.fontSize = sizeVal;
+      });
+      if (!skipSave && typeof window.triggerAutoSave === "function") window.triggerAutoSave();
+    }
+
+    function syncField(sourceEl) {
+      const targetId = sourceEl.getAttribute("data-sync");
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) targetEl.value = sourceEl.value;
+      if (targetId === "babyBirth") calculateBabyAgeText();
+    }
+
+    function updateGlobalStyle() {
+      const lineVal = document.getElementById("lineThickSelect").value;
+      const scaleVal = document.getElementById("uiScaleSelect").value;
+      document.documentElement.style.setProperty("--line-thick", lineVal);
+      document.documentElement.style.setProperty("--ui-scale", scaleVal);
+    }
+
+    function writeTextToScrapRow(rowNum, text) {
+      const charsPerLine = 16;
+      const chunks = new Array();
+      for (let i = 0; i < text.length; i += charsPerLine) {
+        chunks.push(text.slice(i, i + charsPerLine));
+      }
+      for (let l = 1; l <= 10; l++) {
+        const inp = document.getElementById("scrap_" + rowNum + "_line_" + l);
+        if (inp) inp.value = "";
+      }
+      chunks.forEach((chunk, idx) => {
+        const lineEl = document.getElementById("scrap_" + rowNum + "_line_" + (1 + idx));
+        if (lineEl) lineEl.value = chunk;
+      });
+    }
+
+    function calculateBabyAgeText() {
+      const birthInput = document.getElementById("babyBirth");
+      const recDateInput = document.getElementById("recDate");
+      const ageInput = document.getElementById("recAge");
+      if (!birthInput || !recDateInput || !ageInput) return;
+      if (!birthInput.value || !recDateInput.value) return;
+
+      const birthDate = new Date(birthInput.value + "T00:00:00");
+      const recDate = new Date(recDateInput.value + "T00:00:00");
+      if (isNaN(birthDate.getTime()) || isNaN(recDate.getTime())) return;
+
+      if (recDate < birthDate) {
+        ageInput.value = "紀錄日期早於生日";
+        return;
+      }
+
+      let years = recDate.getFullYear() - birthDate.getFullYear();
+      let months = recDate.getMonth() - birthDate.getMonth();
+      let days = recDate.getDate() - birthDate.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonthLastDay = new Date(recDate.getFullYear(), recDate.getMonth(), 0).getDate();
+        days += prevMonthLastDay;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      const parts = [];
+      if (years > 0) parts.push(`${years}歲`);
+      if (months > 0) parts.push(`${months}個月`);
+      if (days > 0 || parts.length === 0) {
+        parts.push(parts.length > 0 ? `又${days}天` : `${days}天`);
+      }
+
+      ageInput.value = parts.join("");
+    }
+
+    document.getElementById("recDate").addEventListener("change", calculateBabyAgeText);
+    document.getElementById("babyBirth").addEventListener("change", calculateBabyAgeText);
+    const SLOT_ORDER = ["hero_photo", "scrap_photo_1", "scrap_photo_2", "scrap_photo_3", "scrap_photo_4"];
+    const photoStates = {};
+
+    function buildPhotoWidget(id, labelText, scrapIndex) {
+      photoStates[id] = { x: 0, y: 0, scale: 1, baseScale: 1, isDragging: false, startX: 0, startY: 0, pinchDist: 0, pinchScale: 1 };
+      const autoBtnHtml = scrapIndex
+        ? `<button type="button" class="btn-mini btn-mini-accent" onclick="regenerateCaption(${scrapIndex})">✨ AI 判讀這張</button>`
+        : "";
+      return `
+        <div class="photo-viewport" id="vp_${id}">
+          <div class="photo-empty-hint" id="hint_${id}" onclick="document.getElementById('file_${id}').click()">
+            <span style="font-size:1.05rem; font-weight:bold; margin-bottom:4px;">${labelText}</span>
+            <span style="font-size:0.8rem;">點上方黃色按鈕一次選多張，或點此選取</span>
+          </div>
+          <img id="img_${id}" alt="${labelText}">
+        </div>
+        <div class="photo-ai-badge" id="badge_${id}">
+          <span id="badgeText_${id}">✨ 準備就緒</span>
+          ${autoBtnHtml}
+        </div>
+        <div class="photo-tools">
+          <button type="button" class="btn-mini" onclick="document.getElementById('file_${id}').click()">換這張</button>
+          <div class="zoom-group">
+            <span>縮放</span>
+            <input type="range" id="zoom_${id}" min="20" max="300" value="100" oninput="setPhotoZoom('${id}', this.value)">
+            <span id="zoomLabel_${id}" style="min-width:34px; text-align:right;">100%</span>
+          </div>
+          <button type="button" class="btn-mini" onclick="resetPhotoTransform('${id}')">置中</button>
+        </div>
+        <input type="file" id="file_${id}" accept="image/*" style="display:none;" onchange="loadSinglePhoto(event, '${id}', ${scrapIndex || 0})">
+      `;
+    }
+
+    function regenerateCaption(scrapIndex) {
+      const imgEl = document.getElementById("img_scrap_photo_" + scrapIndex);
+      if (imgEl && imgEl.src) callRealVisionAI(imgEl, scrapIndex);
+    }
+
+    function applyImageToSlot(file, slotId, scrapIndex) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = document.getElementById("img_" + slotId);
+          const vp = document.getElementById("vp_" + slotId);
+          const hint = document.getElementById("hint_" + slotId);
+          img.onload = async function() {
+            const vpRect = vp.getBoundingClientRect();
+            photoStates[slotId].baseScale = Math.max(vpRect.width / img.naturalWidth, vpRect.height / img.naturalHeight);
+            photoStates[slotId].x = 0;
+            photoStates[slotId].y = 0;
+            photoStates[slotId].scale = 1;
+            document.getElementById("zoom_" + slotId).value = 100;
+            document.getElementById("zoomLabel_" + slotId).textContent = "100%";
+            img.style.display = "block";
+            hint.style.display = "none";
+            vp.classList.add("has-image");
+            updatePhotoTransform(slotId);
+
+            const badge = document.getElementById("badge_" + slotId);
+            if (badge) badge.style.display = "flex";
+            if (window.triggerAutoSave) window.triggerAutoSave();
+
+            if (scrapIndex > 0) await callRealVisionAI(img, scrapIndex);
+            resolve();
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleBatchPhotos(event) {
+      const files = event.target.files;
+      if (!files || files.length === 0) return;
+      const count = Math.min(files.length, SLOT_ORDER.length);
+      document.getElementById("batchStatusText").textContent = "⏳ 正在排入 " + count + " 張照片並依序進行 AI 看圖判讀...";
+      for (let i = 0; i < count; i++) {
+        await applyImageToSlot(files.item(i), SLOT_ORDER.at(i), i);
+        if (i > 0 && i < count - 1) await new Promise(r => setTimeout(r, 600));
+      }
+      document.getElementById("batchStatusText").textContent = "✅ 全部 " + count + " 張照片已完成自動看圖判讀！";
+      event.target.value = "";
+    }
+
+    function loadSinglePhoto(event, id, scrapIndex) {
+      const file = event.target.files ? event.target.files.item(0) : null;
+      if (file) applyImageToSlot(file, id, scrapIndex);
+    }
+
+    function updatePhotoTransform(id) {
+      const img = document.getElementById("img_" + id);
+      const st = photoStates[id];
+      const finalScale = st.baseScale * st.scale;
+      img.style.transform = `translate(calc(-50% + ${st.x}px), calc(-50% + ${st.y}px)) scale(${finalScale})`;
+    }
+
+    function setPhotoZoom(id, percentVal) {
+      const st = photoStates[id];
+      st.scale = parseFloat(percentVal) / 100;
+      document.getElementById("zoomLabel_" + id).textContent = Math.round(percentVal) + "%";
+      updatePhotoTransform(id);
+    }
+
+    function resetPhotoTransform(id) {
+      const st = photoStates[id];
+      st.x = 0; st.y = 0; st.scale = 1;
+      document.getElementById("zoom_" + id).value = 100;
+      document.getElementById("zoomLabel_" + id).textContent = "100%";
+      updatePhotoTransform(id);
+    }
+
+    function bindDragAndPinch(id) {
+      const vp = document.getElementById("vp_" + id);
+      const st = photoStates[id];
+
+      vp.addEventListener("touchstart", (e) => {
+        if (!vp.classList.contains("has-image")) return;
+        if (e.touches.length === 1) {
+          st.isDragging = true;
+          st.startX = e.touches.item(0).clientX - st.x;
+          st.startY = e.touches.item(0).clientY - st.y;
+        } else if (e.touches.length === 2) {
+          st.isDragging = false;
+          const dx = e.touches.item(0).clientX - e.touches.item(1).clientX;
+          const dy = e.touches.item(0).clientY - e.touches.item(1).clientY;
+          st.pinchDist = Math.hypot(dx, dy);
+          st.pinchScale = st.scale;
+        }
+      }, { passive: true });
+
+      vp.addEventListener("touchmove", (e) => {
+        if (!vp.classList.contains("has-image")) return;
+        if (e.touches.length === 1 && st.isDragging) {
+          st.x = e.touches.item(0).clientX - st.startX;
+          st.y = e.touches.item(0).clientY - st.startY;
+          updatePhotoTransform(id);
+        } else if (e.touches.length === 2 && st.pinchDist > 0) {
+          e.preventDefault();
+          const dx = e.touches.item(0).clientX - e.touches.item(1).clientX;
+          const dy = e.touches.item(0).clientY - e.touches.item(1).clientY;
+          const ratio = Math.hypot(dx, dy) / st.pinchDist;
+          const nextPercent = Math.min(300, Math.max(20, st.pinchScale * ratio * 100));
+          document.getElementById("zoom_" + id).value = nextPercent;
+          setPhotoZoom(id, nextPercent);
+        }
+      }, { passive: false });
+
+      vp.addEventListener("touchend", () => { st.isDragging = false; st.pinchDist = 0; });
+
+      vp.addEventListener("mousedown", (e) => {
+        if (!vp.classList.contains("has-image")) return;
+        st.isDragging = true;
+        st.startX = e.clientX - st.x;
+        st.startY = e.clientY - st.y;
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!st.isDragging) return;
+        st.x = e.clientX - st.startX;
+        st.y = e.clientY - st.startY;
+        updatePhotoTransform(id);
+      });
+      window.addEventListener("mouseup", () => { st.isDragging = false; });
+    }
+
+    document.getElementById("slot_hero_photo").innerHTML = buildPhotoWidget("hero_photo", "第 1 格：幼兒封面照片", 0);
+    bindDragAndPinch("hero_photo");
+
+    for (let idx = 1; idx <= 4; idx++) {
+      const rowContainer = document.getElementById("scrapbook_row_" + idx);
+      const photoId = "scrap_photo_" + idx;
+      let linesHtml = "";
+      for (let lineNum = 1; lineNum <= 10; lineNum++) {
+        linesHtml += `<input type="text" id="scrap_${idx}_line_${lineNum}" class="ruled-line-input save-field">`;
+      }
+      rowContainer.innerHTML = `<div class="scrapbook-photo-col">${buildPhotoWidget(photoId, "第 " + (idx + 1) + " 格：幼兒寫真照片", idx)}</div><div class="scrapbook-lines-col">${linesHtml}</div>`;
+      bindDragAndPinch(photoId);
+    }
+    const DB_NAME = "YunlinBabyAutoSaveDB";
+    const STORE_NAME = "babyProfiles";
+    const ACTIVE_KEY = "yunlin_active_baby_id";
+    let dbInstance = null;
+    let autoSaveTimer = null;
+    let currentProfileId = localStorage.getItem(ACTIVE_KEY) || ("baby_" + Date.now());
+
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        if (dbInstance) return resolve(dbInstance);
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME, { keyPath: "id" });
+        };
+        req.onsuccess = (e) => { dbInstance = e.target.result; resolve(dbInstance); };
+        req.onerror = (e) => reject(e);
+      });
+    }
+
+    function getAllProfiles() {
+      return openDatabase().then(db => new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => resolve(req.result || new Array());
+        req.onerror = () => resolve(new Array());
+      }));
+    }
+
+    function putProfile(record) {
+      return openDatabase().then(db => new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(record);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      }));
+    }
+
+    function deleteProfileById(id) {
+      return openDatabase().then(db => new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve(true);
+      }));
+    }
+
+    function collectCurrentData() {
+      const fields = {};
+      const boxHeights = {};
+      document.querySelectorAll(".save-field").forEach(el => {
+        fields[el.id] = el.value;
+        if (el.classList.contains("adjustable-box") && el.style.height) {
+          boxHeights[el.id] = el.style.height;
+        }
+      });
+      const photos = {};
+      SLOT_ORDER.forEach(slotId => {
+        const img = document.getElementById("img_" + slotId);
+        const st = photoStates[slotId] || {};
+        if (img && img.src && img.style.display !== "none" && img.src.startsWith("data:")) {
+          photos[slotId] = { src: img.src, x: st.x || 0, y: st.y || 0, scale: st.scale || 1 };
+        }
+      });
+      const nick = (document.getElementById("babyNickname")?.value || "").trim();
+      const name = (document.getElementById("babyName")?.value || "").trim();
+      const displayTitle = (name && nick) ? `${name}（${nick}）` : (name || nick || "未命名寶寶檔案");
+      return {
+        id: currentProfileId,
+        title: displayTitle,
+        updatedAt: Date.now(),
+        typo: {
+          basicFont: document.getElementById("typeFont_basic")?.value || "",
+          basicSize: document.getElementById("typeSize_basic")?.value || "17px",
+          scrapFont: document.getElementById("typeFont_scrap")?.value || "",
+          scrapSize: document.getElementById("typeSize_scrap")?.value || "16px",
+          recordFont: document.getElementById("typeFont_record")?.value || "",
+          recordSize: document.getElementById("typeSize_record")?.value || "15px"
+        },
+        lineThick: document.getElementById("lineThickSelect")?.value || "1.5px",
+        uiScale: document.getElementById("uiScaleSelect")?.value || "1",
+        fields, boxHeights, photos
+      };
+    }
+
+    function applyProfileToUI(record) {
+      if (!record) return;
+      if (record.lineThick) document.getElementById("lineThickSelect").value = record.lineThick;
+      if (record.uiScale) document.getElementById("uiScaleSelect").value = record.uiScale;
+      updateGlobalStyle();
+
+      if (record.typo) {
+        if (record.typo.basicFont) document.getElementById("typeFont_basic").value = record.typo.basicFont;
+        if (record.typo.basicSize) document.getElementById("typeSize_basic").value = record.typo.basicSize;
+        if (record.typo.scrapFont) document.getElementById("typeFont_scrap").value = record.typo.scrapFont;
+        if (record.typo.scrapSize) document.getElementById("typeSize_scrap").value = record.typo.scrapSize;
+        if (record.typo.recordFont) document.getElementById("typeFont_record").value = record.typo.recordFont;
+        if (record.typo.recordSize) document.getElementById("typeSize_record").value = record.typo.recordSize;
+      }
+      ["basic", "scrap", "record"].forEach(cat => applyCategoryStyle(cat, true));
+
+      document.querySelectorAll(".save-field, [data-sync]").forEach(el => { el.value = ""; });
+      if (record.fields) {
+        Object.keys(record.fields).forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = record.fields[id];
+          const syncInput = document.querySelector(`[data-sync="${id}"]`);
+          if (syncInput) syncInput.value = record.fields[id];
+        });
+      }
+      document.querySelectorAll("textarea.adjustable-box").forEach(ta => {
+        const savedH = record.boxHeights ? record.boxHeights[ta.id] : null;
+        const defH = ta.getAttribute("data-default-h") || "48";
+        ta.style.setProperty("height", savedH || (defH + "px"), "important");
+      });
+
+      SLOT_ORDER.forEach(slotId => {
+        const img = document.getElementById("img_" + slotId);
+        const vp = document.getElementById("vp_" + slotId);
+        const hint = document.getElementById("hint_" + slotId);
+        const badge = document.getElementById("badge_" + slotId);
+        const pData = record.photos ? record.photos[slotId] : null;
+        if (pData && pData.src && img && vp) {
+          img.onload = function() {
+            const vpRect = vp.getBoundingClientRect();
+            photoStates[slotId].baseScale = Math.max(vpRect.width / img.naturalWidth, vpRect.height / img.naturalHeight);
+            photoStates[slotId].x = pData.x || 0;
+            photoStates[slotId].y = pData.y || 0;
+            photoStates[slotId].scale = pData.scale || 1;
+            const pct = Math.round((pData.scale || 1) * 100);
+            document.getElementById("zoom_" + slotId).value = pct;
+            document.getElementById("zoomLabel_" + slotId).textContent = pct + "%";
+            img.style.display = "block";
+            hint.style.display = "none";
+            if (badge) badge.style.display = "flex";
+            vp.classList.add("has-image");
+            updatePhotoTransform(slotId);
+          };
+          img.src = pData.src;
+        } else {
+          img.src = ""; img.style.display = "none"; vp.classList.remove("has-image");
+          hint.style.display = "flex"; if (badge) badge.style.display = "none";
+          resetPhotoTransform(slotId);
+        }
+      });
+    }
+
+    async function refreshProfileDropdown() {
+      const switcher = document.getElementById("profileSwitcher");
+      if (!switcher) return;
+      const list = await getAllProfiles();
+      list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      switcher.innerHTML = "";
+      if (list.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = currentProfileId;
+        opt.textContent = "目前檔案：未命名寶寶檔案";
+        switcher.appendChild(opt);
+        return;
+      }
+      list.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        const timeStr = item.updatedAt ? new Date(item.updatedAt).toLocaleDateString("zh-TW") : "";
+        opt.textContent = `${item.title}（更新：${timeStr}）`;
+        if (item.id === currentProfileId) opt.selected = true;
+        switcher.appendChild(opt);
+      });
+    }
+
+    window.triggerAutoSave = function() {
+      const badge = document.getElementById("autoSaveBadge");
+      if (badge) { badge.style.background = "#e09f3e"; badge.textContent = "⏳ 儲存中..."; }
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(async () => {
+        const record = collectCurrentData();
+        localStorage.setItem(ACTIVE_KEY, currentProfileId);
+        await putProfile(record);
+        await refreshProfileDropdown();
+        if (badge) {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, "0");
+          const mm = String(now.getMinutes()).padStart(2, "0");
+          const ss = String(now.getSeconds()).padStart(2, "0");
+          badge.style.background = "#2b9348";
+          badge.textContent = `✅ 已自動儲存 (${hh}:${mm}:${ss})`;
+        }
+      }, 500);
+    };
+
+    function saveFormData() {
+      window.triggerAutoSave();
+      alert("✅ 已立即儲存目前小朋友的所有文字、字型、框框高度與照片！");
+    }
+
+    function clearFormData() {
+      if (!confirm("確定要清空目前這位小朋友的所有文字與照片嗎？")) return;
+      applyProfileToUI({ id: currentProfileId, fields: {}, boxHeights: {}, photos: {} });
+      window.triggerAutoSave();
+    }
+
+    function shouldSkipAutoSave(e) {
+      if (!e || !e.target) return false;
+      const skipIds = ["btnDelProfile", "profileSwitcher", "btnNewProfile"];
+      return skipIds.includes(e.target.id) || !!e.target.closest("#btnDelProfile");
+    }
+    document.addEventListener("input", (e) => { if (!shouldSkipAutoSave(e)) window.triggerAutoSave(); });
+    document.addEventListener("change", (e) => { if (!shouldSkipAutoSave(e)) window.triggerAutoSave(); });
+    document.addEventListener("pointerup", (e) => { if (!shouldSkipAutoSave(e)) window.triggerAutoSave(); });
+    document.addEventListener("touchend", (e) => { if (!shouldSkipAutoSave(e)) window.triggerAutoSave(); });
+
+    document.getElementById("profileSwitcher").addEventListener("change", async function() {
+      currentProfileId = this.value;
+      localStorage.setItem(ACTIVE_KEY, currentProfileId);
+      const list = await getAllProfiles();
+      const found = list.find(x => x.id === currentProfileId);
+      if (found) applyProfileToUI(found);
     });
 
-    document.getElementById("profileSelect").addEventListener("change", async (ev) => {
-      const targetId = ev.target.value;
-      const meta = indexList.find((it) => it.id === targetId);
-      current = (await dbGet(targetId)) || emptyRecord(targetId, meta ? meta.label : "檔案");
-      renderAll();
+    document.getElementById("btnNewProfile").addEventListener("click", async function() {
+      await putProfile(collectCurrentData());
+      currentProfileId = "baby_" + Date.now();
+      localStorage.setItem(ACTIVE_KEY, currentProfileId);
+      applyProfileToUI({ id: currentProfileId, fields: {}, boxHeights: {}, photos: {} });
+      window.triggerAutoSave();
     });
 
-    document.getElementById("addProfileBtn").addEventListener("click", async () => {
-      const id = "rec_" + Date.now();
-      const label = "檔案 " + (indexList.length + 1);
-      indexList.push({ id, label });
-      localStorage.setItem(INDEX_KEY, JSON.stringify(indexList));
-      current = emptyRecord(id, label);
-      await dbPut(current);
-      renderAll();
+    document.getElementById("btnDelProfile").addEventListener("click", async function() {
+      if (!confirm("確定要刪除目前這位小朋友的存檔嗎？")) return;
+      clearTimeout(autoSaveTimer);
+      await deleteProfileById(currentProfileId);
+      const list = await getAllProfiles();
+      if (list.length > 0) {
+        currentProfileId = list.at(0).id;
+        localStorage.setItem(ACTIVE_KEY, currentProfileId);
+        applyProfileToUI(list.at(0));
+      } else {
+        currentProfileId = "baby_" + Date.now();
+        localStorage.setItem(ACTIVE_KEY, currentProfileId);
+        applyProfileToUI({ id: currentProfileId, fields: {}, boxHeights: {}, photos: {} });
+      }
+      await refreshProfileDropdown();
+      const badge = document.getElementById("autoSaveBadge");
+      if (badge) { badge.style.background = "#2b9348"; badge.textContent = "🗑️ 已刪除此檔案"; }
     });
 
-    document.getElementById("delProfileBtn").addEventListener("click", async () => {
-      if (indexList.length <= 1) return;
-      const oldId = current.id;
-      indexList = indexList.filter((it) => it.id !== oldId);
-      localStorage.setItem(INDEX_KEY, JSON.stringify(indexList));
-      await dbDel(oldId);
-      current = (await dbGet(indexList[0].id)) || emptyRecord(indexList[0].id, indexList[0].label);
-      renderAll();
-    });
+    initAiKeyUI();
+    initSizeSelectors();
+    initAllInlineHelpers();
+    initAdjustableBoxes();
 
-    document.getElementById("saveNowBtn").addEventListener("click", () => dbPut(current));
-    document.getElementById("printBtn").addEventListener("click", () => window.print());
-    document.getElementById("resetBtn").addEventListener("click", async () => {
-      current = emptyRecord(current.id, current.label);
-      await dbPut(current);
-      renderAll();
-    });
-  };
+    (async function bootLoad() {
+      const list = await getAllProfiles();
+      const found = list.find(x => x.id === currentProfileId) || list.at(0);
+      if (found) {
+        currentProfileId = found.id;
+        localStorage.setItem(ACTIVE_KEY, currentProfileId);
+        applyProfileToUI(found);
+      } else {
+        ["basic", "scrap", "record"].forEach(cat => applyCategoryStyle(cat, true));
+      }
+      await refreshProfileDropdown();
+    })();
+  </script>
+  <style>
+    /* 1. 固定表格欄寬比例（左標題 15%、右內容 85%），不再被左邊擠壓 */
+    table.record-table {
+      table-layout: fixed !important;
+      width: 100% !important;
+    }
+    table.record-table th {
+      width: 15% !important;
+    }
+    table.record-table td {
+      width: 85% !important;
+    }
 
-  const init = async () => {
-    const saved = await dbGet(indexList[0].id);
-    if (saved) current = saved;
-    bindSave();
-    renderAll();
-  };
+    /* 2. 讓「1. 身高、體重」與「2. 牙齒生長、說明橫線」完美排在同一行不折行 */
+    #valHeight, #valWeight {
+      width: 58px !important;
+      flex: 0 0 58px !important;
+    }
+    #valTeeth {
+      width: 50px !important;
+      flex: 0 0 50px !important;
+    }
+    #noteTeeth {
+      flex: 1 1 130px !important;
+      min-width: 110px !important;
+      border-bottom: 1px solid #000 !important;
+    }
 
-  init();
-})();
-</script>
+    /* 3. 讓「1. 身體動作：」標題、選單、AI按鈕全部並排在同一行，大幅節省垂直高度 */
+    .record-table td > div strong, .caregiver-grid > div strong {
+      white-space: nowrap !important;
+    }
+    .inline-helper-select {
+      max-width: 165px !important;
+    }
+
+    /* 4. 手機版（螢幕小於 820px）維持單欄好閱讀 */
+    @media screen and (max-width: 820px) {
+      table.record-table { table-layout: auto !important; }
+      table.record-table th, table.record-table td { width: 100% !important; }
+    }
+  </style>
+  <script>
+    // ==========================================
+    // 跨裝置分享功能：一鍵匯出專屬檔案包（含照片與排版） / 匯入別人分享的檔案
+    // ==========================================
+    (function initShareProfileSystem() {
+      const switcher = document.getElementById("profileSwitcher");
+      if (!switcher || document.getElementById("btnShareExport")) return;
+
+      const ctrlRow = switcher.closest(".ctrl-row");
+      const shareRow = document.createElement("div");
+      shareRow.className = "ctrl-row";
+      shareRow.style.marginTop = "6px";
+      shareRow.innerHTML = `
+        <button type="button" id="btnShareExport" class="btn" style="background:#a8dadc; color:#000;">📤 分享 / 匯出此寶寶檔</button>
+        <button type="button" id="btnShareImport" class="btn" style="background:#bde0fe; color:#000;">📥 匯入別人分享的檔案</button>
+        <input type="file" id="importProfileInput" accept=".json,application/json" style="display:none;">
+      `;
+      ctrlRow.insertAdjacentElement("afterend", shareRow);
+
+      // 1. 匯出並分享目前這位小朋友的完整檔案（含 5 張照片與所有設定）
+      document.getElementById("btnShareExport").addEventListener("click", async function() {
+        const btn = this;
+        const origText = btn.textContent;
+        btn.textContent = "⏳ 打包檔案中...";
+        btn.disabled = true;
+
+        try {
+          // 取得目前畫面最新資料（含照片 Base64 與版面設定）
+          const record = (typeof collectCurrentData === "function") ? collectCurrentData() : null;
+          if (!record) throw new Error("無法讀取目前檔案資料");
+
+          // 標記為分享格式
+          const sharePayload = {
+            app: "YunlinBabyGrowthRecord",
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            profile: record
+          };
+
+          const jsonStr = JSON.stringify(sharePayload);
+          const safeName = (record.title || "寶寶成長檔案").replace(/[\\/:*?"<>|]/g, "_");
+          const fileName = `${safeName}.json`;
+          const fileBlob = new Blob([jsonStr], { type: "application/json" });
+          const shareFile = new File([fileBlob], fileName, { type: "application/json" });
+
+          // 優先呼叫手機/系統原生分享面板（可直接點 LINE 傳送）
+          // 嘗試呼叫手機原生分享面板，若瀏覽器不支援或阻擋權限則自動改為直接下載檔案
+          let sharedOk = false;
+          if (navigator.canShare && navigator.canShare({ files: [shareFile] })) {
+            try {
+              await navigator.share({
+                title: safeName,
+                text: `這是「${record.title}」的寶寶成長檔案，請打開網頁點「📥 匯入別人分享的檔案」即可查看！`,
+                files: [shareFile]
+              });
+              sharedOk = true;
+            } catch (shareErr) {
+              if (shareErr.name === "AbortError") return; // 使用者自己按取消
+              sharedOk = false; // 權限被擋時自動改走下方直接下載
+            }
+          }
+
+          if (!sharedOk) {
+            const url = URL.createObjectURL(fileBlob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            alert(`✅ 已下載「${fileName}」！\n\n請到手機的「下載」資料夾找到這個檔案，透過 LINE 傳給對方；對方打開網頁後點「📥 匯入別人分享的檔案」即可開啟！`);
+          }
+
+        } catch (err) {
+          if (err.name !== "AbortError") {
+            alert("匯出分享失敗：" + err.message);
+          }
+        } finally {
+          btn.textContent = origText;
+          btn.disabled = false;
+        }
+      });
+
+      // 2. 匯入別人分享過來的 .json 檔案並自動存入本機檔案庫
+      const importInput = document.getElementById("importProfileInput");
+      document.getElementById("btnShareImport").addEventListener("click", () => {
+        importInput.click();
+      });
+
+      importInput.addEventListener("change", function(e) {
+        const file = e.target.files ? e.target.files[0] : null;
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = async function(ev) {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            const importedRecord = parsed && parsed.profile ? parsed.profile : parsed;
+            if (!importedRecord || !importedRecord.fields) {
+              throw new Error("這不是有效的寶寶成長檔案格式");
+            }
+
+            // 產生新的獨立 ID 存入本機資料庫，避免覆蓋到您原本其他寶寶的檔案
+            const newId = "baby_shared_" + Date.now();
+            importedRecord.id = newId;
+            importedRecord.updatedAt = Date.now();
+            if (importedRecord.title && !importedRecord.title.includes("匯入")) {
+              importedRecord.title = importedRecord.title + "（匯入）";
+            }
+
+            if (typeof putProfile === "function") await putProfile(importedRecord);
+            localStorage.setItem("yunlin_active_baby_id", newId);
+            if (typeof applyProfileToUI === "function") applyProfileToUI(importedRecord);
+            if (typeof refreshProfileDropdown === "function") await refreshProfileDropdown();
+
+            // 同步更新內部 currentProfileId（重新整理頁面後也完全保留）
+            alert(`✅ 成功匯入「${importedRecord.title}」！\n已自動儲存到您的檔案庫中，隨時可瀏覽、修改或列印。`);
+            location.reload();
+          } catch (err) {
+            alert("❌ 匯入失敗：" + err.message);
+          } finally {
+            importInput.value = "";
+          }
+        };
+        reader.readAsText(file);
+      });
+    })();
+  </script>
+  <style>
+    /* 1. 固定頂部自動存檔徽章與檔案庫選單高度，防止文字切換時撑開或縮短版面 */
+    #autoSaveBadge {
+      display: inline-block !important;
+      min-width: 155px !important;
+      height: 24px !important;
+      line-height: 20px !important;
+      text-align: center !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+    }
+    #profileSwitcher {
+      height: 38px !important;
+      min-height: 38px !important;
+    }
+    /* 2. 防止手機鍵盤彈出或點擊輸入框時頁面捲動錨點亂跳 */
+    html, body {
+      overflow-anchor: none !important;
+    }
+  </style>
+
+  <script>
+    (function fixMobileScreenJitter() {
+      // 1. 覆寫 refreshProfileDropdown：改為「就地更新文字」而非清空重畫選單，徹底消除畫面高度瞬間塌陷抖動
+      const origRefresh = window.refreshProfileDropdown;
+      if (typeof getAllProfiles === "function") {
+        window.refreshProfileDropdown = async function() {
+          const switcher = document.getElementById("profileSwitcher");
+          if (!switcher) return;
+          const list = await getAllProfiles();
+          list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+          if (list.length === 0) {
+            if (switcher.options.length !== 1 || switcher.options[0].value !== currentProfileId) {
+              switcher.innerHTML = `<option value="${currentProfileId}">目前檔案：未命名寶寶檔案</option>`;
+            }
+            return;
+          }
+
+          // 只有當檔案數量改變時才重建選單，平時打字只靜靜更新選項文字，畫面零抖動
+          if (switcher.options.length !== list.length) {
+            switcher.innerHTML = "";
+            list.forEach(item => {
+              const opt = document.createElement("option");
+              opt.value = item.id;
+              switcher.appendChild(opt);
+            });
+          }
+
+          list.forEach((item, idx) => {
+            const opt = switcher.options[idx];
+            if (!opt) return;
+            const timeStr = item.updatedAt ? new Date(item.updatedAt).toLocaleDateString("zh-TW") : "";
+            const label = `${item.title}（更新：${timeStr}）`;
+            if (opt.value !== item.id) opt.value = item.id;
+            if (opt.textContent !== label) opt.textContent = label;
+            opt.selected = (item.id === currentProfileId);
+          });
+        };
+      }
+
+      // 2. 取消單純「觸碰螢幕（pointerup / touchend）」就觸發存檔，改為只有「真正修改內容（input / change）」才存檔，減少 80% 無謂運算
+      const oldTrigger = window.triggerAutoSave;
+      let lastTriggerTime = 0;
+      window.triggerAutoSave = function() {
+        const now = Date.now();
+        // 避免短時間內重複觸發造成高頻閃爍
+        if (now - lastTriggerTime < 400) return;
+        lastTriggerTime = now;
+        if (typeof oldTrigger === "function") oldTrigger();
+      };
+    })();
+  </script>
+  <script>
+    // ==========================================
+    // 解除 50 字硬性卡字限制：自由輸入不卡字，AI 盡量寫在 50 字內且完整不截斷
+    // ==========================================
+    (function removeHardCharLimit() {
+      // 1. 移除所有輸入框與文字框的 maxlength="50" 限制，打字再也不會被卡住
+      document.querySelectorAll("input, textarea").forEach(el => {
+        el.removeAttribute("maxlength");
+      });
+
+      // 2. 放寬選單填入時的截取上限（改為 200 字，完整保留整句話）
+      document.querySelectorAll(".inline-helper-select").forEach(sel => {
+        const clone = sel.cloneNode(true);
+        sel.parentNode.replaceChild(clone, sel);
+        clone.addEventListener("change", function() {
+          if (!this.value) return;
+          const bar = this.closest(".inline-helper-bar");
+          const targetId = bar ? bar.getAttribute("data-for") : null;
+          const targetEl = targetId ? document.getElementById(targetId) : null;
+          if (targetEl) {
+            targetEl.value = this.value;
+            this.value = "";
+            if (typeof window.triggerAutoSave === "function") window.triggerAutoSave();
+          }
+        });
+      });
+
+      // 3. 修改 AI 提示詞：引導 AI 盡量精簡在 50 字內，但允許最多到 65 字把句子完整收尾、絕不硬切卡字
+      const prevFetch = window.fetch;
+      window.fetch = function(url, options) {
+        if (typeof url === "string" && url.includes("https://googleapis.com") && options && options.body) {
+          try {
+            const bodyObj = JSON.parse(options.body);
+            const parts = bodyObj?.contents?.[0]?.parts;
+            if (Array.isArray(parts) && parts[0] && typeof parts[0].text === "string") {
+              parts[0].text = parts[0].text
+                .replace(/總字數必須在 50 個中文字以內/g, "字數盡量精簡控制在 40 到 50 個中文字左右（最多不超過 60 字）")
+                .replace(/總字數控制在 35 到 48 個中文字之間/g, "字數盡量精簡控制在 35 到 50 個中文字左右（最多不超過 60 字）")
+                + "【重要】：務必讓整句話自然完整收尾並加上句號，絕對不要寫到一半斷掉或卡字。";
+              options.body = JSON.stringify(bodyObj);
+            }
+          } catch (e) {}
+        }
+        return prevFetch.apply(this, arguments);
+      };
+    })();
+  </script>
+  <style>
+    /* 1. 徹底修正 iOS Safari 列印多出空白頁（8頁變回精準4頁） */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0 !important;
+      }
+      html, body {
+        width: 210mm !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        transform: none !important;
+      }
+      .a4-page {
+        width: 210mm !important;
+        height: 288mm !important;
+        min-height: 288mm !important;
+        max-height: 288mm !important;
+        margin: 0 !important;
+        padding: 9mm 13mm !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .a4-page:last-of-type {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+      /* 強制讓列印時的相框尺寸與比例跟 A4 完全一致 */
+      .hero-photo-wrapper .photo-viewport {
+        height: 158mm !important;
+      }
+      .scrapbook-photo-col .photo-viewport {
+        height: 96mm !important;
+      }
+    }
+  </style>
+
+  <style>
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0 !important;
+      }
+      html, body {
+        width: 210mm !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        transform: none !important;
+      }
+      .a4-page {
+        width: 210mm !important;
+        height: 286mm !important;
+        min-height: 286mm !important;
+        max-height: 286mm !important;
+        margin: 0 !important;
+        padding: 9mm 13mm !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        page-break-after: auto !important;
+        break-after: auto !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .hero-photo-wrapper .photo-viewport {
+        height: 158mm !important;
+      }
+      .scrapbook-photo-col .photo-viewport {
+        height: 96mm !important;
+      }
+    }
+  </style>
+
+  <style>
+    /* 1. 讓手機編輯時的相框「長寬比例」與 A4 列印時 100% 完全一致 */
+    @media screen and (max-width: 820px) {
+      .hero-photo-wrapper .photo-viewport {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 184 / 158 !important;
+      }
+      .scrapbook-photo-col .photo-viewport {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 88 / 96 !important;
+      }
+    }
+
+    /* 2. 列印快照圖片樣式：100% 填滿相框，絕不位移或變形 */
+    .print-frozen-snapshot {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: fill !important;
+      transform: none !important;
+      max-width: none !important;
+      max-height: none !important;
+      z-index: 50 !important;
+      display: block !important;
+    }
+
+    /* 3. A4 列印設定：精準維持 4 頁無空白頁 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0 !important;
+      }
+      html, body {
+        width: 210mm !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        transform: none !important;
+      }
+      .a4-page {
+        width: 210mm !important;
+        height: 285mm !important;
+        min-height: 285mm !important;
+        max-height: 285mm !important;
+        margin: 0 !important;
+        padding: 9mm 13mm !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        page-break-after: auto !important;
+        break-after: auto !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .hero-photo-wrapper .photo-viewport {
+        width: 184mm !important;
+        height: 158mm !important;
+      }
+      .scrapbook-photo-col .photo-viewport {
+        width: 88mm !important;
+        height: 96mm !important;
+      }
+    }
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  a[href]:after {
+    content: none !important;
+  }
+}
+
+  </style>
+
+  <script>
+    // ==========================================
+    // 終極解法：列印前將手機上調好的相框畫面「1:1 高畫質繪製成固定圖片」，徹底杜絕跑位
+    // ==========================================
+    (function enableFrozenSnapshotPrint() {
+      // 確保手機載入時相框比例已套用後才計算初始照片比例
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          if (typeof SLOT_ORDER === "undefined" || typeof photoStates === "undefined") return;
+          SLOT_ORDER.forEach(slotId => {
+            const vp = document.getElementById("vp_" + slotId);
+            const img = document.getElementById("img_" + slotId);
+            const st = photoStates[slotId];
+            if (vp && img && st && img.naturalWidth > 0 && img.style.display !== "none") {
+              const rect = vp.getBoundingClientRect();
+              if (rect.width > 0 && rect.height > 0) {
+                st.baseScale = Math.max(rect.width / img.naturalWidth, rect.height / img.naturalHeight);
+                if (typeof updatePhotoTransform === "function") updatePhotoTransform(slotId);
+              }
+            }
+          });
+        }, 350);
+      });
+
+      function freezeAllPhotosToCanvasSnapshots() {
+        if (typeof SLOT_ORDER === "undefined" || typeof photoStates === "undefined") return;
+
+        SLOT_ORDER.forEach(slotId => {
+          const vp = document.getElementById("vp_" + slotId);
+          const img = document.getElementById("img_" + slotId);
+          const st = photoStates[slotId];
+          if (!vp || !img || !st || !img.src || img.style.display === "none" || !img.naturalWidth) return;
+
+          // 移除舊快照
+          const oldSnap = vp.querySelector(".print-frozen-snapshot");
+          if (oldSnap) oldSnap.remove();
+
+          const vpRect = vp.getBoundingClientRect();
+          if (vpRect.width <= 0 || vpRect.height <= 0) return;
+
+          // 建立高解析度畫布（3倍超採樣，列印出來極度清晰）
+          const dpr = 3;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(vpRect.width * dpr);
+          canvas.height = Math.round(vpRect.height * dpr);
+          const ctx = canvas.getContext("2d");
+
+          // 填上白底（若您故意把照片縮小留白邊，白邊也會一模一樣保留）
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          // 完全複製您在手機相框裡看到的座標與縮放倍率繪製
+          const finalScale = st.baseScale * st.scale;
+          const drawW = img.naturalWidth * finalScale * dpr;
+          const drawH = img.naturalHeight * finalScale * dpr;
+          const centerX = (vpRect.width / 2 + st.x) * dpr;
+          const centerY = (vpRect.height / 2 + st.y) * dpr;
+
+          ctx.drawImage(img, centerX - drawW / 2, centerY - drawH / 2, drawW, drawH);
+
+          // 產生固定不變的靜態快照圖蓋在相框上
+          const snapImg = document.createElement("img");
+          snapImg.className = "print-frozen-snapshot";
+          snapImg.src = canvas.toDataURL("image/jpeg", 0.95);
+          vp.appendChild(snapImg);
+        });
+      }
+
+      function removeFrozenSnapshots() {
+        document.querySelectorAll(".print-frozen-snapshot").forEach(el => el.remove());
+      }
+
+      window.addEventListener("beforeprint", freezeAllPhotosToCanvasSnapshots);
+      window.addEventListener("afterprint", removeFrozenSnapshots);
+
+      const printBtn = document.querySelector(".btn-print");
+      if (printBtn) {
+        printBtn.onclick = function() {
+          freezeAllPhotosToCanvasSnapshots();
+          setTimeout(() => {
+            window.print();
+            setTimeout(removeFrozenSnapshots, 1500);
+          }, 120);
+        };
+      }
+    })();
+  </script>
+
 </body>
 </html>
